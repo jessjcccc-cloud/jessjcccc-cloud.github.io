@@ -373,6 +373,14 @@
             <li>4-tab Excel report: Summary, Mismatches, Only in Left, Only in Right</li>
             <li>Batch folder merger that keeps leading zeros and tracks Source_File</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>13 payout rows + 12 ledger rows in 2 files</dd></div>
+              <div><dt>After</dt><dd>7 matched · 3 amount mismatches · 4 unmatched</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python reconcile.py</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/excel-reconciliation-cleaning-automation-toolkit" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/excel-reconcile-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -392,6 +400,14 @@
             <li>Master invoice_summary.xlsx with status flags and totals per currency</li>
             <li>Merge, split, compress and watermark PDFs, plus a dry-run preview</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>5 invoices with names like acme_cloud_scan_0012.pdf</dd></div>
+              <div><dt>After</dt><dd>5 renamed YYYY-MM-DD_Vendor_Amount.pdf + invoice_summary.xlsx</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py invoices -i samples/invoices</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/pdf-invoice-batch-automation-toolkit-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/pdf-invoice-batch-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -411,6 +427,14 @@
             <li>7-sheet Excel report: realized gains, holdings, tax lots, fees</li>
             <li>Offline HTML dashboard with FIFO/LIFO toggle and PnL curve</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>6 exchange CSVs: Binance, OKX, Bybit, Coinbase, Kraken</dd></div>
+              <div><dt>After</dt><dd>36 trades after dedup · FIFO realized PnL $7,613.23</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py run -i samples --prices samples/prices.csv</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/local-crypto-portfolio-pnl-tax-suite-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/local-crypto-tax-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -430,6 +454,14 @@
             <li>Prop-firm checker: PASS / BREACHED / IN PROGRESS with headroom</li>
             <li>5-sheet Excel report and offline HTML dashboard with equity curve</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>7 exports from Binance, Bybit, MT4, MT5, TradingView</dd></div>
+              <div><dt>After</dt><dd>452 closed trades · profit factor 2.07 · prop-firm check PASS</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py analyze -i samples -o output</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/pro-trading-journal-prop-firm-risk-analytics-suite-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/prop-trading-journal-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -449,6 +481,14 @@
             <li>Exact Decimal accounting with multi-currency FX normalization</li>
             <li>7-sheet Excel bookkeeping workbook and offline HTML dashboard</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>7 Stripe, Shopify, Etsy, PayPal, Gumroad &amp; bank CSVs</dd></div>
+              <div><dt>After</dt><dd>Excel + dashboard · 3 bank discrepancy alerts</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py run --input samples --output output</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/e-commerce-payout-fee-net-profit-reconciliation-suite-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/ecom-payout-reconciler-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -468,6 +508,14 @@
             <li>Max-KB WebP/JPEG optimizer, text or PNG logo watermarks</li>
             <li>EXIF/GPS stripping, SEO renaming and an HTML contact sheet</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>5 raw product photos, 3,547.0 KB</dd></div>
+              <div><dt>After</dt><dd>5 Shopify-square WebP, 537.0 KB (84.9% saved)</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py optimize --input samples --output output --preset shopify-square --max-kb 120</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/e-commerce-batch-image-optimizer-watermark-webp-seo-studio-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/ecom-image-webp-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -487,6 +535,14 @@
             <li>Editable categories and monthly budget vs actual flags</li>
             <li>5-sheet Excel workbook and offline HTML cashflow dashboard</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>5 bank CSVs: Chase, Wise, Revolut, generic</dd></div>
+              <div><dt>After</dt><dd>75 clean transactions · 3 price hikes · 1 duplicate alert</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py audit --input samples --output output</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/local-bank-statement-analyzer-subscription-leak-detector-cashflow-suite-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/bank-statement-cashflow-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -506,6 +562,14 @@
             <li>AR aging buckets: current, 1–30, 31–60 and 60+ days overdue</li>
             <li>Quarterly tax reserve, 5-sheet Excel report and offline dashboard</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>invoices.csv + expenses.csv in mixed currencies</dd></div>
+              <div><dt>After</dt><dd>12 branded PDF invoices · 3 overdue invoices, $14,250.10</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py build-all --data-dir samples --out-dir output</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/indie-freelancer-crypto-billing-studio-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/freelancer-invoice-cli-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -525,6 +589,14 @@
             <li>SKU variant HIGH RISK defect alerts</li>
             <li>5-sheet Excel report and zero-CDN offline HTML dashboard</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>3 review CSVs: Amazon, Etsy, Shopify Judge.me</dd></div>
+              <div><dt>After</dt><dd>52 reviews · top defect: Battery &amp; Power · 1 SKU HIGH RISK</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py analyze --input samples --output output</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/e-commerce-review-sentiment-defect-radar-pain-point-auditor-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/ecom-review-analyzer-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -544,6 +616,14 @@
             <li>3 publication themes plus a two-pass accurate table of contents</li>
             <li>Offline manuscript QA report</li>
           </ul>
+          <div class="proof">
+            <p class="proof-h">Sample run · before → after</p>
+            <dl class="ba">
+              <div><dt>Before</dt><dd>5 Markdown chapters incl. an Obsidian/Notion export</dd></div>
+              <div><dt>After</dt><dd>8-page executive PDF eBook · 850 words</dd></div>
+            </dl>
+            <p class="cli"><span class="cli-label">Try it</span><code><span class="prompt" aria-hidden="true">$</span> python main.py build --input samples/manuscript --output output/my_ebook.pdf --theme executive</code></p>
+          </div>
           <div class="card-actions">
             <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io/product/local-markdown-obsidian-notion-to-pdf-ebook-report-studio-v1-0" target="_blank" rel="noopener">Buy on Shoppex <span aria-hidden="true">↗</span></a>
             <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud/markdown-ebook-compiler-lite" target="_blank" rel="noopener">Free GitHub Lite</a>
@@ -602,34 +682,78 @@
     </section>
 
     <section class="section section-alt" id="hire">
-      <div class="wrap hire-grid">
-        <div>
-          <p class="kicker">// custom automation &amp; freelance</p>
-          <h2>Need a private automation built for your workflow?</h2>
-          <p class="section-sub">Custom offline Python automation for operators who can't upload their data to a cloud service. Tell me what files you have and what the output should look like.</p>
-
-          <div class="scope-grid">
-            <div class="scope"><h3>Reconciliation pipelines</h3><p>CSV, Excel and PDF matching pipelines that flag mismatches, missing records and duplicates.</p></div>
-            <div class="scope"><h3>Reporting tools</h3><p>Local financial, crypto and e-commerce reporting tools with Excel workbooks and HTML dashboards.</p></div>
-            <div class="scope"><h3>Batch automation</h3><p>Batch media and document automation: renaming, conversion, compression and watermarking.</p></div>
-            <div class="scope"><h3>Private desktop utilities</h3><p>Private desktop CLI tools and single-file HTML dashboards that run without internet access.</p></div>
-          </div>
+      <div class="wrap">
+        <div class="section-head dfy-head">
+          <p class="kicker">// done-for-you services</p>
+          <h2>Done-For-You Reports &amp; Custom Python / Google Sheets Automation <span class="h2-price">($99–$299)</span></h2>
+          <p class="section-sub">Don't want to run the tools yourself? Send your files and get the finished report or automation back. Fixed scope, fixed price, and your data is processed locally with zero cloud exposure.</p>
+          <ul class="dfy-badges">
+            <li><span class="dot" aria-hidden="true"></span> Crypto accepted: USDT / USDC / BTC</li>
+            <li><span class="dot" aria-hidden="true"></span> Contra accepted</li>
+            <li><span class="dot" aria-hidden="true"></span> Fixed-scope turnaround</li>
+            <li><span class="dot" aria-hidden="true"></span> Zero cloud exposure</li>
+          </ul>
         </div>
 
-        <aside class="hire-card">
-          <p class="mono hire-card-title">workflow.sh</p>
-          <ol class="steps">
-            <li><span class="step-n">1</span><div><strong>Spec</strong><p>You share sample files (redacted is fine) and the result you need.</p></div></li>
-            <li><span class="step-n">2</span><div><strong>Fixed Quote</strong><p>You get a fixed price and scope before any work starts.</p></div></li>
-            <li><span class="step-n">3</span><div><strong>Local Tested Deliverable</strong><p>You receive the tested tool, sample output and setup notes.</p></div></li>
-          </ol>
-          <a class="btn btn-primary btn-lg btn-block email-cta" href="mailto:jessjcccc-dzkmgc@mail.grokbot.com?subject=Custom%20offline%20Python%20automation"><span>Email for a custom quote</span><span class="email-addr"><span class="seg">jessjcccc-dzkmgc@</span><wbr><span class="seg">mail.grokbot.com</span></span></a>
-          <div class="hire-row">
-            <button class="btn btn-ghost" type="button" id="copy-email" data-email="jessjcccc-dzkmgc@mail.grokbot.com">Copy Email</button>
-            <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub Profile</a>
+        <div class="pkg-grid">
+          <article class="pkg">
+            <p class="pkg-tier mono">Package 01</p>
+            <p class="pkg-price">$99</p>
+            <h3>Done-For-You Audit &amp; Reconciliation Report</h3>
+            <p class="pkg-desc">For one reconciliation, payout, bank or review audit.</p>
+            <ul class="caps">
+              <li>Send raw CSV / PDF / bank / e-commerce exports, or a sanitized schema</li>
+              <li>Receive a cleaned multi-sheet Excel workbook</li>
+              <li>Plus an interactive offline HTML report</li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:jessjcccc-dzkmgc@mail.grokbot.com?subject=%2499%20Done-For-You%20Audit%20%26%20Reconciliation%20Report">Ask about $99 report</a>
+          </article>
+          <article class="pkg pkg-featured">
+            <p class="pkg-tier mono">Package 02</p>
+            <p class="pkg-price">$179</p>
+            <h3>Custom Local Python CLI &amp; Batch Pipeline</h3>
+            <p class="pkg-desc">A bespoke offline script you keep and rerun yourself.</p>
+            <ul class="caps">
+              <li>Built for your exact CSV / Excel / PDF / image workflow</li>
+              <li>Delivered with tests and a sample run</li>
+              <li>README and setup notes included</li>
+            </ul>
+            <a class="btn btn-primary" href="mailto:jessjcccc-dzkmgc@mail.grokbot.com?subject=%24179%20Custom%20Local%20Python%20CLI%20%26%20Batch%20Pipeline">Ask about $179 pipeline</a>
+          </article>
+          <article class="pkg">
+            <p class="pkg-tier mono">Package 03</p>
+            <p class="pkg-price">$299</p>
+            <h3>Custom Python + Google Sheets Automation Suite</h3>
+            <p class="pkg-desc">An end-to-end pipeline across Python and Google Sheets.</p>
+            <ul class="caps">
+              <li>Automated data pipeline, reconciliation or reporting dashboard</li>
+              <li>Tailored to your store, trading or ops stack</li>
+              <li>Python processing plus Google Sheets automation</li>
+            </ul>
+            <a class="btn btn-outline" href="mailto:jessjcccc-dzkmgc@mail.grokbot.com?subject=%24299%20Custom%20Python%20%2B%20Google%20Sheets%20Automation%20Suite">Ask about $299 suite</a>
+          </article>
+        </div>
+
+        <div class="dfy-contact">
+          <div class="dfy-steps">
+            <p class="mono hire-card-title">workflow.sh</p>
+            <ol class="steps">
+              <li><span class="step-n">1</span><div><strong>Spec</strong><p>You share sample files (redacted is fine) and the result you need.</p></div></li>
+              <li><span class="step-n">2</span><div><strong>Fixed Quote</strong><p>You get a fixed price and scope before any work starts.</p></div></li>
+              <li><span class="step-n">3</span><div><strong>Local Tested Deliverable</strong><p>You receive the tested report or tool, sample output and setup notes.</p></div></li>
+            </ol>
           </div>
-          <p class="copy-status" id="copy-status" aria-live="polite"></p>
-        </aside>
+          <div class="dfy-cta">
+            <p class="dfy-cta-label mono">Contact directly</p>
+            <p class="dfy-email mono"><span class="seg">jessjcccc-dzkmgc@</span><wbr><span class="seg">mail.grokbot.com</span></p>
+            <a class="btn btn-primary btn-lg btn-block" href="mailto:jessjcccc-dzkmgc@mail.grokbot.com?subject=Done-For-You%20%2F%20Custom%20Automation%20enquiry">Email for a fixed quote</a>
+            <div class="hire-row">
+              <button class="btn btn-ghost" type="button" id="copy-email" data-email="jessjcccc-dzkmgc@mail.grokbot.com">Copy Email</button>
+              <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub Profile</a>
+            </div>
+            <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
