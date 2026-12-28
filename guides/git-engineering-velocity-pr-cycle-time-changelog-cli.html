@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Git Velocity, PR Cycle-Time &amp; Auto-Changelog Offline CLI</title>
+  <meta name="description" content="Measure Git commit velocity, PR cycle-time P50/P95, hotspot file churn, and Conventional Changelogs offline in pure Python. Zero per-seat SaaS or repo tokens.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/git-engineering-velocity-pr-cycle-time-changelog-cli.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Git Velocity, PR Cycle-Time &amp; Auto-Changelog Offline CLI">
+  <meta property="og:description" content="Measure Git commit velocity, PR cycle-time P50/P95, hotspot file churn, and Conventional Changelogs offline in pure Python. Zero per-seat SaaS or repo tokens.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/git-engineering-velocity-pr-cycle-time-changelog-cli.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Git Velocity, PR Cycle-Time &amp; Auto-Changelog Offline CLI">
+  <meta name="twitter:description" content="Measure Git commit velocity, PR cycle-time P50/P95, hotspot file churn, and Conventional Changelogs offline in pure Python. Zero per-seat SaaS or repo tokens.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Git Engineering Velocity CLI require GitHub OAuth apps or cloud repository permissions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. git_velocity_cli.py reads directly from your local Git repository via git log or from exported JSON history fixtures. Your proprietary source code, commit messages, and contributor metrics never leave your machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What engineering metrics does git_velocity_cli.py calculate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It computes total commits, active author count, total lines changed, commits per contributor, PR cycle-time P50 (median) and P95 latency in hours, and ranked hotspot files with the highest churn touch counts."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the automatic release notes generator categorize commits?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CLI parses Conventional Commit prefixes—such as feat, fix, perf, and chore—and groups commit summaries with short hashes into a clean CHANGELOG_AUTO.md file ready for GitHub Releases or sprint demos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require pip install, Node.js, or external BI tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs on the pure Python 3 standard library on macOS, Linux, and Windows with zero pip install commands and generates a self-contained dark-theme velocity_dashboard.html you can open in any local browser."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use git_velocity_cli.py on air-gapped or private enterprise repositories?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because it makes zero network requests and needs no external tokens or SaaS accounts, it works cleanly on air-gapped developer laptops, private self-hosted GitLab/Gitea instances, and CI runners."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Git Engineering Velocity, PR Cycle-Time &amp; Auto-Changelog Offline CLI</h1>
+<p>Engineering analytics platforms like LinearB and Swarmia charge per-developer monthly subscriptions and demand broad OAuth permissions across your private GitHub or GitLab organizations. For small engineering teams, tech leads, and indie studios, that means paying hundreds of dollars a month just to answer four basic sprint questions: <em>How fast are PRs merging (P50/P95)? Which files are churning nonstop? Who shipped what? And what goes into this week&#x27;s release notes?</em></p>
+<p><strong>Git Engineering Velocity, PR Cycle-Time &amp; Release Notes Offline CLI v1.0</strong> answers all four directly from your local Git repository using the <strong>pure Python 3 standard library</strong> (zero <code>pip install</code>, zero cloud tokens, zero per-seat fees).</p>
+<hr class="guide-hr">
+<h2>Offline Git Velocity CLI vs. Cloud Engineering Analytics SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud Analytics SaaS (LinearB / Swarmia / Jellyfish)</th><th>Git Engineering Velocity Offline CLI v1.0</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Recurring monthly per-seat SaaS subscription</td><td><strong>$24 Early-Bird one-time</strong> (Regular $34)</td></tr><tr><td><strong>Repository Access &amp; Privacy</strong></td><td>Requires GitHub/GitLab OAuth app &amp; cloud ingestion</td><td><strong>100% offline</strong> — reads local <code>git log</code> or JSON fixtures</td></tr><tr><td><strong>PR Cycle-Time Metrics</strong></td><td>Hosted web charts</td><td>Local P50 &amp; P95 cycle-time calculation in hours</td></tr><tr><td><strong>Hotspot File Churn Detection</strong></td><td>Paid code-health module</td><td>Built-in ranked <code>top_hotspot_files</code> touch counter</td></tr><tr><td><strong>Conventional Commit Release Notes</strong></td><td>Separate changelog tool or manual drafting</td><td>Auto-categorized <code>CHANGELOG_AUTO.md</code> (<code>feat</code>, <code>fix</code>, <code>perf</code>, <code>chore</code>)</td></tr><tr><td><strong>Executive Visual Scorecard</strong></td><td>Requires SaaS login</td><td>Self-contained dark-theme <code>velocity_dashboard.html</code></td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Four Engineering Signals You Get Without Cloud OAuth</h2>
+<p>Rather than deploying hosted webhooks or granting third-party SaaS vendors read access to private source repositories, <code>git_velocity_cli.py</code> extracts four practical sprint signals directly from local Git history:</p>
+<ol class="guide-olist"><li><strong>PR Cycle-Time Distribution (<code>P50</code> &amp; <code>P95</code>)</strong>: Tracks both median delivery speed (<code>P50</code>) and tail latency (<code>P95</code>) in hours so you can spot stalled code reviews before they silently drag down a release.</li><li><strong>Contributor Throughput &amp; Code Volume</strong>: Summarizes total commits, active author count, commits per contributor, and total lines changed across any sprint window or release tag.</li><li><strong>Hotspot File Churn Detection</strong>: Counts repeated file touches across commits (<code>top_hotspot_files</code>) to highlight fragile modules—such as billing or authentication files—that attract recurring bug fixes and deserve targeted refactoring.</li><li><strong>Conventional Commit Release Notes (<code>CHANGELOG_AUTO.md</code>)</strong>: Automatically parses <code>feat</code>, <code>fix</code>, <code>perf</code>, and <code>chore</code> prefixes with short commit hashes so release notes are generated in seconds rather than assembled by hand before every deploy.</li></ol>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled launcher (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 git_velocity_cli.py --history-json samples/sample_git_history.json --out-dir output/sample_run --json</code></pre>
+<p>Below is the exact JSON metrics output captured from a real local execution on the bundled sample fixture (<code>demo_output/velocity_metrics.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;commit_count&quot;: 6,
+  &quot;author_count&quot;: 3,
+  &quot;total_lines_changed&quot;: 588,
+  &quot;pr_cycle_p50_hours&quot;: 3.6,
+  &quot;pr_cycle_p95_hours&quot;: 6.5,
+  &quot;commits_by_author&quot;: {
+    &quot;alex&quot;: 3,
+    &quot;maya&quot;: 2,
+    &quot;liam&quot;: 1
+  },
+  &quot;top_hotspot_files&quot;: [
+    { &quot;file&quot;: &quot;src/billing/dunning.py&quot;, &quot;touches&quot;: 3 },
+    { &quot;file&quot;: &quot;src/cli/report.py&quot;, &quot;touches&quot;: 2 },
+    { &quot;file&quot;: &quot;tests/test_dunning.py&quot;, &quot;touches&quot;: 1 }
+  ],
+  &quot;changelog_sections&quot;: {
+    &quot;feat&quot;: [
+      &quot;add Stripe dunning retry queue (`a1b2c3d`)&quot;,
+      &quot;export dark-theme HTML scorecard (`d4e5f6a`)&quot;
+    ],
+    &quot;fix&quot;: [
+      &quot;prevent token refresh race condition (`b2c3d4e`)&quot;,
+      &quot;handle UTF-8 BOM from Excel exports (`e5f6a7b`)&quot;
+    ],
+    &quot;perf&quot;: [
+      &quot;add composite index on orders(user_id,status) (`c3d4e5f`)&quot;
+    ],
+    &quot;chore&quot;: [
+      &quot;verify zip CRC integrity in release script (`f6a7b8c`)&quot;
+    ]
+  }
+}</code></pre>
+<p>From the sample sprint history, the CLI immediately surfaces <strong>6 commits across 3 authors</strong>, <strong>588 total lines changed</strong>, a <strong>3.6-hour P50 (median)</strong> and <strong>6.5-hour P95 PR cycle time</strong>, flags <code>src/billing/dunning.py</code> (<strong>3 touches</strong>) and <code>src/cli/report.py</code> (<strong>2 touches</strong>) as top churn hotspots needing refactor attention, and compiles all 6 Conventional Commits into <code>CHANGELOG_AUTO.md</code> alongside a standalone dark-theme <code>velocity_dashboard.html</code>.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Sprint &amp; Release Workflow</h2>
+<ol class="guide-olist"><li><strong>Run against a live local repo or JSON export</strong>: Point <code>git_velocity_cli.py</code> at your repository before every sprint retro or tagged release.</li><li><strong>Inspect P50/P95 PR cycle-time and hotspots</strong>: Spot review bottlenecks and high-churn files (<code>src/billing/dunning.py</code>) before technical debt slows down the next sprint.</li><li><strong>Publish <code>CHANGELOG_AUTO.md</code></strong>: Paste the auto-grouped <code>feat</code>, <code>fix</code>, <code>perf</code>, and <code>chore</code> sections straight into GitHub Releases or customer release notes.</li><li><strong>Share <code>velocity_dashboard.html</code></strong>: Drop the standalone dark-theme HTML report into Slack or email for stakeholders—zero cloud dashboard seats required.</li></ol>
+<hr class="guide-hr">
+<h2>What Is Included in the Pro CLI Pack ($24 Early-Bird)</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Component</th><th>Included in Git Engineering Velocity CLI v1.0</th></tr></thead><tbody><tr><td><code>git_velocity_cli.py</code> (Pure Python 3 stdlib, zero <code>pip install</code>)</td><td>Included</td></tr><tr><td>Live <code>git log</code> + JSON History Fixture Ingestion</td><td>Included</td></tr><tr><td>PR Cycle-Time P50 &amp; P95 + Contributor Commit Breakdown</td><td>Included</td></tr><tr><td>Ranked Hotspot File Churn Detector</td><td>Included</td></tr><tr><td>Auto-Categorized <code>CHANGELOG_AUTO.md</code> (Conventional Commits)</td><td>Included</td></tr><tr><td>Dark-Theme <code>velocity_dashboard.html</code> + <code>velocity_metrics.json</code></td><td>Included</td></tr><tr><td>Sample History Fixture + Win/Mac/Linux Launchers + <code>unittest</code> Suite</td><td>Included</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does Git Engineering Velocity CLI require GitHub OAuth apps or cloud repository permissions?</h3>
+<p>No. git_velocity_cli.py reads directly from your local Git repository via git log or from exported JSON history fixtures. Your proprietary source code, commit messages, and contributor metrics never leave your machine.</p>
+<h3>What engineering metrics does git_velocity_cli.py calculate?</h3>
+<p>It computes total commits, active author count, total lines changed, commits per contributor, PR cycle-time P50 (median) and P95 latency in hours, and ranked hotspot files with the highest churn touch counts.</p>
+<h3>How does the automatic release notes generator categorize commits?</h3>
+<p>The CLI parses Conventional Commit prefixes—such as feat, fix, perf, and chore—and groups commit summaries with short hashes into a clean CHANGELOG_AUTO.md file ready for GitHub Releases or sprint demos.</p>
+<h3>Does it require pip install, Node.js, or external BI tools?</h3>
+<p>No. It runs on the pure Python 3 standard library on macOS, Linux, and Windows with zero pip install commands and generates a self-contained dark-theme velocity_dashboard.html you can open in any local browser.</p>
+<h3>Can I use git_velocity_cli.py on air-gapped or private enterprise repositories?</h3>
+<p>Yes. Because it makes zero network requests and needs no external tokens or SaaS accounts, it works cleanly on air-gapped developer laptops, private self-hosted GitLab/Gitea instances, and CI runners.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Get the complete offline Git velocity CLI ($24 Early-Bird · Value $34, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/git-engineering-velocity-pr-cycle-time-release-notes-offline-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">Git Engineering Velocity, PR Cycle-Time &amp; Release Notes Offline CLI v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/git-engineering-velocity-pr-cycle-time-release-notes-offline-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">Get Git Engineering Velocity, PR Cycle-Time &amp; Release Notes Offline CLI v1.0 ($24 Early-Bird (Value $34)) ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agency Proposal, SOW &amp; Scope-Creep Margin Calculator CLI</title>
+  <meta name="description" content="Calculate freelance and agency project quotes, contingency, change orders, and gross margin offline in pure Python. Includes 4 SOW templates + HTML quotes.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/indie-dev-agency-proposal-sow-scope-creep-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Agency Proposal, SOW &amp; Scope-Creep Margin Calculator CLI">
+  <meta property="og:description" content="Calculate freelance and agency project quotes, contingency, change orders, and gross margin offline in pure Python. Includes 4 SOW templates + HTML quotes.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/indie-dev-agency-proposal-sow-scope-creep-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Agency Proposal, SOW &amp; Scope-Creep Margin Calculator CLI">
+  <meta name="twitter:description" content="Calculate freelance and agency project quotes, contingency, change orders, and gross margin offline in pure Python. Includes 4 SOW templates + HTML quotes.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Proposal & SOW Margin Calculator require PandaDoc, Proposify, or any cloud account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both the 4 English Markdown templates and proposal_cli.py run 100% locally offline using the pure Python 3 standard library. Your client pricing, contractor costs, and gross margin figures never touch a third-party SaaS server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does proposal_cli.py handle scope creep and change orders?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your JSON project spec separates base milestones, percentage contingency buffers, and explicit change orders with their own bill rates and direct costs. The CLI recalculates total hours, total quote, gross profit, gross margin percentage, and effective hourly rate automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What templates are included in the Pro Kit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The kit includes four reusable English client templates under templates/: Project Proposal, Statement of Work (SOW), Scope-Creep Change Order, and Milestone Invoice Schedule."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What output formats does proposal_cli.py generate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From a single JSON project spec, proposal_cli.py generates a branded client-ready HTML proposal (proposal_client_ready.html) ready to print to PDF, plus structured Markdown and JSON margin reports (margin_report.json) for internal tracking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between agency-margin-calc-lite and the $19 Early-Bird Pro Kit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MIT-licensed agency-margin-calc-lite repo gives you core base quote and gross margin calculation from JSON. The $19 Early-Bird Pro Kit adds the 4 English Proposal/SOW/Change-Order/Milestone templates, scope-creep change-order and contingency modeling, branded client-ready HTML quote export, cross-platform launch scripts, and a unittest suite."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Indie Dev &amp; Agency Proposal, SOW &amp; Scope-Creep Margin Calculator</h1>
+<p>Most freelance developers and small technical agencies do not lose money because their code is bad—they lose money because quotes are eyeballed in ad-hoc docs, direct contractor costs are never subtracted from milestones, and &quot;quick extra features&quot; slip into fixed-bid work without a signed Change Order. Meanwhile, cloud proposal platforms like PandaDoc and Proposify charge recurring monthly seat fees just to assemble simple milestone tables.</p>
+<p><strong>Indie Dev &amp; Agency Proposal, SOW &amp; Scope-Creep Kit + Local CLI v1.0</strong> combines <strong>4 battle-tested English client templates</strong> with an <strong>offline Python 3 stdlib margin engine</strong> (<code>proposal_cli.py</code>). Define milestones, contingency %, direct costs, and change orders in one clean JSON spec, verify your real gross margin locally with exact <code>Decimal</code> math, and export a branded client-ready HTML quote in seconds.</p>
+<hr class="guide-hr">
+<h2>Offline Proposal &amp; Margin CLI vs. Cloud Proposal SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud Proposal SaaS (PandaDoc / Proposify / Bonsai)</th><th>Agency Proposal, SOW &amp; Scope-Creep Kit v1.0</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Recurring monthly per-seat subscription</td><td><strong>$19 Early-Bird one-time</strong> (Regular $29)</td></tr><tr><td><strong>Client Pricing &amp; Margin Privacy</strong></td><td>Stored on third-party SaaS servers</td><td><strong>100% offline</strong> — JSON specs stay on your disk</td></tr><tr><td><strong>Exact Margin &amp; Effective Hourly Math</strong></td><td>Usually separate from proposal builder</td><td>Built-in exact <code>Decimal</code> gross profit &amp; margin engine</td></tr><tr><td><strong>Scope-Creep Change Order Modeling</strong></td><td>Manual line-item edits</td><td>First-class <code>change_orders</code> array + dedicated SOW template</td></tr><tr><td><strong>Client-Ready Deliverable</strong></td><td>Proprietary web viewer or paywalled PDF</td><td>Standalone branded HTML quote (print/save to PDF anywhere)</td></tr><tr><td><strong>Runtime Dependencies</strong></td><td>Browser + cloud login</td><td>Pure Python 3 stdlib (zero <code>pip install</code>)</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>What Ships Inside the Kit</h2>
+<ol class="guide-olist"><li><strong>4 Reusable English Templates (<code>templates/</code>)</strong>:</li></ol>
+<ul class="guide-list"><li><strong>Project Proposal</strong> — Executive summary, deliverables, timeline, and investment breakdown.</li><li><strong>Statement of Work (SOW)</strong> — Explicit in-scope vs. out-of-scope boundaries, acceptance criteria, and payment gates.</li><li><strong>Scope-Creep Change Order</strong> — Formal add-on pricing and schedule impact sign-off before extra work starts.</li><li><strong>Milestone Invoice Schedule</strong> — Deposit, midpoint, and handoff billing structure.</li></ul>
+<ol class="guide-olist"><li><strong><code>proposal_cli.py</code> (Exact <code>Decimal</code> Engine)</strong>:</li></ol>
+<ul class="guide-list"><li>Separates client-facing bill rates from internal direct costs so you see true <strong>gross profit</strong>, <strong>gross margin %</strong>, and <strong>effective hourly rate</strong> before sending any quote.</li><li>Exports <code>proposal_client_ready.html</code>, Markdown summary, and <code>margin_report.json</code> in one run.</li></ul>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled launcher (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 proposal_cli.py --spec samples/sample_project_spec.json --out-dir output/sample_run --json</code></pre>
+<p>Below is the exact JSON report captured from a real local execution on the bundled sample spec (<code>demo_output/margin_report.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;studio_name&quot;: &quot;Northstar Indie Dev Studio&quot;,
+  &quot;client_name&quot;: &quot;Acme Commerce Ltd.&quot;,
+  &quot;project_name&quot;: &quot;Automated Stripe &amp; Inventory Sync Pipeline&quot;,
+  &quot;base_hours&quot;: 52.0,
+  &quot;change_order_hours&quot;: 8.0,
+  &quot;total_hours&quot;: 60.0,
+  &quot;base_subtotal_usd&quot;: 6500.0,
+  &quot;contingency_pct&quot;: 10.0,
+  &quot;contingency_usd&quot;: 650.0,
+  &quot;change_orders_usd&quot;: 1120.0,
+  &quot;total_quote_usd&quot;: 8270.0,
+  &quot;total_direct_cost_usd&quot;: 2960.0,
+  &quot;gross_profit_usd&quot;: 5310.0,
+  &quot;gross_margin_pct&quot;: 64.21,
+  &quot;effective_hourly_rate_usd&quot;: 137.83,
+  &quot;milestones&quot;: [
+    {
+      &quot;name&quot;: &quot;M1: Architecture &amp; CSV/API Ingestion&quot;,
+      &quot;hours&quot;: 18.0,
+      &quot;bill_rate_usd&quot;: 125.0,
+      &quot;price_usd&quot;: 2250.0,
+      &quot;cost_usd&quot;: 810.0
+    },
+    {
+      &quot;name&quot;: &quot;M2: Reconciliation Engine &amp; Unit Tests&quot;,
+      &quot;hours&quot;: 24.0,
+      &quot;bill_rate_usd&quot;: 125.0,
+      &quot;price_usd&quot;: 3000.0,
+      &quot;cost_usd&quot;: 1080.0
+    },
+    {
+      &quot;name&quot;: &quot;M3: Deployment, Runbook &amp; Handoff&quot;,
+      &quot;hours&quot;: 10.0,
+      &quot;bill_rate_usd&quot;: 125.0,
+      &quot;price_usd&quot;: 1250.0,
+      &quot;cost_usd&quot;: 450.0
+    }
+  ],
+  &quot;change_orders&quot;: [
+    {
+      &quot;name&quot;: &quot;CO-01: Extra Multi-Currency Tax Export&quot;,
+      &quot;hours&quot;: 8.0,
+      &quot;bill_rate_usd&quot;: 140.0,
+      &quot;price_usd&quot;: 1120.0,
+      &quot;cost_usd&quot;: 400.0
+    }
+  ]
+}</code></pre>
+<p>In one pass, the CLI verifies that the <strong>52.0 base hours</strong> ($6,500.00 subtotal across M1–M3) plus a <strong>10.0% contingency buffer ($650.00)</strong> and <strong>CO-01 ($1,120.00 for 8.0 hours)</strong> total <strong>$8,270.00</strong> against <strong>$2,960.00</strong> in direct costs—locking in <strong>$5,310.00 gross profit (64.21% gross margin)</strong> and an effective rate of <strong>$137.83/hr</strong>—while simultaneously writing <code>proposal_client_ready.html</code> with internal cost fields cleanly stripped from the client view.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Quoting Workflow</h2>
+<ol class="guide-olist"><li><strong>Duplicate <code>sample_project_spec.json</code></strong>: Fill in client name, milestone hours, bill rates, internal cost rates, and contingency percentage.</li><li><strong>Run <code>proposal_cli.py</code> locally</strong>: Check <code>gross_margin_pct</code> and <code>effective_hourly_rate_usd</code> before quoting—if margin dips below your floor, adjust scope or rates immediately.</li><li><strong>Send the client-ready quote + SOW</strong>: Print <code>proposal_client_ready.html</code> to PDF and attach the matching SOW and Milestone Invoice Schedule from <code>templates/</code>.</li><li><strong>Log mid-project requests as Change Orders</strong>: Whenever a client asks for an out-of-scope addition, append it to <code>change_orders</code>, re-run the CLI, and issue the Change Order template before writing code.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starter vs. Full Pro Kit</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Feature</th><th><code>agency-margin-calc-lite</code> (Free, MIT)</th><th>Agency Proposal, SOW &amp; Scope-Creep Kit v1.0 ($19 Early-Bird)</th></tr></thead><tbody><tr><td>Pure Python 3 stdlib (zero <code>pip install</code>)</td><td>Included</td><td>Included</td></tr><tr><td>Base project quote &amp; gross margin calculator</td><td>Included</td><td>Included</td></tr><tr><td>Contingency % &amp; Scope-Creep Change Order engine</td><td>—</td><td>Included</td></tr><tr><td>4 English Templates (Proposal, SOW, Change Order, Milestones)</td><td>—</td><td>Included</td></tr><tr><td>Branded client-ready <code>proposal_client_ready.html</code> export</td><td>—</td><td>Included</td></tr><tr><td>Windows <code>.bat</code> + macOS/Linux <code>.sh</code> launchers &amp; <code>unittest</code> suite</td><td>Basic tests</td><td>Full launcher pack + <code>unittest</code> suite</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does the Proposal &amp; SOW Margin Calculator require PandaDoc, Proposify, or any cloud account?</h3>
+<p>No. Both the 4 English Markdown templates and proposal_cli.py run 100% locally offline using the pure Python 3 standard library. Your client pricing, contractor costs, and gross margin figures never touch a third-party SaaS server.</p>
+<h3>How does proposal_cli.py handle scope creep and change orders?</h3>
+<p>Your JSON project spec separates base milestones, percentage contingency buffers, and explicit change orders with their own bill rates and direct costs. The CLI recalculates total hours, total quote, gross profit, gross margin percentage, and effective hourly rate automatically.</p>
+<h3>What templates are included in the Pro Kit?</h3>
+<p>The kit includes four reusable English client templates under templates/: Project Proposal, Statement of Work (SOW), Scope-Creep Change Order, and Milestone Invoice Schedule.</p>
+<h3>What output formats does proposal_cli.py generate?</h3>
+<p>From a single JSON project spec, proposal_cli.py generates a branded client-ready HTML proposal (proposal_client_ready.html) ready to print to PDF, plus structured Markdown and JSON margin reports (margin_report.json) for internal tracking.</p>
+<h3>What is the difference between agency-margin-calc-lite and the $19 Early-Bird Pro Kit?</h3>
+<p>The MIT-licensed agency-margin-calc-lite repo gives you core base quote and gross margin calculation from JSON. The $19 Early-Bird Pro Kit adds the 4 English Proposal/SOW/Change-Order/Milestone templates, scope-creep change-order and contingency modeling, branded client-ready HTML quote export, cross-platform launch scripts, and a unittest suite.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Try the free open-source starter</strong>: <a href="https://github.com/jessjcccc-cloud/agency-margin-calc-lite" target="_blank" rel="noopener">agency-margin-calc-lite on GitHub</a></li><li><strong>Get the complete Proposal, SOW &amp; CLI kit ($19 Early-Bird · Value $29, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/indie-dev-agency-proposal-sow-scope-creep-kit-local-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Indie Dev &amp; Agency Proposal, SOW &amp; Scope-Creep Kit + Local CLI v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/indie-dev-agency-proposal-sow-scope-creep-kit-local-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Get Indie Dev &amp; Agency Proposal, SOW &amp; Scope-Creep Kit + Local CLI v1.0 ($19 Early-Bird (Value $29)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/agency-margin-calc-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

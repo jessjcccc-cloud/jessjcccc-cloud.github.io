@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Shorts Silence-Cut &amp; Local Whisper Caption CLI</title>
+  <meta name="description" content="Cut dead-air silence, transcribe with local faster-whisper, burn styled vertical captions, and reframe 9:16 Shorts offline. Zero monthly SaaS or watermarks.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/offline-shorts-silence-cut-local-whisper-captions.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline Shorts Silence-Cut &amp; Local Whisper Caption CLI">
+  <meta property="og:description" content="Cut dead-air silence, transcribe with local faster-whisper, burn styled vertical captions, and reframe 9:16 Shorts offline. Zero monthly SaaS or watermarks.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/offline-shorts-silence-cut-local-whisper-captions.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Offline Shorts Silence-Cut &amp; Local Whisper Caption CLI">
+  <meta name="twitter:description" content="Cut dead-air silence, transcribe with local faster-whisper, burn styled vertical captions, and reframe 9:16 Shorts offline. Zero monthly SaaS or watermarks.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can Shorts Silence-Cut & Caption Studio run on a regular CPU without an NVIDIA GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The caption command extracts 16kHz mono WAV audio via ffmpeg first and runs faster-whisper locally on CPU (auto, English, or Chinese), so it works on standard Windows, macOS, and Linux laptops without requiring a dedicated GPU or cloud API key."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the pipeline extract a 16kHz mono WAV before running faster-whisper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Extracting a clean 16kHz mono WAV via ffmpeg first avoids PyAV container decoding errors common with screen recordings, variable-frame-rate phone footage, and gaming highlight clips, making local transcription far more reliable."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if auto-editor is not installed on a machine?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The cut subcommand uses auto-editor by default to remove silent pauses and includes a built-in ffmpeg silence-removal fallback so your local workflow keeps running even in minimal environments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can it convert 16:9 horizontal clips into 9:16 vertical Shorts or Reels?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The reframe subcommand converts 16:9 landscape footage into 1080x1920 9:16 vertical video using either a clean center crop or a blurred background layout, ready for YouTube Shorts, TikTok, and Instagram Reels."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between shorts-caption-lite and the $24 Early-Bird Pro Studio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MIT-licensed shorts-caption-lite repo handles ffmpeg 16kHz WAV extraction and local faster-whisper SRT subtitle generation. The $24 Early-Bird Pro Studio adds automatic silence cutting via auto-editor with ffmpeg fallback, three vertical-safe caption burn-in presets (clean, bold, highlight), 9:16 reframing, one-command end-to-end pipeline mode, and folder batch processing with CSV manifests."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Offline Shorts Silence-Cut &amp; Local Whisper Caption Pipeline</h1>
+<p>Short-form video editors like Descript, CapCut Pro, and OpusClip lock basic workflows—trimming dead air, generating subtitles, and burning vertical captions—behind monthly subscriptions, upload queues, minute caps, and export watermarks. If you publish talking-head clips, coding tutorials, gaming highlights, or podcast snippets every week, uploading multi-gigabyte raw MP4s to cloud servers slows down every single edit.</p>
+<p><strong>Shorts Silence-Cut &amp; Caption Studio v1.0</strong> turns raw footage into upload-ready 9:16 Shorts, Reels, and TikToks in <strong>one local command</strong> using battle-tested open-source tools (<code>ffmpeg</code>, <code>auto-editor</code>, and local <code>faster-whisper</code>). Zero cloud uploads, zero per-minute transcription fees, and zero API keys.</p>
+<hr class="guide-hr">
+<h2>Offline Python Video Pipeline vs. Cloud Captioning SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud Video SaaS (Descript / OpusClip / Submagic)</th><th>Shorts Silence-Cut &amp; Caption Studio v1.0</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Monthly subscription + minute/credit caps</td><td><strong>$24 Early-Bird one-time</strong> (Regular $34)</td></tr><tr><td><strong>Raw Video Uploads</strong></td><td>Required before editing or transcribing</td><td><strong>100% local</strong> — raw footage never leaves your disk</td></tr><tr><td><strong>Silence Removal</strong></td><td>Cloud timeline or manual waveform cuts</td><td>Automated <code>auto-editor</code> + <code>ffmpeg</code> fallback</td></tr><tr><td><strong>Speech-to-Text Captions</strong></td><td>Cloud API metering per minute</td><td>Local CPU <code>faster-whisper</code> (<code>auto</code> / <code>en</code> / <code>zh</code>)</td></tr><tr><td><strong>Styled Caption Burn-In</strong></td><td>Web editor presets, often watermarked on free tier</td><td>3 local presets (<code>clean</code>, <code>bold</code>, <code>highlight</code>), zero watermark</td></tr><tr><td><strong>Folder Batch Automation</strong></td><td>Rarely scriptable from terminal</td><td>Native <code>batch</code> command + CSV manifest output</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Five Modular Commands or One End-to-End Pipeline</h2>
+<p><code>shorts_studio.py</code> exposes clean subcommands so you can run individual stages or chain everything automatically:</p>
+<ul class="guide-list"><li><strong><code>cut</code></strong>: Detects and removes silent pauses via <code>auto-editor</code> (with a built-in <code>ffmpeg</code> fallback), tightening pacing immediately without touching a GUI timeline.</li><li><strong><code>caption</code></strong>: Extracts 16kHz mono WAV audio via <code>ffmpeg</code> first to avoid PyAV container crashes, then transcribes locally on CPU with <code>faster-whisper</code> (<code>auto</code>, <code>en</code>, or <code>zh</code>) into both <code>.srt</code> and styled <code>.ass</code> subtitle files.</li><li><strong><code>burn</code></strong>: Burns vertical-safe captions using <code>clean</code>, <code>bold</code>, or <code>highlight</code> presets with cross-platform Windows, macOS, and Linux subtitle path escaping.</li><li><strong><code>reframe</code></strong>: Converts 16:9 landscape recordings into 1080×1920 9:16 vertical video using <code>center</code> crop or <code>blur</code> background mode.</li><li><strong><code>pipeline</code> &amp; <code>batch</code></strong>: Runs the complete cut → caption → burn workflow on a single clip or processes an entire folder of raw clips with a structured CSV manifest.</li></ul>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled demo script (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 shorts_studio.py pipeline samples/demo_with_silence.mp4 \
+  --out-dir output/sample_run \
+  --srt samples/demo_captions.srt \
+  --style bold --json</code></pre>
+<p>Below is the exact JSON metrics payload captured from a real local execution on this Linux box (<code>demo_output/before_after_metrics.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;reframe&quot;: null,
+  &quot;cut&quot;: {
+    &quot;input&quot;: &quot;samples/demo_with_silence.mp4&quot;,
+    &quot;output&quot;: &quot;output/sample_run/demo_with_silence_cut.mp4&quot;,
+    &quot;engine&quot;: &quot;auto-editor&quot;,
+    &quot;before_sec&quot;: 10.0,
+    &quot;after_sec&quot;: 6.25,
+    &quot;saved_sec&quot;: 3.75,
+    &quot;saved_pct&quot;: 37.5
+  },
+  &quot;caption&quot;: {
+    &quot;srt&quot;: &quot;samples/demo_captions.srt&quot;,
+    &quot;mode&quot;: &quot;provided_srt&quot;
+  },
+  &quot;burn&quot;: {
+    &quot;input&quot;: &quot;output/sample_run/demo_with_silence_cut.mp4&quot;,
+    &quot;subtitles&quot;: &quot;samples/demo_captions.srt&quot;,
+    &quot;output&quot;: &quot;output/sample_run/demo_with_silence_final_captioned.mp4&quot;,
+    &quot;style&quot;: &quot;bold&quot;,
+    &quot;duration_sec&quot;: 6.25
+  }
+}</code></pre>
+<p>On the 10.0-second sample clip containing dead-air gaps, <code>auto-editor</code> trimmed <strong>3.75 seconds of silence (37.5% shorter)</strong> down to a tight <strong>6.25-second</strong> cut, then burned the <code>bold</code> vertical caption preset directly into <code>demo_with_silence_final_captioned.mp4</code> with zero manual timeline work.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Creator Workflow</h2>
+<ol class="guide-olist"><li><strong>Install local open-source prerequisites once</strong>: Install <code>ffmpeg</code> (<code>brew install ffmpeg</code>, <code>winget install Gyan.FFmpeg</code>, or <code>apt install ffmpeg</code>) and run <code>pip install -r requirements.txt</code> (<code>auto-editor</code>, <code>faster-whisper</code>).</li><li><strong>Drop raw clips into an input folder</strong>: Works with talking-head MP4s, OBS screen recordings, and gaming highlights.</li><li><strong>Run <code>pipeline</code> or <code>batch</code></strong>: Trim dead air, generate local Whisper subtitles (or pass a pre-edited <code>.srt</code>), and burn your chosen caption preset (<code>clean</code>, <code>bold</code>, or <code>highlight</code>).</li><li><strong>Upload clean, watermark-free MP4s</strong>: Review the JSON metrics or batch CSV manifest and publish directly to YouTube Shorts, TikTok, or Reels.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starter vs. Full Pro Studio</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Feature</th><th><code>shorts-caption-lite</code> (Free, MIT)</th><th>Shorts Silence-Cut &amp; Caption Studio v1.0 ($24 Early-Bird)</th></tr></thead><tbody><tr><td><code>ffmpeg</code> 16kHz WAV extraction + CPU <code>faster-whisper</code> SRT</td><td>Included</td><td>Included</td></tr><tr><td>Automatic silence cutting (<code>auto-editor</code> + <code>ffmpeg</code> fallback)</td><td>—</td><td>Included</td></tr><tr><td>Styled <code>.ass</code> subtitle generation &amp; 3 burn-in presets</td><td>—</td><td>Included (<code>clean</code>, <code>bold</code>, <code>highlight</code>)</td></tr><tr><td>16:9 → 1080×1920 9:16 <code>reframe</code> (<code>center</code> / <code>blur</code>)</td><td>—</td><td>Included</td></tr><tr><td>End-to-end <code>pipeline</code> + folder <code>batch</code> CSV manifest</td><td>—</td><td>Included</td></tr><tr><td>Cross-platform subtitle path escaping + <code>unittest</code> suite</td><td>Basic tests</td><td>Full Win/Mac/Linux launchers + <code>unittest</code> suite</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Can Shorts Silence-Cut &amp; Caption Studio run on a regular CPU without an NVIDIA GPU?</h3>
+<p>Yes. The caption command extracts 16kHz mono WAV audio via ffmpeg first and runs faster-whisper locally on CPU (auto, English, or Chinese), so it works on standard Windows, macOS, and Linux laptops without requiring a dedicated GPU or cloud API key.</p>
+<h3>Why does the pipeline extract a 16kHz mono WAV before running faster-whisper?</h3>
+<p>Extracting a clean 16kHz mono WAV via ffmpeg first avoids PyAV container decoding errors common with screen recordings, variable-frame-rate phone footage, and gaming highlight clips, making local transcription far more reliable.</p>
+<h3>What happens if auto-editor is not installed on a machine?</h3>
+<p>The cut subcommand uses auto-editor by default to remove silent pauses and includes a built-in ffmpeg silence-removal fallback so your local workflow keeps running even in minimal environments.</p>
+<h3>Can it convert 16:9 horizontal clips into 9:16 vertical Shorts or Reels?</h3>
+<p>Yes. The reframe subcommand converts 16:9 landscape footage into 1080x1920 9:16 vertical video using either a clean center crop or a blurred background layout, ready for YouTube Shorts, TikTok, and Instagram Reels.</p>
+<h3>What is the difference between shorts-caption-lite and the $24 Early-Bird Pro Studio?</h3>
+<p>The MIT-licensed shorts-caption-lite repo handles ffmpeg 16kHz WAV extraction and local faster-whisper SRT subtitle generation. The $24 Early-Bird Pro Studio adds automatic silence cutting via auto-editor with ffmpeg fallback, three vertical-safe caption burn-in presets (clean, bold, highlight), 9:16 reframing, one-command end-to-end pipeline mode, and folder batch processing with CSV manifests.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Try the free open-source starter</strong>: <a href="https://github.com/jessjcccc-cloud/shorts-caption-lite" target="_blank" rel="noopener">shorts-caption-lite on GitHub</a></li><li><strong>Get the complete offline video pipeline ($24 Early-Bird · Value $34, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/shorts-silence-cut-caption-studio-v1-0-offline-video-pipeline-early-bird-24-value-34" target="_blank" rel="noopener">Shorts Silence-Cut &amp; Caption Studio v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/shorts-silence-cut-caption-studio-v1-0-offline-video-pipeline-early-bird-24-value-34" target="_blank" rel="noopener">Get Shorts Silence-Cut &amp; Caption Studio v1.0 (Offline Video Pipeline) ($24 Early-Bird (Value $34)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/shorts-caption-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

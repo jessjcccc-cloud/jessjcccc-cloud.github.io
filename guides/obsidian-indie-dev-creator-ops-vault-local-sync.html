@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obsidian Indie Dev Ops Vault + Offline Python Sync CLI</title>
+  <meta name="description" content="Manage projects, weekly reviews, release checklists, and revenue in an offline Obsidian vault with a pure Python CLI. Zero cloud lock-in or paid plugins.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/obsidian-indie-dev-creator-ops-vault-local-sync.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Obsidian Indie Dev Ops Vault + Offline Python Sync CLI">
+  <meta property="og:description" content="Manage projects, weekly reviews, release checklists, and revenue in an offline Obsidian vault with a pure Python CLI. Zero cloud lock-in or paid plugins.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/obsidian-indie-dev-creator-ops-vault-local-sync.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Obsidian Indie Dev Ops Vault + Offline Python Sync CLI">
+  <meta name="twitter:description" content="Manage projects, weekly reviews, release checklists, and revenue in an offline Obsidian vault with a pure Python CLI. Zero cloud lock-in or paid plugins.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the Obsidian Indie Dev Ops Vault require paid Obsidian plugins or Obsidian Sync?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The vault is built on plain Markdown files with standard YAML frontmatter and works out of the box in free Obsidian with zero paid plugins. You can sync it with Git, Syncthing, or any local backup workflow without paying for cloud subscriptions."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does obsidian_ops_cli.py actually automate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "obsidian_ops_cli.py runs three deterministic offline checks and generators: audit-links (broken wikilinks, orphan notes, missing YAML frontmatter, and tag frequency), weekly-digest (shipped tasks, active #blocked items, and exact Decimal revenue totals), and release-checklist (open release tasks across all project notes)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Python CLI require pip install or third-party packages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both the free obsidian-vault-audit-lite script and the full obsidian_ops_cli.py run on the pure Python 3 standard library on macOS, Linux, and Windows with zero pip install commands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the revenue digest avoid floating-point rounding errors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The weekly-digest subcommand parses gross revenue, platform fees, and net payout fields using Python's exact Decimal arithmetic rather than binary floats, preventing cent-level drift when summing multi-order creator revenue notes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between obsidian-vault-audit-lite and the $19 Early-Bird Pro Vault + CLI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MIT-licensed obsidian-vault-audit-lite repo provides core broken wikilink and tag auditing. The $19 Early-Bird Pro pack adds the complete 7-folder ready-to-open Obsidian vault, reusable YAML templates, orphan and frontmatter audits, automated weekly digest generation with Decimal revenue rollups, release-checklist extraction, cross-platform launch scripts, and a unittest suite."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Obsidian Indie Dev &amp; Creator Ops Vault + Offline Sync CLI</h1>
+<p>Solo developers, indie hackers, and digital creators frequently end up splitting their business across Notion workspaces, Trello boards, Airtable bases, and scattered spreadsheets. That setup creates two immediate problems: recurring per-seat SaaS bills and slow, cloud-locked notes that break the moment you work offline or want to script over your own data.</p>
+<p><strong>Obsidian Indie Dev &amp; Creator Ops Vault + Offline Sync CLI v1.0</strong> replaces that fragmented stack with a structured local Markdown vault paired with a zero-dependency Python 3 standard-library CLI (<code>obsidian_ops_cli.py</code>). Every project roadmap, release log, weekly review, content calendar, and revenue note lives as plain <code>.md</code> files on your disk—fast to grep, trivial to version in Git, and auditable in one command.</p>
+<hr class="guide-hr">
+<h2>Offline Obsidian Vault + CLI vs. Cloud Workspace SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud Workspace SaaS (Notion / ClickUp / Linear)</th><th>Obsidian Indie Dev Ops Vault + Local CLI</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Recurring monthly per-seat subscription</td><td><strong>$19 Early-Bird one-time</strong> (Regular $29)</td></tr><tr><td><strong>Data Ownership &amp; Format</strong></td><td>Proprietary cloud database; export friction</td><td>100% local plain Markdown + YAML frontmatter</td></tr><tr><td><strong>Offline Reliability</strong></td><td>Limited offline cache; sync conflicts</td><td>Full native offline read/write + Git-friendly</td></tr><tr><td><strong>Broken Link &amp; Orphan Audits</strong></td><td>Rarely built-in across workspaces</td><td>Automated via <code>obsidian_ops_cli.py audit-links</code></td></tr><tr><td><strong>Weekly Review &amp; Revenue Rollup</strong></td><td>Manual copy-paste or paid automation connectors</td><td>One-command <code>weekly-digest</code> using exact <code>Decimal</code> math</td></tr><tr><td><strong>Third-Party Runtime Dependencies</strong></td><td>Browser + cloud APIs + paid plugins</td><td>Pure Python 3 stdlib (zero <code>pip install</code>, zero paid plugins)</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Vault Architecture Designed for Shipping</h2>
+<p>Instead of an over-engineered &quot;second brain&quot; with dozens of empty folders, the included <code>vault/</code> directory follows a compact 7-folder shipping structure:</p>
+<ol class="guide-olist"><li><code>00-Dashboard/</code> — Active focus view and top-level operating index.</li><li><code>01-Projects/</code> — Per-product specs, milestones, target release tags, and <code>#ship</code> / <code>#blocked</code> task lists.</li><li><code>02-Weekly-Reviews/</code> — Automated weekly review outputs generated by <code>weekly-digest</code>.</li><li><code>03-Release-Logs/</code> — Shipped version logs and release checklists.</li><li><code>04-Revenue-Finance/</code> — Local revenue, fee, and net payout tracking notes.</li><li><code>05-Ideas-Content/</code> — Content roadmaps, SEO drafts, and product backlog ideas.</li><li><code>99-Templates/</code> — Reusable Markdown templates pre-configured with clean YAML frontmatter.</li></ol>
+<p>Because every note uses consistent Markdown checkboxes, <code>[[wikilinks]]</code>, and tags (<code>#ship</code>, <code>#release</code>, <code>#blocked</code>, <code>#content</code>), the Python CLI parses your entire workspace deterministically without LLMs, external databases, or fragile community plugins.</p>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled launcher (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 obsidian_ops_cli.py all --vault vault --out-dir output/sample_run --json</code></pre>
+<p>Below is the exact JSON output captured from a real local execution on the bundled sample vault (<code>demo_output/ops_report_sample.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;audit&quot;: {
+    &quot;vault&quot;: &quot;vault&quot;,
+    &quot;note_count&quot;: 7,
+    &quot;broken_link_count&quot;: 2,
+    &quot;broken_links&quot;: [
+      {
+        &quot;source&quot;: &quot;01-Projects/Project_Offline_CLI_Suite.md&quot;,
+        &quot;broken_target&quot;: &quot;Pricing_Experiment_2027&quot;
+      },
+      {
+        &quot;source&quot;: &quot;05-Ideas-Content/Content_2026_12_Roadmap.md&quot;,
+        &quot;broken_target&quot;: &quot;Missing_Sponsor_Kit&quot;
+      }
+    ],
+    &quot;orphan_count&quot;: 1,
+    &quot;orphans&quot;: [
+      &quot;05-Ideas-Content/Orphan_Scratch_Note.md&quot;
+    ],
+    &quot;missing_frontmatter&quot;: [],
+    &quot;top_tags&quot;: {
+      &quot;ship&quot;: 6,
+      &quot;release&quot;: 3,
+      &quot;content&quot;: 3,
+      &quot;idea&quot;: 3,
+      &quot;project&quot;: 2,
+      &quot;blocked&quot;: 2
+    }
+  },
+  &quot;weekly_digest&quot;: {
+    &quot;report_date&quot;: &quot;2026-12-28&quot;,
+    &quot;shipped_count&quot;: 4,
+    &quot;open_task_count&quot;: 6,
+    &quot;blocker_count&quot;: 2,
+    &quot;finance&quot;: {
+      &quot;gross_usd&quot;: 1840.5,
+      &quot;fees_usd&quot;: 64.2,
+      &quot;net_usd&quot;: 1776.3,
+      &quot;orders&quot;: 58
+    }
+  },
+  &quot;release_checklist&quot;: {
+    &quot;total_project_tasks&quot;: 7,
+    &quot;open_release_tasks&quot;: 4
+  }
+}</code></pre>
+<p>In a single sub-second offline pass, the CLI flags <strong>2 broken wikilinks</strong> (<code>[[Pricing_Experiment_2027]]</code> and <code>[[Missing_Sponsor_Kit]]</code>), catches <strong>1 orphan scratch note</strong> (<code>05-Ideas-Content/Orphan_Scratch_Note.md</code>), confirms <strong>0 notes missing YAML frontmatter</strong>, compiles <strong>4 shipped items</strong> and <strong>2 active blockers</strong>, aggregates exact revenue (<strong>$1,840.50 gross</strong>, <strong>$64.20 fees</strong>, <strong>$1,776.30 net</strong> across <strong>58 orders</strong>), and writes a clean <code>Release_Checklist.md</code> listing the <strong>4 remaining open release tasks</strong> across <code>Project_Creator_Video_Pipeline</code> (<code>v1.1.0</code>) and <code>Project_Offline_CLI_Suite</code> (<code>v1.5.0</code>).</p>
+<hr class="guide-hr">
+<h2>Weekly Solo-Ops Workflow</h2>
+<ol class="guide-olist"><li><strong>Capture daily work in Obsidian</strong>: Log tasks under <code>01-Projects/</code> with <code>#ship</code>, <code>#release</code>, or <code>#blocked</code>, and record payout snapshots under <code>04-Revenue-Finance/</code>.</li><li><strong>Run the offline CLI every Friday</strong>: Execute <code>./run_mac_linux.sh</code> (macOS/Linux) or <code>run_windows.bat</code> (Windows) to run <code>audit-links</code>, <code>weekly-digest</code>, and <code>release-checklist</code> together.</li><li><strong>Clear broken links and blockers</strong>: Fix any reported missing <code>[[wikilinks]]</code> or orphan notes before they accumulate across months of project logs.</li><li><strong>Commit to a private Git repo</strong>: Because every generated report is plain Markdown and JSON, <code>git diff</code> gives you a permanent, searchable audit trail of your business.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starter vs. Full Pro Vault + CLI</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Feature</th><th><code>obsidian-vault-audit-lite</code> (Free, MIT)</th><th>Obsidian Indie Dev Ops Vault + CLI v1.0 ($19 Early-Bird)</th></tr></thead><tbody><tr><td>Pure Python 3 stdlib (zero <code>pip install</code>)</td><td>Included</td><td>Included</td></tr><tr><td>Broken <code>[[wikilink]]</code> &amp; <code>#tag</code> frequency audit</td><td>Included</td><td>Included</td></tr><tr><td>Orphan note &amp; missing YAML frontmatter audit</td><td>—</td><td>Included</td></tr><tr><td>Ready-to-open 7-folder Obsidian Vault + Templates</td><td>—</td><td>Included</td></tr><tr><td>Automated <code>weekly-digest</code> + exact <code>Decimal</code> revenue rollup</td><td>—</td><td>Included</td></tr><tr><td>Cross-project <code>release-checklist</code> Markdown generator</td><td>—</td><td>Included</td></tr><tr><td>Windows <code>.bat</code> + macOS/Linux <code>.sh</code> launchers &amp; <code>unittest</code> suite</td><td>Basic tests</td><td>Full launcher pack + <code>unittest</code> suite</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does the Obsidian Indie Dev Ops Vault require paid Obsidian plugins or Obsidian Sync?</h3>
+<p>No. The vault is built on plain Markdown files with standard YAML frontmatter and works out of the box in free Obsidian with zero paid plugins. You can sync it with Git, Syncthing, or any local backup workflow without paying for cloud subscriptions.</p>
+<h3>What does obsidian_ops_cli.py actually automate?</h3>
+<p>obsidian_ops_cli.py runs three deterministic offline checks and generators: audit-links (broken wikilinks, orphan notes, missing YAML frontmatter, and tag frequency), weekly-digest (shipped tasks, active #blocked items, and exact Decimal revenue totals), and release-checklist (open release tasks across all project notes).</p>
+<h3>Does the Python CLI require pip install or third-party packages?</h3>
+<p>No. Both the free obsidian-vault-audit-lite script and the full obsidian_ops_cli.py run on the pure Python 3 standard library on macOS, Linux, and Windows with zero pip install commands.</p>
+<h3>How does the revenue digest avoid floating-point rounding errors?</h3>
+<p>The weekly-digest subcommand parses gross revenue, platform fees, and net payout fields using Python&#x27;s exact Decimal arithmetic rather than binary floats, preventing cent-level drift when summing multi-order creator revenue notes.</p>
+<h3>What is the difference between obsidian-vault-audit-lite and the $19 Early-Bird Pro Vault + CLI?</h3>
+<p>The MIT-licensed obsidian-vault-audit-lite repo provides core broken wikilink and tag auditing. The $19 Early-Bird Pro pack adds the complete 7-folder ready-to-open Obsidian vault, reusable YAML templates, orphan and frontmatter audits, automated weekly digest generation with Decimal revenue rollups, release-checklist extraction, cross-platform launch scripts, and a unittest suite.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Try the free open-source starter</strong>: <a href="https://github.com/jessjcccc-cloud/obsidian-vault-audit-lite" target="_blank" rel="noopener">obsidian-vault-audit-lite on GitHub</a></li><li><strong>Get the complete vault + CLI ($19 Early-Bird · Value $29, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/obsidian-indie-dev-creator-ops-vault-offline-sync-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Obsidian Indie Dev &amp; Creator Ops Vault + Offline Sync CLI v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/obsidian-indie-dev-creator-ops-vault-offline-sync-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Get Obsidian Indie Dev &amp; Creator Ops Vault + Offline Sync CLI v1.0 ($19 Early-Bird (Value $29)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/obsidian-vault-audit-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

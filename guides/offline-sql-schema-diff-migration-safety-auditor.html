@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline SQL Schema Diff &amp; Migration Safety Auditor CLI</title>
+  <meta name="description" content="Catch destructive SQL migrations (DROP COLUMN, NOT NULL locks, unbounded DELETE) and slow-query missing indexes offline in pure Python. Zero DB access needed.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/offline-sql-schema-diff-migration-safety-auditor.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline SQL Schema Diff &amp; Migration Safety Auditor CLI">
+  <meta property="og:description" content="Catch destructive SQL migrations (DROP COLUMN, NOT NULL locks, unbounded DELETE) and slow-query missing indexes offline in pure Python. Zero DB access needed.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/offline-sql-schema-diff-migration-safety-auditor.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Offline SQL Schema Diff &amp; Migration Safety Auditor CLI">
+  <meta name="twitter:description" content="Catch destructive SQL migrations (DROP COLUMN, NOT NULL locks, unbounded DELETE) and slow-query missing indexes offline in pure Python. Zero DB access needed.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the SQL Migration Safety Auditor require connecting to my production database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. sql_auditor.py performs 100% offline static analysis against your local DDL schema files, SQL migration scripts, and exported slow-query logs. No production database credentials, VPC tunnels, or cloud agents are required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which destructive SQL migration patterns does sql_auditor.py block?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It flags critical and high-risk patterns including DROP TABLE, DROP COLUMN (which breaks rolling deploys), ADD COLUMN NOT NULL without a DEFAULT (which locks or fails on non-empty tables), and unbounded DELETE or UPDATE statements missing a WHERE clause."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the slow-query index advisor work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CLI parses slow-query logs to flag SELECT * anti-patterns, leading-wildcard LIKE queries that bypass B-tree indexes, and repeated WHERE filter predicates, then outputs copy-ready CREATE INDEX CONCURRENTLY statements to recommended_indexes.sql."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run sql_auditor.py inside GitHub Actions or GitLab CI as a deploy gate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because sql_auditor.py uses only the pure Python 3 standard library with zero pip install dependencies, it runs in milliseconds inside any CI pipeline and outputs a structured JSON safety score and BLOCK_DEPLOY status alongside an HTML audit scorecard."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which SQL dialects does SQL Schema Diff & Migration Safety Auditor support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It parses standard SQLite, PostgreSQL, and MySQL DDL schemas, migration scripts, and slow-query logs locally on Windows, macOS, and Linux."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Offline SQL Schema Diff, Migration Safety &amp; Slow-Query Auditor CLI</h1>
+<p>A single careless SQL migration—an <code>ALTER TABLE ... DROP COLUMN</code> during a rolling deploy, an <code>ADD COLUMN ... NOT NULL</code> without a <code>DEFAULT</code>, or an unbounded <code>DELETE</code> missing a <code>WHERE</code> clause—can lock production tables or wipe live customer data in seconds. Enterprise database DevOps platforms solve this with heavyweight cloud agents and recurring per-instance fees, while solo engineers and lean teams just need a fast, deterministic pre-deploy safety gate.</p>
+<p><strong>SQL Schema Diff, Migration Safety &amp; Slow-Query Offline Auditor CLI v1.0</strong> runs <strong>100% locally offline</strong> on the pure Python 3 standard library (zero <code>pip install</code>, zero database credentials). Feed it your base schema DDL, candidate migration <code>.sql</code>, and slow-query log to get a <code>0–100</code> safety score, a <code>BLOCK_DEPLOY</code> verdict, a standalone HTML scorecard, and copy-ready <code>CREATE INDEX CONCURRENTLY</code> SQL.</p>
+<hr class="guide-hr">
+<h2>Offline SQL Auditor CLI vs. Cloud DB DevOps Platforms</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud DB DevOps SaaS (Bytebase / Liquibase Pro / pganalyze)</th><th>SQL Schema Diff &amp; Migration Auditor CLI v1.0</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Monthly per-seat or per-instance SaaS subscription</td><td><strong>$24 Early-Bird one-time</strong> (Regular $34)</td></tr><tr><td><strong>Production DB Credentials</strong></td><td>Usually requires DB connection or cloud agent</td><td><strong>Zero DB access</strong> — static analysis on local SQL &amp; logs</td></tr><tr><td><strong>Destructive Migration Blocking</strong></td><td>Web approval rules</td><td>Deterministic CLI rules (<code>MIG-02</code>, <code>MIG-03</code>, <code>MIG-04</code>)</td></tr><tr><td><strong>Slow-Query Index Advisor</strong></td><td>Paid APM add-on</td><td>Built-in slow-log parser + <code>recommended_indexes.sql</code></td></tr><tr><td><strong>CI/CD Integration Overhead</strong></td><td>Agent container + secrets + API tokens</td><td>Single <code>python3 sql_auditor.py</code> command (zero <code>pip install</code>)</td></tr><tr><td><strong>Audit Artifacts</strong></td><td>Hosted dashboard</td><td>Local <code>sql_audit_report.html</code>, <code>audit_report.json</code>, <code>.sql</code></td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>What <code>sql_auditor.py</code> Catches Before Production</h2>
+<ol class="guide-olist"><li><strong>Schema Diff Summary</strong>: Compares your base DDL (<code>schema_v1.sql</code>) against incoming migrations (<code>migration_v2.sql</code>) to track base table counts and newly added tables.</li><li><strong>Destructive Migration Rules</strong>: Flags <code>DROP TABLE</code>, <code>DROP COLUMN</code>, <code>ADD COLUMN ... NOT NULL</code> without <code>DEFAULT</code>, and unbounded <code>DELETE</code> / <code>UPDATE</code> statements with severity (<code>CRITICAL</code> / <code>HIGH</code>) and actionable remediation steps.</li><li><strong>Slow-Query &amp; Index Advisor</strong>: Audits slow-query logs for <code>SELECT *</code>, leading-wildcard <code>LIKE &#x27;%...&#x27;</code> predicates that defeat B-tree indexes, and unindexed <code>WHERE</code> filters—generating <code>CREATE INDEX CONCURRENTLY</code> SQL automatically.</li></ol>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled launcher (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 sql_auditor.py --base-schema samples/schema_v1.sql \
+  --migration samples/migration_v2.sql \
+  --slow-log samples/slow_queries.log \
+  --out-dir output/sample_run --json</code></pre>
+<p>Below is the exact JSON payload captured from a real local execution on the bundled sample SQL files (<code>demo_output/audit_report.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;safety_score&quot;: 25,
+  &quot;status&quot;: &quot;BLOCK_DEPLOY&quot;,
+  &quot;base_table_count&quot;: 2,
+  &quot;added_tables&quot;: [&quot;audit_logs&quot;],
+  &quot;migration_risk_count&quot;: 3,
+  &quot;migration_risks&quot;: [
+    {
+      &quot;id&quot;: &quot;MIG-02&quot;,
+      &quot;severity&quot;: &quot;CRITICAL&quot;,
+      &quot;statement&quot;: &quot;ALTER TABLE users DROP COLUMN plan&quot;,
+      &quot;reason&quot;: &quot;DROP COLUMN breaks running app instances during rolling deploy&quot;,
+      &quot;fix&quot;: &quot;Stop reading column in code first, then drop in a later migration&quot;
+    },
+    {
+      &quot;id&quot;: &quot;MIG-03&quot;,
+      &quot;severity&quot;: &quot;HIGH&quot;,
+      &quot;statement&quot;: &quot;ALTER TABLE orders ADD COLUMN invoice_number VARCHAR(64) NOT NULL&quot;,
+      &quot;reason&quot;: &quot;ADD COLUMN NOT NULL without DEFAULT locks table and fails on non-empty tables&quot;,
+      &quot;fix&quot;: &quot;Add nullable column or provide a DEFAULT value, then backfill&quot;
+    },
+    {
+      &quot;id&quot;: &quot;MIG-04&quot;,
+      &quot;severity&quot;: &quot;CRITICAL&quot;,
+      &quot;statement&quot;: &quot;DELETE FROM audit_logs&quot;,
+      &quot;reason&quot;: &quot;Unbounded DELETE/UPDATE without WHERE clause wipes or mutates entire table&quot;,
+      &quot;fix&quot;: &quot;Add an explicit WHERE filter or batch limit&quot;
+    }
+  ],
+  &quot;slow_query_count&quot;: 3,
+  &quot;recommended_indexes&quot;: [
+    &quot;CREATE INDEX CONCURRENTLY idx_orders_user_id_status ON orders (user_id, status);&quot;,
+    &quot;CREATE INDEX CONCURRENTLY idx_orders_status ON orders (status);&quot;
+  ]
+}</code></pre>
+<p>In a single offline run, the auditor scores the candidate migration <strong>25/100 (<code>BLOCK_DEPLOY</code>)</strong>, pinpoints all <strong>3 destructive statements</strong> (<code>MIG-02</code>, <code>MIG-03</code>, <code>MIG-04</code>), flags all <strong>3 slow queries</strong> (<code>1842.0 ms</code>, <code>915.0 ms</code>, and <code>430.0 ms</code>, including a leading-wildcard <code>LIKE &#x27;%@acme.io&#x27;</code> on <code>users.email</code>), and exports two non-blocking <code>CREATE INDEX CONCURRENTLY</code> statements directly into <code>recommended_indexes.sql</code>.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Pre-Deploy Workflow</h2>
+<ol class="guide-olist"><li><strong>Point the CLI at your schema &amp; pending migration</strong>: Pass <code>--base-schema</code>, <code>--migration</code>, and optionally <code>--slow-log</code>.</li><li><strong>Gate PRs on <code>status</code> and <code>safety_score</code></strong>: Block merges whenever <code>status == &quot;BLOCK_DEPLOY&quot;</code> until destructive <code>DROP COLUMN</code> or unguarded <code>NOT NULL</code> statements are rewritten into expand-and-contract steps.</li><li><strong>Review <code>sql_audit_report.html</code> in PR reviews</strong>: Share the standalone HTML scorecard with backend teammates without granting production DB logins.</li><li><strong>Apply vetted indexes from <code>recommended_indexes.sql</code></strong>: Test the generated <code>CREATE INDEX CONCURRENTLY</code> statements in staging before rolling out.</li></ol>
+<hr class="guide-hr">
+<h2>What Is Included in the Pro CLI Pack ($24 Early-Bird)</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Component</th><th>Included in SQL Migration &amp; Slow-Query Auditor v1.0</th></tr></thead><tbody><tr><td><code>sql_auditor.py</code> (Pure Python 3 stdlib, zero <code>pip install</code>)</td><td>Included</td></tr><tr><td>Base DDL vs. Migration Schema Diff (<code>SQLite</code> / <code>PostgreSQL</code> / <code>MySQL</code>)</td><td>Included</td></tr><tr><td>Destructive Migration Risk Engine (<code>CRITICAL</code> / <code>HIGH</code> + fix guidance)</td><td>Included</td></tr><tr><td>Slow-Query Log Parser + <code>recommended_indexes.sql</code> Generator</td><td>Included</td></tr><tr><td>Standalone <code>sql_audit_report.html</code> Scorecard + <code>audit_report.json</code></td><td>Included</td></tr><tr><td>Sample DDL, Migration, Slow Log + Win/Mac/Linux Launchers + <code>unittest</code> Suite</td><td>Included</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does the SQL Migration Safety Auditor require connecting to my production database?</h3>
+<p>No. sql_auditor.py performs 100% offline static analysis against your local DDL schema files, SQL migration scripts, and exported slow-query logs. No production database credentials, VPC tunnels, or cloud agents are required.</p>
+<h3>Which destructive SQL migration patterns does sql_auditor.py block?</h3>
+<p>It flags critical and high-risk patterns including DROP TABLE, DROP COLUMN (which breaks rolling deploys), ADD COLUMN NOT NULL without a DEFAULT (which locks or fails on non-empty tables), and unbounded DELETE or UPDATE statements missing a WHERE clause.</p>
+<h3>How does the slow-query index advisor work offline?</h3>
+<p>The CLI parses slow-query logs to flag SELECT * anti-patterns, leading-wildcard LIKE queries that bypass B-tree indexes, and repeated WHERE filter predicates, then outputs copy-ready CREATE INDEX CONCURRENTLY statements to recommended_indexes.sql.</p>
+<h3>Can I run sql_auditor.py inside GitHub Actions or GitLab CI as a deploy gate?</h3>
+<p>Yes. Because sql_auditor.py uses only the pure Python 3 standard library with zero pip install dependencies, it runs in milliseconds inside any CI pipeline and outputs a structured JSON safety score and BLOCK_DEPLOY status alongside an HTML audit scorecard.</p>
+<h3>Which SQL dialects does SQL Schema Diff &amp; Migration Safety Auditor support?</h3>
+<p>It parses standard SQLite, PostgreSQL, and MySQL DDL schemas, migration scripts, and slow-query logs locally on Windows, macOS, and Linux.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Get the complete offline SQL auditor ($24 Early-Bird · Value $34, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/sql-schema-diff-migration-safety-slow-query-offline-auditor-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">SQL Schema Diff, Migration Safety &amp; Slow-Query Offline Auditor CLI v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/sql-schema-diff-migration-safety-slow-query-offline-auditor-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">Get SQL Schema Diff, Migration Safety &amp; Slow-Query Offline Auditor CLI v1.0 ($24 Early-Bird (Value $34)) ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

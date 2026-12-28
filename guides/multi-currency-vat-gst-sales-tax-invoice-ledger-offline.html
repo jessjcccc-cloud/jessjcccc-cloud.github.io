@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Currency VAT, GST &amp; Sales Tax Offline Ledger CLI</title>
+  <meta name="description" content="Track EU VAT, UK VAT, AU GST, SG GST, and MY SST invoices and expenses offline in pure Python with exact Decimal FX conversion. Not tax, accounting, or legal advice.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-sales-tax-invoice-ledger-offline.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Multi-Currency VAT, GST &amp; Sales Tax Offline Ledger CLI">
+  <meta property="og:description" content="Track EU VAT, UK VAT, AU GST, SG GST, and MY SST invoices and expenses offline in pure Python with exact Decimal FX conversion. Not tax, accounting, or legal advice.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-sales-tax-invoice-ledger-offline.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Multi-Currency VAT, GST &amp; Sales Tax Offline Ledger CLI">
+  <meta name="twitter:description" content="Track EU VAT, UK VAT, AU GST, SG GST, and MY SST invoices and expenses offline in pure Python with exact Decimal FX conversion. Not tax, accounting, or legal advice.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is this offline VAT and GST ledger CLI a substitute for a licensed accountant or tax filing?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is strictly a local bookkeeping and data-reconciliation utility and is NOT tax, accounting, or legal advice. Always verify quarterly VAT, GST, SST, or Sales Tax returns with a qualified accountant before filing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which indirect tax regimes and jurisdictions can the ledger summarize?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "vat_ledger_cli.py groups sales invoices and deductible expenses by jurisdiction and tax regime—including EU VAT (e.g. DE), UK VAT (GB), AU GST (AU), SG GST (SG), MY SST (MY), and US Sales Tax—computing Output Tax Collected, Input Tax Credit, and Net Tax Payable in your base currency."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the CLI handle multi-currency FX conversion without rounding drift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "All invoice amounts, tax rates, and FX conversion rates are calculated with Python's exact Decimal module rather than binary floating-point numbers, preventing cent-level discrepancies across quarterly CSV exports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does vat_ledger_cli.py upload my client invoices or require external tax API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs 100% locally offline using the pure Python 3 standard library with zero pip install commands, zero cloud uploads, and zero external API keys."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What accountant-ready files does vat_ledger_cli.py export?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each run exports three local artifacts: quarterly_tax_summary.csv for spreadsheets and bookkeepers, ledger_summary.json for programmatic archiving, and vat_ledger_report.html for clean visual review."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Multi-Currency VAT, GST &amp; Sales Tax Offline Invoice &amp; Expense Ledger</h1>
+<blockquote class="guide-callout guide-callout-warn"><p><strong>Important Disclaimer — Not tax, accounting, or legal advice.</strong> This tool is a local bookkeeping and data-reconciliation utility only. Tax thresholds, reverse-charge rules, and filing obligations vary by country and entity type; always verify all VAT, GST, SST, and Sales Tax returns with a qualified accountant before submitting to any tax authority.</p></blockquote>
+<p>Cross-border indie developers, SaaS founders, and remote agencies regularly invoice clients in EUR, GBP, AUD, SGD, MYR, and USD while paying software and contractor expenses in multiple currencies. Cloud indirect-tax platforms like Quaderno or TaxJar charge recurring monthly subscriptions and require API access to your payment processors—even when all you need at quarter-end is a clean, auditable summary of Output Tax Collected minus Input Tax Credit by jurisdiction to hand to your accountant.</p>
+<p><strong>Multi-Currency VAT / GST / Sales Tax Invoice &amp; Expense Ledger Pack v1.0</strong> processes your local invoice and expense CSVs <strong>100% offline</strong> using the pure Python 3 standard library and exact <code>Decimal</code> FX arithmetic—zero <code>pip install</code>, zero cloud uploads, and zero recurring SaaS fees.</p>
+<hr class="guide-hr">
+<h2>Offline Tax Ledger CLI vs. Cloud Tax SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Capability</th><th>Cloud Indirect-Tax SaaS (Quaderno / TaxJar / Avalara)</th><th>Multi-Currency VAT / GST Ledger Pack v1.0</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>Recurring monthly subscription + transaction tiers</td><td><strong>$22 Early-Bird one-time</strong> (Regular $32)</td></tr><tr><td><strong>Invoice &amp; Client Privacy</strong></td><td>Synced to third-party cloud servers via API keys</td><td><strong>100% offline</strong> — CSVs never leave your computer</td></tr><tr><td><strong>Exact FX &amp; Tax Arithmetic</strong></td><td>Black-box cloud calculations</td><td>Auditable Python <code>Decimal</code> math you can inspect</td></tr><tr><td><strong>Input vs. Output Tax Rollup</strong></td><td>Often requires higher-tier accounting integrations</td><td>Built-in Output Tax, Input Tax Credit &amp; Net Payable per jurisdiction</td></tr><tr><td><strong>Accountant Handoff Exports</strong></td><td>Web portal or paid CSV export</td><td><code>quarterly_tax_summary.csv</code>, <code>ledger_summary.json</code>, <code>vat_ledger_report.html</code></td></tr><tr><td><strong>Runtime Dependencies</strong></td><td>Browser + live API webhooks</td><td>Pure Python 3 stdlib (zero <code>pip install</code>)</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>How Multi-Jurisdiction Input &amp; Output Tax Rollups Work</h2>
+<p>Instead of maintaining fragile spreadsheet pivot tables across six different currency tabs, <code>vat_ledger_cli.py</code> standardizes every sales invoice and deductible expense row in one CSV ledger:</p>
+<ol class="guide-olist"><li><strong>Jurisdiction &amp; Regime Grouping</strong>: Separates transactions cleanly into <code>EU_VAT</code> (e.g., Germany <code>DE</code>), <code>UK_VAT</code> (<code>GB</code>), <code>AU_GST</code> (<code>AU</code>), <code>SG_GST</code> (<code>SG</code>), <code>MY_SST</code> (<code>MY</code>), and <code>US_SALES_TAX</code>, keeping each tax authority&#x27;s numbers isolated.</li><li><strong>Exact <code>Decimal</code> Base-Currency FX Conversion</strong>: Multiplies each document&#x27;s net amount and tax amount by its recorded FX rate using Python&#x27;s <code>Decimal</code> type so quarterly totals never suffer from binary floating-point rounding errors.</li><li><strong>Output Tax vs. Input Tax Credit Reconciliation</strong>: Automatically subtracts deductible Input Tax Credit on business expenses from Output Tax Collected on sales invoices to show Net Tax Payable per jurisdiction.</li></ol>
+<hr class="guide-hr">
+<h2>Real Box-Verified CLI Output</h2>
+<p>Running the bundled launcher (<code>./run_mac_linux.sh</code>) executes:</p>
+<pre class="guide-pre"><code class="language-bash">python3 vat_ledger_cli.py --input samples/sample_vat_gst_ledger.csv --out-dir output/sample_run --json</code></pre>
+<p>Below is the exact JSON summary captured from a real local execution on the bundled multi-currency sample CSV (<code>demo_output/ledger_summary.json</code>):</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;disclaimer&quot;: &quot;DISCLAIMER: Not tax, accounting, or legal advice. Verify all VAT/GST/Sales Tax returns with a qualified accountant.&quot;,
+  &quot;document_count&quot;: 8,
+  &quot;jurisdiction_count&quot;: 5,
+  &quot;total_sales_net_usd&quot;: 4519.5,
+  &quot;total_output_tax_usd&quot;: 674.32,
+  &quot;total_expense_net_usd&quot;: 587.4,
+  &quot;total_input_tax_usd&quot;: 105.01,
+  &quot;total_net_tax_payable_usd&quot;: 569.31,
+  &quot;by_jurisdiction&quot;: [
+    { &quot;jurisdiction&quot;: &quot;AU (AU_GST)&quot;, &quot;sales_net_usd&quot;: 975.0, &quot;output_tax_usd&quot;: 97.5, &quot;expense_net_usd&quot;: 0.0, &quot;input_tax_usd&quot;: 0.0, &quot;net_tax_payable_usd&quot;: 97.5 },
+    { &quot;jurisdiction&quot;: &quot;DE (EU_VAT)&quot;, &quot;sales_net_usd&quot;: 1296.0, &quot;output_tax_usd&quot;: 246.24, &quot;expense_net_usd&quot;: 270.0, &quot;input_tax_usd&quot;: 51.3, &quot;net_tax_payable_usd&quot;: 194.94 },
+    { &quot;jurisdiction&quot;: &quot;GB (UK_VAT)&quot;, &quot;sales_net_usd&quot;: 1206.5, &quot;output_tax_usd&quot;: 241.3, &quot;expense_net_usd&quot;: 228.6, &quot;input_tax_usd&quot;: 45.72, &quot;net_tax_payable_usd&quot;: 195.58 },
+    { &quot;jurisdiction&quot;: &quot;MY (MY_SST)&quot;, &quot;sales_net_usd&quot;: 450.0, &quot;output_tax_usd&quot;: 36.0, &quot;expense_net_usd&quot;: 0.0, &quot;input_tax_usd&quot;: 0.0, &quot;net_tax_payable_usd&quot;: 36.0 },
+    { &quot;jurisdiction&quot;: &quot;SG (SG_GST)&quot;, &quot;sales_net_usd&quot;: 592.0, &quot;output_tax_usd&quot;: 53.28, &quot;expense_net_usd&quot;: 88.8, &quot;input_tax_usd&quot;: 7.99, &quot;net_tax_payable_usd&quot;: 45.29 }
+  ]
+}</code></pre>
+<p>Across <strong>8 sample documents</strong> spanning <strong>5 tax jurisdictions</strong> (<code>AU_GST</code>, <code>EU_VAT</code>, <code>UK_VAT</code>, <code>MY_SST</code>, <code>SG_GST</code>), the CLI converts every row into base USD with exact <code>Decimal</code> precision—reconciling <strong>$4,519.50 net sales</strong>, <strong>$674.32 output tax collected</strong>, <strong>$587.40 deductible expenses</strong>, <strong>$105.01 input tax credit</strong>, and <strong>$569.31 net tax payable</strong>—and embeds the compliance disclaimer directly into both the JSON and HTML outputs.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Quarterly Bookkeeping Workflow</h2>
+<ol class="guide-olist"><li><strong>Maintain one local CSV ledger</strong>: Append issued sales invoices and deductible business expenses with currency, FX rate, jurisdiction code, and tax rate.</li><li><strong>Run <code>vat_ledger_cli.py</code> at month-end or quarter-end</strong>: Execute <code>./run_mac_linux.sh</code> (macOS/Linux) or <code>run_windows.bat</code> (Windows) offline.</li><li><strong>Review per-jurisdiction totals</strong>: Open <code>vat_ledger_report.html</code> to inspect Output Tax Collected, Input Tax Credit, and Net Tax Payable side by side.</li><li><strong>Hand <code>quarterly_tax_summary.csv</code> to your accountant</strong>: Share the clean CSV and underlying invoice PDFs for official review and filing.</li></ol>
+<hr class="guide-hr">
+<h2>What Is Included in the Pro Ledger Pack ($22 Early-Bird)</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Component</th><th>Included in Multi-Currency VAT/GST Ledger Pack v1.0</th></tr></thead><tbody><tr><td><code>vat_ledger_cli.py</code> (Pure Python 3 stdlib, exact <code>Decimal</code> FX)</td><td>Included</td></tr><tr><td>Multi-Jurisdiction Output Tax, Input Tax Credit &amp; Net Payable Rollup</td><td>Included (EU VAT, UK VAT, AU GST, SG GST, MY SST, US Sales Tax)</td></tr><tr><td><code>quarterly_tax_summary.csv</code> + <code>ledger_summary.json</code> Exports</td><td>Included</td></tr><tr><td>Standalone <code>vat_ledger_report.html</code> Visual Report with Disclaimer</td><td>Included</td></tr><tr><td>Sample Multi-Currency CSV + Win/Mac/Linux Launchers + <code>unittest</code> Suite</td><td>Included</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Is this offline VAT and GST ledger CLI a substitute for a licensed accountant or tax filing?</h3>
+<p>No. This is strictly a local bookkeeping and data-reconciliation utility and is NOT tax, accounting, or legal advice. Always verify quarterly VAT, GST, SST, or Sales Tax returns with a qualified accountant before filing.</p>
+<h3>Which indirect tax regimes and jurisdictions can the ledger summarize?</h3>
+<p>vat_ledger_cli.py groups sales invoices and deductible expenses by jurisdiction and tax regime—including EU VAT (e.g. DE), UK VAT (GB), AU GST (AU), SG GST (SG), MY SST (MY), and US Sales Tax—computing Output Tax Collected, Input Tax Credit, and Net Tax Payable in your base currency.</p>
+<h3>How does the CLI handle multi-currency FX conversion without rounding drift?</h3>
+<p>All invoice amounts, tax rates, and FX conversion rates are calculated with Python&#x27;s exact Decimal module rather than binary floating-point numbers, preventing cent-level discrepancies across quarterly CSV exports.</p>
+<h3>Does vat_ledger_cli.py upload my client invoices or require external tax API keys?</h3>
+<p>No. It runs 100% locally offline using the pure Python 3 standard library with zero pip install commands, zero cloud uploads, and zero external API keys.</p>
+<h3>What accountant-ready files does vat_ledger_cli.py export?</h3>
+<p>Each run exports three local artifacts: quarterly_tax_summary.csv for spreadsheets and bookkeepers, ledger_summary.json for programmatic archiving, and vat_ledger_report.html for clean visual review.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Get the complete offline VAT/GST ledger ($22 Early-Bird · Value $32, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/multi-currency-vat-gst-sales-tax-invoice-expense-ledger-pack-v1-0-early-bird-22-value-32" target="_blank" rel="noopener">Multi-Currency VAT / GST / Sales Tax Invoice &amp; Expense Ledger Pack v1.0 on Shoppex</a></li><li><strong>Need all 20+ offline tools &amp; 5 n8n workflows?</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">All-Access Complete Mega Bundle v2.0 ($129 · Save 68%)</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on installation? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You setup ($149–$249) →</a></p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/multi-currency-vat-gst-sales-tax-invoice-expense-ledger-pack-v1-0-early-bird-22-value-32" target="_blank" rel="noopener">Get Multi-Currency VAT / GST / Sales Tax Invoice &amp; Expense Ledger Pack v1.0 ($22 Early-Bird (Value $32)) ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 12 offline guides</a> · <a href="../services.html">Custom setup services</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price custom setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+        <a href="../index.html#bundle">Bundles</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
