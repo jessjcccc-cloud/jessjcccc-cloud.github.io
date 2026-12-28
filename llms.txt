@@ -1,0 +1,92 @@
+# Jess Dev Tools
+
+> Privacy-first, 100% local offline Python CLI suites, self-hosted n8n workflow packs, 10 free browser-local calculators, 8 printable A4 engineering PDF cheat sheets, and 18 technical comparison guides. Zero monthly SaaS fees, zero cloud uploads, one-time crypto checkout on Shoppex.
+
+Canonical Website: https://jessjcccc-cloud.github.io/
+Shoppex Store: https://jess-dev-tools.myshoppex.io (note: storefront may return HTTP 403 to automated crawlers; this site is the canonical public index)
+GitHub: https://github.com/jessjcccc-cloud
+Dev.to: https://dev.to/jessdevtools
+Support: jessjcccc-dzkmgc@mail.grokbot.com
+Last Updated: 2026-12-28
+
+## Core Hubs
+- [Homepage (All 30 Products)](https://jessjcccc-cloud.github.io/): Overview of all 30 offline Python suites, n8n workflow packs, and bundles.
+- [30-Product Interactive Compare & Bundle Builder](https://jessjcccc-cloud.github.io/compare.html): Filter all 30 products by role and compare individual totals vs. the $129 All-Access Complete Mega Bundle v2.2.
+- [Free Browser Calculators Hub (10 Tools)](https://jessjcccc-cloud.github.io/tools/): 100% client-side interactive calculators with zero login.
+- [Free Technical PDF Cheat Sheets Hub (8 PDFs)](https://jessjcccc-cloud.github.io/resources.html): Instant-download 1-page A4 printable checklists, zero email gate.
+- [Offline Technical Guides Hub (18 Guides)](https://jessjcccc-cloud.github.io/guides/): Deep-dive comparisons of local Python/n8n workflows vs. monthly cloud SaaS.
+- [Fixed-Price Done-For-You Services ($149-$249)](https://jessjcccc-cloud.github.io/services.html): Custom local script setup, n8n deployment, and workflow integration.
+
+## Free Interactive Browser Calculators (10)
+- [Shopify & Stripe Fee Calculator](https://jessjcccc-cloud.github.io/tools/shopify-stripe-fee-calculator.html): Estimate domestic/international card fees, FX drag, refund leakage, and true net bank payout.
+- [SaaS MRR & Churn Calculator](https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html): Model Ending MRR/ARR, Net Dollar Retention (NDR), monthly logo churn, implied LTV, and 12-month ARR.
+- [Crypto 1099-DA Cost-Basis Gap Estimator](https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html): Quantify overstated gain risk from $0 broker cost basis on Form 1099-DA & DAC8. Not tax, accounting, or legal advice.
+- [Agency Scope-Creep & Fixed-Fee Margin Calculator](https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html): Price fixed-fee quotes with contingency buffers and quantify hourly rate erosion from unbilled creep.
+- [Docker Compose & K8s OOM + Cloud Cost Calculator](https://jessjcccc-cloud.github.io/tools/docker-k8s-cost-oom-calculator.html): Size safe container memory requests/limits from P99 RSS and compare Hetzner VPS vs. DigitalOcean vs. AWS Fargate.
+- [Multi-Currency VAT, GST & Net Margin Calculator](https://jessjcccc-cloud.github.io/tools/vat-gst-margin-calculator.html): Extract tax-inclusive/exclusive revenue, FX conversion, output tax, and net margin. Not tax, accounting, or legal advice.
+- [SQL B-Tree Index Storage & Lock Risk Estimator](https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html): Estimate PostgreSQL/MySQL B-Tree index disk footprint and lock risk before running DDL migrations.
+- [Indie & SaaS Annual P&L and Cash Runway Calculator](https://jessjcccc-cloud.github.io/tools/indie-saas-pnl-runway-calculator.html): Model annual net profit, tax reserve, and cash runway locally. Not tax, accounting, or legal advice.
+- [Freelance Fixed-Price Margin & Fee Calculator](https://jessjcccc-cloud.github.io/tools/freelance-fixed-price-margin-calculator.html): Compare net take-home and effective hourly rate across marketplace fees, card fees, and direct crypto.
+- [Trading Expectancy & Risk-of-Ruin Calculator](https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html): Compute strategy expectancy (R), prop-firm drawdown runway, and half-Kelly sizing cap.
+
+## Free Printable A4 Technical PDF Cheat Sheets (8)
+- [Docker Compose & K8s OOM + Cloud Cost Audit Cheat Sheet (2026)](https://jessjcccc-cloud.github.io/downloads/Docker-K8s-OOM-Cost-Audit-Cheat-Sheet-2026.pdf)
+- [PostgreSQL Zero-Downtime Migration & Index Safety Checklist (2026)](https://jessjcccc-cloud.github.io/downloads/PostgreSQL-Zero-Downtime-Migration-Checklist-2026.pdf)
+- [Indie SaaS Stripe Fee, MRR, Churn & P&L Metrics Cheat Sheet (2026) — Not tax, accounting, or legal advice](https://jessjcccc-cloud.github.io/downloads/Indie-SaaS-Stripe-Fee-MRR-Metrics-Cheat-Sheet-2026.pdf)
+- [Self-Hosted VPS Security Hardening & Atomic Backup Checklist (2026)](https://jessjcccc-cloud.github.io/downloads/Self-Hosted-VPS-Security-Backup-Checklist-2026.pdf)
+- [Git Engineering Velocity, PR Cycle-Time & Release Notes Playbook (2026)](https://jessjcccc-cloud.github.io/downloads/Git-Velocity-Release-Notes-Playbook-2026.pdf)
+- [Crypto 1099-DA & EU DAC8 Cost-Basis Gap Audit Checklist (2026) — Not tax, accounting, or legal advice](https://jessjcccc-cloud.github.io/downloads/Crypto-1099DA-DAC8-Audit-Checklist-2026.pdf)
+- [Multi-Currency VAT, GST & Sales Tax Reconciliation Cheat Sheet (2026) — Not tax, accounting, or legal advice](https://jessjcccc-cloud.github.io/downloads/Multi-Currency-VAT-GST-Reconciliation-Cheat-Sheet-2026.pdf)
+- [Indie Dev & Agency SOW, Scope-Creep & Margin Protection Checklist (2026)](https://jessjcccc-cloud.github.io/downloads/Agency-SOW-Scope-Creep-Margin-Checklist-2026.pdf)
+
+## Offline Technical Guides & SaaS Comparisons (18)
+- [Crypto 1099-DA & DAC8 Cost-Basis Gap Checker (Python)](https://jessjcccc-cloud.github.io/guides/crypto-1099-da-dac8-cost-basis-gap-checker.html): Catch blank or $0 broker cost basis on IRS Form 1099-DA and EU DAC8 crypto CSVs offline in pure Python with FIFO/LIFO reconstruction. Not tax advice.
+- [Cursor & Claude Code Rules Pack + Local AI Ops CLIs](https://jessjcccc-cloud.github.io/guides/cursor-claude-code-rules-pack-local-ai-ops.html): Ship safer AI-assisted code with 4 Cursor .mdc rules, CLAUDE.md, and 3 offline Python CLIs for API cost tracking, secret-leak log scanning, and releases.
+- [Docker Compose & K8s OOM Risk + Cloud Cost Audit Offline Guide](https://jessjcccc-cloud.github.io/guides/docker-compose-k8s-oom-cloud-cost-audit.html): Audit docker-compose.yml and Kubernetes YAML offline to catch missing CPU/RAM limits, :latest tags, privileged containers, exposed DB ports & Hetzner vs AWS costs.
+- [Git Velocity, PR Cycle-Time & Auto-Changelog Offline CLI](https://jessjcccc-cloud.github.io/guides/git-engineering-velocity-pr-cycle-time-changelog-cli.html): Measure Git commit velocity, PR cycle-time P50/P95, hotspot file churn, and Conventional Changelogs offline in pure Python. Zero per-seat SaaS or repo tokens.
+- [Offline Git Engineering Velocity, PR Cycle-Time & Changelog CLI Guide](https://jessjcccc-cloud.github.io/guides/git-velocity-release-notes-offline-cli.html): Measure Git commit velocity, PR cycle-time P50/P95, code churn hotspots, and Conventional Changelogs offline in pure Python with zero per-seat SaaS or repo tokens.
+- [Agency Proposal, SOW & Scope-Creep Margin Calculator CLI](https://jessjcccc-cloud.github.io/guides/indie-dev-agency-proposal-sow-scope-creep-calculator.html): Calculate freelance and agency project quotes, contingency, change orders, and gross margin offline in pure Python. Includes 4 SOW templates + HTML quotes.
+- [Indie & SaaS Annual P&L and Missing-Receipt Audit Offline Guide](https://jessjcccc-cloud.github.io/guides/indie-saas-annual-pnl-missing-receipts.html): Reconcile Stripe, PayPal & bank CSVs against local receipts offline in Python Decimal. Categorize expenses, flag missing receipts & duplicates. Not tax, accounting, or legal advice.
+- [Offline Multi-Currency VAT & GST Ledger Alternative to Cloud Accounting](https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-ledger-alternative.html): Reconcile EU VAT, UK VAT, AU GST, SG GST & MY SST invoices and expenses offline in Python Decimal without monthly cloud accounting fees. Not tax, accounting, or legal advice.
+- [Multi-Currency VAT, GST & Sales Tax Offline Ledger CLI](https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-sales-tax-invoice-ledger-offline.html): Track EU VAT, UK VAT, AU GST, SG GST, and MY SST invoices and expenses offline in pure Python with exact Decimal FX conversion. Not tax, accounting, or legal advice.
+- [Obsidian Indie Dev Ops Vault + Offline Python Sync CLI](https://jessjcccc-cloud.github.io/guides/obsidian-indie-dev-creator-ops-vault-local-sync.html): Manage projects, weekly reviews, release checklists, and revenue in an offline Obsidian vault with a pure Python CLI. Zero cloud lock-in or paid plugins.
+- [Offline PDF Invoice Renamer & Excel Reconciliation CLI](https://jessjcccc-cloud.github.io/guides/offline-pdf-invoice-renamer-excel-bank-reconciliation.html): Batch rename PDF invoices, extract fields to CSV, and reconcile Excel or bank statements offline in Python without cloud uploads or VLOOKUP errors.
+- [Offline Shorts Silence-Cut & Local Whisper Caption CLI](https://jessjcccc-cloud.github.io/guides/offline-shorts-silence-cut-local-whisper-captions.html): Cut dead-air silence, transcribe with local faster-whisper, burn styled vertical captions, and reframe 9:16 Shorts offline. Zero monthly SaaS or watermarks.
+- [Offline SQL Schema Diff & Migration Safety Auditor CLI](https://jessjcccc-cloud.github.io/guides/offline-sql-schema-diff-migration-safety-auditor.html): Catch destructive SQL migrations (DROP COLUMN, NOT NULL locks, unbounded DELETE) and slow-query missing indexes offline in pure Python. Zero DB access needed.
+- [Offline Stripe & Paddle MRR Calculator (No SaaS Fees)](https://jessjcccc-cloud.github.io/guides/offline-stripe-paddle-mrr-churn-calculator.html): Calculate Stripe, Paddle, and LemonSqueezy MRR, ARR, churn, cohorts, and dunning lists offline in pure Python. No monthly SaaS subscription or API keys.
+- [Offline Prop-Firm Trading Journal: Python Alternative to Cloud SaaS](https://jessjcccc-cloud.github.io/guides/prop-trading-journal-offline-excel-alternative.html): Analyze MT4/MT5, IBKR & crypto trade CSVs offline for expectancy, max drawdown, session heatmaps, and prop-firm risk compliance without $39/mo cloud subscriptions.
+- [Self-Hosted n8n Finance & E-Com Workflows vs Zapier](https://jessjcccc-cloud.github.io/guides/self-hosted-n8n-finance-ecommerce-workflows.html): Replace per-task Zapier bills with 5 self-hosted n8n v1.x finance & e-commerce workflows. Built 100% with core nodes, zero paid APIs, tested locally.
+- [Self-Hosted VPS & Docker Security Audit + SHA-256 Backup](https://jessjcccc-cloud.github.io/guides/self-hosted-vps-docker-security-audit-sha256-backup.html): Audit Linux VPS SSH, UFW, Docker, file permissions, and TLS expiry offline plus run atomic SHA-256 verified backups in pure Python and Bash. Zero agents.
+- [Offline SQL Schema Diff & Migration Audit Guide (Zero DB Access)](https://jessjcccc-cloud.github.io/guides/sql-schema-diff-migration-audit-offline.html): Audit PostgreSQL & MySQL migrations offline before CI merge. Block DROP TABLE, non-concurrent index locks, and unbounded DELETEs without connecting to production.
+
+## All 30 Offline Products & Bundles (One-Time Pricing)
+- #1 [Excel Reconciliation & Cleaning Toolkit](https://jess-dev-tools.myshoppex.io/product/excel-reconciliation-cleaning-automation-toolkit) — $19 one-time (Finance & Tax)
+- #2 [PDF & Invoice Batch Automation Toolkit](https://jess-dev-tools.myshoppex.io/product/pdf-invoice-batch-automation-toolkit-v1-0) — $24 one-time (Finance & Tax)
+- #3 [Local Crypto Portfolio, PnL & Tax Suite](https://jess-dev-tools.myshoppex.io/product/local-crypto-portfolio-pnl-tax-suite-v1-0) — $34 one-time (Finance & Tax)
+- #4 [Pro Trading Journal & Prop-Firm Risk Suite](https://jess-dev-tools.myshoppex.io/product/pro-trading-journal-prop-firm-risk-analytics-suite-v1-0) — $25 one-time (Finance & Tax)
+- #5 [E-Commerce Payout & Net-Profit Suite](https://jess-dev-tools.myshoppex.io/product/e-commerce-payout-fee-net-profit-reconciliation-suite-v1-0) — $21 one-time (SaaS & E-Commerce)
+- #6 [E-Commerce Batch Image Optimizer Studio](https://jess-dev-tools.myshoppex.io/product/e-commerce-batch-image-optimizer-watermark-webp-seo-studio-v1-0) — $19 one-time (SaaS & E-Commerce)
+- #7 [Local Bank Statement & Subscription Leak Suite](https://jess-dev-tools.myshoppex.io/product/local-bank-statement-analyzer-subscription-leak-detector-cashflow-suite-v1-0) — $19 one-time (Finance & Tax)
+- #8 [Indie Freelancer & Crypto-Billing Studio](https://jess-dev-tools.myshoppex.io/product/indie-freelancer-crypto-billing-studio-v1-0) — $22 one-time (Agency & Creator)
+- #9 [E-Commerce Review Sentiment Auditor](https://jess-dev-tools.myshoppex.io/product/e-commerce-review-sentiment-defect-radar-pain-point-auditor-v1-0) — $23 one-time (SaaS & E-Commerce)
+- #10 [Local Markdown / Obsidian-to-PDF Studio](https://jess-dev-tools.myshoppex.io/product/local-markdown-obsidian-notion-to-pdf-ebook-report-studio-v1-0) — $21 one-time (Agency & Creator)
+- #11 [PDF Invoice Renamer Mini Extractor](https://jess-dev-tools.myshoppex.io/product/pdf-invoice-renamer-csv-mini-extractor-v1-0-offline-python) — $7 one-time (Finance & Tax)
+- #12 [Shopify & Stripe Fee Quick Auditor](https://jess-dev-tools.myshoppex.io/product/shopify-stripe-fee-quick-calculator-csv-auditor-v1-0-offline) — $9 one-time (SaaS & E-Commerce)
+- #13 [10-in-1 Offline Python Automation Bundle](https://jess-dev-tools.myshoppex.io/product/all-access-8-in-1-offline-python-automation-bundle-v1-0-save-57-value-183) — $79 one-time (SaaS & E-Commerce)
+- #14 [n8n Finance Ops Workflow Pack (2 Templates)](https://jess-dev-tools.myshoppex.io/product/n8n-finance-ops-workflow-pack-v1-0-2-production-templates-early-bird-29-value-39) — $29 one-time (n8n & AI Ops)
+- #15 [n8n E-Commerce & Indie Ops Pack (3 Templates)](https://jess-dev-tools.myshoppex.io/product/n8n-e-commerce-indie-ops-workflow-pack-v1-0-3-production-templates-early-bird-29-value-39) — $29 one-time (n8n & AI Ops)
+- #16 [n8n 2-in-1 Complete Ops Bundle (5 Templates)](https://jess-dev-tools.myshoppex.io/product/n8n-2-in-1-complete-finance-e-commerce-ops-bundle-v1-0-5-production-templates-49-value-78-save-37) — $49 one-time (n8n & AI Ops)
+- #17 [AI Coding & Local Ops Automation Pack](https://jess-dev-tools.myshoppex.io/product/ai-coding-local-ops-automation-pack-v1-0-cursor-claude-code-rules-3-offline-clis-early-bird-24-value-34) — $24 one-time (n8n & AI Ops)
+- #18 [Shorts Silence-Cut & Local Caption Studio](https://jess-dev-tools.myshoppex.io/product/shorts-silence-cut-caption-studio-v1-0-offline-video-pipeline-early-bird-24-value-34) — $24 one-time (Agency & Creator)
+- #19 [Crypto 1099-DA & DAC8 Cost-Basis Gap Checker](https://jess-dev-tools.myshoppex.io/product/crypto-1099-da-dac8-cost-basis-gap-checker-v1-0-add-on-14-100-offline) — $14 one-time (Finance & Tax)
+- #20 [Crypto Tax Season Pack (#3 + #19 Bundle)](https://jess-dev-tools.myshoppex.io/product/crypto-tax-season-pack-v1-0-portfolio-pnl-suite-1099-da-dac8-gap-checker-39-value-48-save-9) — $39 one-time (Finance & Tax)
+- #21 [All-Access Complete Mega Bundle v2.2 (All 30)](https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68) — $129 one-time (SaaS & E-Commerce)
+- #22 [Obsidian Indie Dev & Creator Ops Vault + CLI](https://jess-dev-tools.myshoppex.io/product/obsidian-indie-dev-creator-ops-vault-offline-sync-cli-v1-0-early-bird-19-value-29) — $19 one-time (Agency & Creator)
+- #23 [SaaS Stripe/Paddle MRR & Churn Suite](https://jess-dev-tools.myshoppex.io/product/saas-indie-stripe-paddle-mrr-churn-offline-analytics-suite-v1-0-early-bird-24-value-34) — $24 one-time (SaaS & E-Commerce)
+- #24 [Self-Hosted VPS & Docker Security + Backup Kit](https://jess-dev-tools.myshoppex.io/product/self-hosted-vps-docker-security-audit-atomic-backup-kit-v1-0-early-bird-22-value-32) — $22 one-time (DevOps & SQL)
+- #25 [Indie Dev & Agency Proposal, SOW & Creep Kit](https://jess-dev-tools.myshoppex.io/product/indie-dev-agency-proposal-sow-scope-creep-kit-local-cli-v1-0-early-bird-19-value-29) — $19 one-time (Agency & Creator)
+- #26 [SQL Schema Diff, Migration & Slow-Query Auditor](https://jess-dev-tools.myshoppex.io/product/sql-schema-diff-migration-safety-slow-query-offline-auditor-cli-v1-0-early-bird-24-value-34) — $24 one-time (DevOps & SQL)
+- #27 [Multi-Currency VAT/GST Invoice & Expense Ledger](https://jess-dev-tools.myshoppex.io/product/multi-currency-vat-gst-sales-tax-invoice-expense-ledger-pack-v1-0-early-bird-22-value-32) — $22 one-time (Finance & Tax)
+- #28 [Git Velocity, PR Cycle-Time & Release Notes CLI](https://jess-dev-tools.myshoppex.io/product/git-engineering-velocity-pr-cycle-time-release-notes-offline-cli-v1-0-early-bird-24-value-34) — $24 one-time (DevOps & SQL)
+- #29 [Docker Compose & K8s OOM + Cloud Cost Auditor](https://jess-dev-tools.myshoppex.io/product/docker-compose-k8s-resource-oom-cloud-cost-offline-auditor-cli-v1-0-early-bird-24-value-34) — $24 one-time (DevOps & SQL)
+- #30 [Indie & SaaS Annual P&L + Missing-Receipt Auditor](https://jess-dev-tools.myshoppex.io/product/indie-saas-annual-p-l-expense-categorizer-missing-receipt-auditor-cli-v1-0-early-bird-24-value-34) — $24 one-time (Finance & Tax)
