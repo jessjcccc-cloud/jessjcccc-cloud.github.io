@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline SQL Schema Diff &amp; Migration Audit Guide (Zero DB Access)</title>
+  <meta name="description" content="Audit PostgreSQL &amp; MySQL migrations offline before CI merge. Block DROP TABLE, non-concurrent index locks, and unbounded DELETEs without connecting to production.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/sql-schema-diff-migration-audit-offline.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline SQL Schema Diff &amp; Migration Audit Guide (Zero DB Access)">
+  <meta property="og:description" content="Audit PostgreSQL &amp; MySQL migrations offline before CI merge. Block DROP TABLE, non-concurrent index locks, and unbounded DELETEs without connecting to production.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/sql-schema-diff-migration-audit-offline.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the SQL Migration Auditor connect to my production database?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It performs static analysis strictly on local .sql migration files, schema snapshots, and slow-query logs with zero database credentials or network access."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which SQL dialects are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It targets PostgreSQL and MySQL/MariaDB DDL and DML patterns including DROP TABLE/COLUMN, non-concurrent CREATE INDEX, NOT NULL locks, and unbounded UPDATE/DELETE statements."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I run it inside GitHub Actions or GitLab CI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Because it uses only the Python 3 standard library and returns deterministic exit codes alongside JSON and HTML reports, it drops into any CI pipeline in one command."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the bundled sample output catch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the included fixture, it returns BLOCK_DEPLOY (25/100), flags 3 critical/high migration risks, and outputs 2 exact CREATE INDEX CONCURRENTLY recommendations."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a recurring subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The $24 early-bird license (regular $34) is a one-time payment with full local Python source code and a 7-day fix-or-refund guarantee."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../tools/index.html">Free Tools</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          
+<h1>Offline SQL Schema Diff &amp; Migration Audit Guide (No Production Credentials)</h1>
+<p>Most database outages happen during routine schema migrations: a <code>CREATE INDEX</code> without <code>CONCURRENTLY</code> locks writes on a 10M-row table, an <code>ALTER TABLE ... ADD COLUMN NOT NULL</code> rewrites storage, or an accidental <code>DELETE FROM orders;</code> lacks a <code>WHERE</code> clause. Cloud database linters often demand live staging credentials or per-seat CI subscriptions. A zero-dependency offline Python auditor solves this locally in milliseconds.</p>
+<h2>Offline Python SQL Auditor vs. Cloud Schema Governance SaaS</h2>
+<div class="table-scroll"><table class="guide-table">
+<thead><tr><th>Dimension</th><th>Cloud DB Migration SaaS</th><th>SQL Migration Auditor CLI ($24)</th></tr></thead>
+<tbody>
+<tr><td>Database Credentials Needed</td><td>Often requires staging/prod read-only DSN or GitHub App</td><td><strong>Zero credentials</strong> — static analysis on local <code>.sql</code> files</td></tr>
+<tr><td>Pricing Model</td><td>Per-seat monthly subscription</td><td><strong>$24 one-time</strong> (Reg $34), unlimited repos &amp; CI runs</td></tr>
+<tr><td>CI Gate Exit Codes</td><td>Webhook / external API dependency</td><td>Deterministic local exit codes + JSON &amp; dark HTML report</td></tr>
+<tr><td>Slow-Query Index Advisor</td><td>Separate APM add-on</td><td>Built-in <code>CREATE INDEX CONCURRENTLY</code> suggestions</td></tr>
+</tbody></table></div>
+<h2>Verified Sample Output (Bundled Postgres Migration Fixture)</h2>
+<p>Running the bundled sample audit locally produces an instant <code>BLOCK_DEPLOY</code> verdict (score <code>25/100</code>), flagging 3 destructive/locking migration hazards and generating 2 copy-paste <code>CONCURRENTLY</code> index fixes—with zero network calls and zero <code>pip install</code> requirements.</p>
+<p>Want to estimate your index disk footprint and lock risk right now? Try our free browser-local <a href="../tools/sql-index-storage-estimator.html">SQL B-Tree Index Storage &amp; Lock Estimator</a>.</p>
+
+          <hr class="guide-hr">
+          <h2>Frequently Asked Questions</h2>
+<h3>Does the SQL Migration Auditor connect to my production database?</h3>
+<p>No. It performs static analysis strictly on local .sql migration files, schema snapshots, and slow-query logs with zero database credentials or network access.</p>
+<h3>Which SQL dialects are supported?</h3>
+<p>It targets PostgreSQL and MySQL/MariaDB DDL and DML patterns including DROP TABLE/COLUMN, non-concurrent CREATE INDEX, NOT NULL locks, and unbounded UPDATE/DELETE statements.</p>
+<h3>Can I run it inside GitHub Actions or GitLab CI?</h3>
+<p>Yes. Because it uses only the Python 3 standard library and returns deterministic exit codes alongside JSON and HTML reports, it drops into any CI pipeline in one command.</p>
+<h3>What does the bundled sample output catch?</h3>
+<p>On the included fixture, it returns BLOCK_DEPLOY (25/100), flags 3 critical/high migration risks, and outputs 2 exact CREATE INDEX CONCURRENTLY recommendations.</p>
+<h3>Is this a recurring subscription?</h3>
+<p>No. The $24 early-bird license (regular $34) is a one-time payment with full local Python source code and a 7-day fix-or-refund guarantee.</p>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Run this workflow locally with zero monthly SaaS fees</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on setup? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You services ($149–$249) →</a></p>
+          <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/sql-schema-diff-migration-safety-slow-query-offline-auditor-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">Get SQL Migration Auditor ($24) ↗</a><a class="btn btn-outline btn-lg" href="../tools/sql-index-storage-estimator.html">Try Free SQL Index Estimator →</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a></div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 18 offline guides</a> · <a href="../tools/index.html">Try 10 free calculators</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="../tools/index.html">10 Free Calculators</a>
+        <a href="./index.html">18 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

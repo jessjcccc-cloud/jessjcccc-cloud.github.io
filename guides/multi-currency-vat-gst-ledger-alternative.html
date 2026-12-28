@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Multi-Currency VAT &amp; GST Ledger Alternative to Cloud Accounting</title>
+  <meta name="description" content="Reconcile EU VAT, UK VAT, AU GST, SG GST &amp; MY SST invoices and expenses offline in Python Decimal without monthly cloud accounting fees. Not tax, accounting, or legal advice.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-ledger-alternative.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline Multi-Currency VAT &amp; GST Ledger Alternative to Cloud Accounting">
+  <meta property="og:description" content="Reconcile EU VAT, UK VAT, AU GST, SG GST &amp; MY SST invoices and expenses offline in Python Decimal without monthly cloud accounting fees. Not tax, accounting, or legal advice.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-ledger-alternative.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Multi-Currency VAT & GST Ledger tax, accounting, or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is strictly a local data-reconciliation utility using exact Python Decimal math to prepare jurisdiction summaries for your qualified accountant or tax advisor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require connecting my bank account or Stripe API keys?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You export standard CSV files from your payment processor or store and run the CLI 100% offline on your own machine."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which currencies and regions are supported?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can supply any currency and FX table in CSV format; the bundled fixture demonstrates 5 jurisdictions including EU VAT, UK VAT, AU GST, SG GST, and MY SST."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use Python Decimal instead of spreadsheets?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Spreadsheets and floating-point scripts silently introduce binary rounding drift across FX conversions. Python Decimal guarantees reproducible, exact cent-level totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What files are generated for my bookkeeper?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It outputs structured jurisdiction filing summary CSVs, normalized line-item ledgers, JSON totals, and a self-contained HTML report."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../tools/index.html">Free Tools</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          
+<h1>Offline Multi-Currency VAT &amp; GST Ledger Alternative to Cloud Accounting</h1>
+<blockquote class="guide-callout guide-callout-warn"><p><strong>Important Disclaimer — Not tax, accounting, or legal advice.</strong> The tools and workflows on this page are local data-reconciliation utilities designed to help indie founders and bookkeepers organize multi-currency invoices and expense CSVs before accountant review. Always verify all tax calculations and filings with a qualified accountant or tax advisor.</p></blockquote>
+<p>Indie SaaS founders and digital product sellers routinely bill buyers across USD, EUR, GBP, AUD, SGD, and MYR. Cloud accounting platforms often lock multi-currency FX reconciliation behind $50–$90/month tiers while uploading every client invoice to third-party servers. A local Python <code>Decimal</code> ledger gives you exact penny-accurate jurisdiction rollups on your own laptop.</p>
+<h2>Local Python Decimal Ledger vs. Cloud Multi-Currency Accounting SaaS</h2>
+<div class="table-scroll"><table class="guide-table">
+<thead><tr><th>Capability</th><th>Cloud Accounting Tier</th><th>Multi-Currency VAT/GST Ledger ($22)</th></tr></thead>
+<tbody>
+<tr><td>Math Precision</td><td>Varies; opaque FX rounding</td><td>Exact Python <code>Decimal</code> arithmetic with transparent FX table</td></tr>
+<tr><td>Data Privacy</td><td>All sales &amp; vendor invoices stored in cloud</td><td><strong>100% local CSVs</strong> — zero bank logins or cloud uploads</td></tr>
+<tr><td>Jurisdiction Breakdown</td><td>Often requires paid tax add-on</td><td>Covers 5+ regions (EU VAT, UK VAT, AU GST, SG GST, MY SST)</td></tr>
+<tr><td>Cost</td><td>$30–$90/month recurring</td><td><strong>$22 one-time</strong> (Reg $32)</td></tr>
+</tbody></table></div>
+<h2>Verified Local Benchmark (Bundled 5-Jurisdiction Sample)</h2>
+<p>On the bundled 5-jurisdiction fixture, the CLI reconciles <code>$4,519.50</code> in sales, <code>$674.32</code> in output tax, <code>$105.01</code> in input tax credits, and <code>$569.31</code> in net tax payable—exporting accountant-ready CSVs and a dark-mode HTML summary in under one second.</p>
+<p>Need a quick single-invoice or batch margin check right now? Open our free browser-local <a href="../tools/vat-gst-margin-calculator.html">Multi-Currency VAT, GST &amp; Net Margin Calculator</a>.</p>
+
+          <hr class="guide-hr">
+          <h2>Frequently Asked Questions</h2>
+<h3>Is the Multi-Currency VAT &amp; GST Ledger tax, accounting, or legal advice?</h3>
+<p>No. It is strictly a local data-reconciliation utility using exact Python Decimal math to prepare jurisdiction summaries for your qualified accountant or tax advisor.</p>
+<h3>Does it require connecting my bank account or Stripe API keys?</h3>
+<p>No. You export standard CSV files from your payment processor or store and run the CLI 100% offline on your own machine.</p>
+<h3>Which currencies and regions are supported?</h3>
+<p>You can supply any currency and FX table in CSV format; the bundled fixture demonstrates 5 jurisdictions including EU VAT, UK VAT, AU GST, SG GST, and MY SST.</p>
+<h3>Why use Python Decimal instead of spreadsheets?</h3>
+<p>Spreadsheets and floating-point scripts silently introduce binary rounding drift across FX conversions. Python Decimal guarantees reproducible, exact cent-level totals.</p>
+<h3>What files are generated for my bookkeeper?</h3>
+<p>It outputs structured jurisdiction filing summary CSVs, normalized line-item ledgers, JSON totals, and a self-contained HTML report.</p>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Run this workflow locally with zero monthly SaaS fees</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee. Need hands-on setup? <a href="../services.html" style="color:var(--emerald)">See fixed-price Done-For-You services ($149–$249) →</a></p>
+          <div class="hero-ctas"><a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/multi-currency-vat-gst-sales-tax-invoice-expense-ledger-pack-v1-0-early-bird-22-value-32" target="_blank" rel="noopener">Get VAT/GST Ledger Pack ($22) ↗</a><a class="btn btn-outline btn-lg" href="../tools/vat-gst-margin-calculator.html">Try Free VAT/GST Calculator →</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a></div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 18 offline guides</a> · <a href="../tools/index.html">Try 10 free calculators</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites, self-hosted n8n packs, and fixed-price setup services.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="../tools/index.html">10 Free Calculators</a>
+        <a href="./index.html">18 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
