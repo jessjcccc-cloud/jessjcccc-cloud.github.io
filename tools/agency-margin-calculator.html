@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Freelance &amp; Agency Quote &amp; Scope-Creep Margin Calculator</title>
+  <meta name="description" content="Calculate fixed-fee agency project quotes, contingency buffers, scope-creep margin erosion, and change-order fees 100% locally in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free Freelance &amp; Agency Quote &amp; Scope-Creep Margin Calculator">
+  <meta property="og:description" content="Calculate fixed-fee agency project quotes, contingency buffers, scope-creep margin erosion, and change-order fees 100% locally in your browser.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance & Agency Margin Calculator",
+  "url": "https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb">
+      <a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a>
+    </nav>
+    <p class="kicker">// 100% client-side · stop underpricing flat-fee projects</p>
+    <h1>Freelance &amp; Agency Quote, Contingency &amp; Scope-Creep Calculator</h1>
+    <p class="section-sub">Price fixed-fee client builds with realistic contingency buffers, see exactly how unbilled scope creep erodes gross margin, and compute change-order fees.</p>
+
+    <div class="calc-grid">
+      <form class="calc-panel" id="calc-form" onsubmit="return false">
+        <h2>Project Economics</h2>
+        <div class="field-row"><label for="hours">Estimated Delivery Hours</label><input id="hours" type="number" min="1" step="1" value="48"></div>
+        <div class="field-row"><label for="bill">Target Client Bill Rate ($/hr)</label><input id="bill" type="number" min="1" step="5" value="145"></div>
+        <div class="field-row"><label for="cost">Internal Delivery Cost ($/hr)</label><input id="cost" type="number" min="0" step="5" value="55"></div>
+        <div class="field-row"><label for="expenses">Fixed Third-Party / Tooling Costs ($)</label><input id="expenses" type="number" min="0" step="25" value="320"></div>
+        <div class="field-row"><label for="cont">Contingency Buffer (%)</label><input id="cont" type="number" min="0" max="50" step="1" value="15"></div>
+        <div class="field-row"><label for="creep">Unbilled Scope-Creep Hours (What-If)</label><input id="creep" type="number" min="0" step="1" value="12"></div>
+      </form>
+
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Quote &amp; Margin Impact</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Recommended Client Quote</span><strong class="kpi-v emerald" id="out-quote">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Planned Gross Profit</span><strong class="kpi-v cyan" id="out-profit">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Planned Gross Margin</span><strong class="kpi-v emerald" id="out-margin">0.0%</strong></div>
+          <div class="kpi"><span class="kpi-l">Margin After Scope Creep</span><strong class="kpi-v amber" id="out-creep-margin">0.0%</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Planned Delivery Cost</dt><dd id="out-cost">$0.00</dd></div>
+          <div><dt>Effective Hourly Rate (After Creep)</dt><dd id="out-eff">$0.00/hr</dd></div>
+          <div><dt>Margin Erosion from Creep</dt><dd id="out-erosion">0.0 pts</dd></div>
+          <div><dt>Suggested Change-Order Fee</dt><dd id="out-co">$0.00</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <aside class="guide-cta-box">
+      <p class="kicker">// generate client-ready html quotes &amp; sow docs locally</p>
+      <h2>Turn project assumptions into signed SOWs &amp; change orders</h2>
+      <p class="section-sub">Our offline Agency Proposal, SOW &amp; Scope-Creep Kit includes 4 battle-tested SOW/Change-Order templates plus a pure-Python CLI that generates client-ready HTML quotes and margin audits.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/indie-dev-agency-proposal-sow-scope-creep-kit-local-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Agency Proposal &amp; SOW Kit ($19) ↗</a>
+        <a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/agency-margin-calc-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">4 Free Calculators</a>
+        <a href="../guides/index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const ids = ['hours','bill','cost','expenses','cont','creep'];
+  function run(){
+    const hrs = Math.max(1, parseFloat(document.getElementById('hours').value)||1);
+    const bill = Math.max(0, parseFloat(document.getElementById('bill').value)||0);
+    const cost = Math.max(0, parseFloat(document.getElementById('cost').value)||0);
+    const exp = Math.max(0, parseFloat(document.getElementById('expenses').value)||0);
+    const cont = Math.max(0, parseFloat(document.getElementById('cont').value)||0)/100;
+    const creep = Math.max(0, parseFloat(document.getElementById('creep').value)||0);
+    const baseQuote = hrs * bill + exp;
+    const quote = baseQuote * (1 + cont);
+    const plannedCost = hrs * cost + exp;
+    const plannedProfit = quote - plannedCost;
+    const plannedMargin = quote > 0 ? (plannedProfit / quote) * 100 : 0;
+    const creepCost = (hrs + creep) * cost + exp;
+    const creepProfit = quote - creepCost;
+    const creepMargin = quote > 0 ? (creepProfit / quote) * 100 : 0;
+    const effRate = (quote - exp) / (hrs + creep);
+    const changeOrder = creep * bill;
+    document.getElementById('out-quote').textContent = fmt(quote);
+    document.getElementById('out-profit').textContent = fmt(plannedProfit);
+    document.getElementById('out-margin').textContent = plannedMargin.toFixed(1) + '%';
+    document.getElementById('out-creep-margin').textContent = creepMargin.toFixed(1) + '%';
+    document.getElementById('out-cost').textContent = fmt(plannedCost);
+    document.getElementById('out-eff').textContent = fmt(effRate) + '/hr';
+    document.getElementById('out-erosion').textContent = '-' + Math.max(0, plannedMargin - creepMargin).toFixed(1) + ' pts';
+    document.getElementById('out-co').textContent = fmt(changeOrder);
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

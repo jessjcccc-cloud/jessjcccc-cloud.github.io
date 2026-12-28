@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Estimator (Offline)</title>
+  <meta name="description" content="Estimate overstated gain risk from blank or $0 broker-reported cost basis on IRS Form 1099-DA and EU DAC8 statements offline. Not tax, accounting, or legal advice.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Estimator (Offline)">
+  <meta property="og:description" content="Estimate overstated gain risk from blank or $0 broker-reported cost basis on IRS Form 1099-DA and EU DAC8 statements offline. Not tax, accounting, or legal advice.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Crypto 1099-DA & DAC8 Cost-Basis Gap Estimator",
+  "url": "https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb">
+      <a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a>
+    </nav>
+    <p class="kicker">// 100% client-side · zero wallet keys · zero exchange login</p>
+    <h1>Crypto 1099-DA &amp; DAC8 Missing Cost-Basis Risk Estimator</h1>
+    <blockquote class="guide-callout guide-callout-warn">
+      <p><strong>Important Disclaimer — Not tax, accounting, or legal advice.</strong> This interactive calculator is an educational data-reconciliation estimator only. It illustrates how blank or $0 broker-reported cost basis on IRS Form 1099-DA or EU DAC8 statements can overstate apparent gains compared to your own historical acquisition records. Always consult a qualified CPA or tax advisor before filing.</p>
+    </blockquote>
+
+    <div class="calc-grid">
+      <form class="calc-panel" id="calc-form" onsubmit="return false">
+        <h2>Disposal Comparison Inputs</h2>
+        <div class="field-row"><label for="proceeds">Broker-Reported Proceeds ($)</label><input id="proceeds" type="number" min="0" step="100" value="63400"></div>
+        <div class="field-row"><label for="broker_basis">Broker-Reported Cost Basis ($ — often $0 for transfers)</label><input id="broker_basis" type="number" min="0" step="100" value="11300"></div>
+        <div class="field-row"><label for="local_basis">Your Local Historical Cost Basis ($)</label><input id="local_basis" type="number" min="0" step="100" value="31460"></div>
+        <div class="field-row"><label for="tax_rate">Illustrative Marginal Tax Rate (%)</label><input id="tax_rate" type="number" min="0" max="60" step="1" value="24"></div>
+      </form>
+
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Estimated Basis Gap Impact</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Overstated Gain Risk</span><strong class="kpi-v amber" id="out-gap">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Illustrative Tax Overpayment Risk</span><strong class="kpi-v amber" id="out-tax-risk">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Broker Naive Gain</span><strong class="kpi-v" id="out-broker-gain">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Local Reconstructed Gain</span><strong class="kpi-v emerald" id="out-local-gain">$0.00</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Unreported Basis Ratio</dt><dd id="out-ratio">0.0%</dd></div>
+          <div><dt>Recommended Next Step</dt><dd id="out-action">Audit lot-by-lot CSVs before CPA review</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <aside class="guide-cta-box">
+      <p class="kicker">// reconcile real 1099-da &amp; dac8 csvs offline in python</p>
+      <h2>Catch every blank or $0 basis row before handing files to your CPA</h2>
+      <p class="section-sub">Our 100% offline Python tools match broker disposal CSVs against your local acquisition lots (FIFO/LIFO with exact Decimal math) and output a CPA-ready discrepancy packet—zero API keys.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/crypto-1099-da-dac8-cost-basis-gap-checker-v1-0-add-on-14-100-offline" target="_blank" rel="noopener">1099-DA/DAC8 Gap Checker ($14) ↗</a>
+        <a class="btn btn-outline btn-lg" href="https://jess-dev-tools.myshoppex.io/product/crypto-tax-season-pack-v1-0-portfolio-pnl-suite-1099-da-dac8-gap-checker-39-value-48-save-9" target="_blank" rel="noopener">Crypto Tax Season Pack ($39) ↗</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">4 Free Calculators</a>
+        <a href="../guides/index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const ids = ['proceeds','broker_basis','local_basis','tax_rate'];
+  function run(){
+    const pr = Math.max(0, parseFloat(document.getElementById('proceeds').value)||0);
+    const bb = Math.max(0, parseFloat(document.getElementById('broker_basis').value)||0);
+    const lb = Math.max(0, parseFloat(document.getElementById('local_basis').value)||0);
+    const tr = Math.max(0, parseFloat(document.getElementById('tax_rate').value)||0)/100;
+    const brokerGain = pr - bb;
+    const localGain = pr - lb;
+    const gap = Math.max(0, lb - bb);
+    const taxRisk = gap * tr;
+    const ratio = lb > 0 ? (gap / lb) * 100 : 0;
+    document.getElementById('out-gap').textContent = fmt(gap);
+    document.getElementById('out-tax-risk').textContent = fmt(taxRisk);
+    document.getElementById('out-broker-gain').textContent = fmt(brokerGain);
+    document.getElementById('out-local-gain').textContent = fmt(localGain);
+    document.getElementById('out-ratio').textContent = ratio.toFixed(1) + '%';
+    document.getElementById('out-action').textContent = gap > 0 ? 'Reconcile non-covered transfer lots for your CPA' : 'Broker basis covers local cost basis';
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

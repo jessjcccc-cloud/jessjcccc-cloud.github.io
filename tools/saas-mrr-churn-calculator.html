@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SaaS MRR, ARR, NDR &amp; Churn Calculator (Offline)</title>
+  <meta name="description" content="Calculate SaaS MRR, ARR, Net Dollar Retention (NDR), gross &amp; logo churn, implied LTV, and 12-month ARR projection 100% locally in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free SaaS MRR, ARR, NDR &amp; Churn Calculator (Offline)">
+  <meta property="og:description" content="Calculate SaaS MRR, ARR, Net Dollar Retention (NDR), gross &amp; logo churn, implied LTV, and 12-month ARR projection 100% locally in your browser.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SaaS MRR & Churn Calculator",
+  "url": "https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb">
+      <a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a>
+    </nav>
+    <p class="kicker">// 100% client-side · no baremetrics or chartmogul login</p>
+    <h1>SaaS MRR, ARR, NDR &amp; Churn Calculator</h1>
+    <p class="section-sub">Model monthly recurring revenue movement, Net Dollar Retention (NDR), implied customer LTV, and 12-month compound ARR locally in your browser.</p>
+
+    <div class="calc-grid">
+      <form class="calc-panel" id="calc-form" onsubmit="return false">
+        <h2>Monthly SaaS Metrics</h2>
+        <div class="field-row"><label for="start_mrr">Starting MRR ($)</label><input id="start_mrr" type="number" min="0" step="50" value="4200"></div>
+        <div class="field-row"><label for="new_mrr">New Business MRR ($)</label><input id="new_mrr" type="number" min="0" step="10" value="850"></div>
+        <div class="field-row"><label for="exp_mrr">Expansion MRR ($)</label><input id="exp_mrr" type="number" min="0" step="10" value="240"></div>
+        <div class="field-row"><label for="churn_mrr">Churned MRR ($)</label><input id="churn_mrr" type="number" min="0" step="10" value="180"></div>
+        <div class="field-row"><label for="con_mrr">Contraction MRR ($)</label><input id="con_mrr" type="number" min="0" step="10" value="60"></div>
+        <div class="field-row"><label for="cust">Starting Active Customers</label><input id="cust" type="number" min="1" step="1" value="84"></div>
+        <div class="field-row"><label for="churn_cust">Churned Customers</label><input id="churn_cust" type="number" min="0" step="1" value="3"></div>
+      </form>
+
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Live SaaS Health</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Ending MRR</span><strong class="kpi-v emerald" id="out-mrr">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Ending ARR</span><strong class="kpi-v cyan" id="out-arr">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Net Dollar Retention (NDR)</span><strong class="kpi-v" id="out-ndr">0.0%</strong></div>
+          <div class="kpi"><span class="kpi-l">Net New MRR</span><strong class="kpi-v emerald" id="out-net">$0.00</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Gross Revenue Churn</dt><dd id="out-gchurn">0.0%</dd></div>
+          <div><dt>Logo (Customer) Churn</dt><dd id="out-lchurn">0.0%</dd></div>
+          <div><dt>ARPU (Avg Revenue / User)</dt><dd id="out-arpu">$0.00</dd></div>
+          <div><dt>Implied LTV (ARPU / Logo Churn)</dt><dd id="out-ltv">$0.00</dd></div>
+          <div><dt>Projected 12-Month ARR (at current MoM rate)</dt><dd id="out-proj">$0.00</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <aside class="guide-cta-box">
+      <p class="kicker">// automate stripe, paddle &amp; lemonsqueezy csvs offline</p>
+      <h2>Stop paying $50–$129/mo for SaaS analytics dashboards</h2>
+      <p class="section-sub">Our offline Python suite parses raw Stripe, Paddle, and LemonSqueezy exports locally to compute cohort retention, dunning recovery lists, and dark-mode HTML dashboards.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/saas-indie-stripe-paddle-mrr-churn-offline-analytics-suite-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">SaaS MRR &amp; Churn Suite ($24) ↗</a>
+        <a class="btn btn-outline btn-lg" href="../guides/offline-stripe-paddle-mrr-churn-calculator.html">Read Benchmark Guide →</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">4 Free Calculators</a>
+        <a href="../guides/index.html">12 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const ids = ['start_mrr','new_mrr','exp_mrr','churn_mrr','con_mrr','cust','churn_cust'];
+  function run(){
+    const s = Math.max(0, parseFloat(document.getElementById('start_mrr').value)||0);
+    const nw = Math.max(0, parseFloat(document.getElementById('new_mrr').value)||0);
+    const ex = Math.max(0, parseFloat(document.getElementById('exp_mrr').value)||0);
+    const ch = Math.max(0, parseFloat(document.getElementById('churn_mrr').value)||0);
+    const co = Math.max(0, parseFloat(document.getElementById('con_mrr').value)||0);
+    const cust = Math.max(1, parseFloat(document.getElementById('cust').value)||1);
+    const chCust = Math.max(0, parseFloat(document.getElementById('churn_cust').value)||0);
+    const netNew = nw + ex - ch - co;
+    const endMrr = Math.max(0, s + netNew);
+    const arr = endMrr * 12;
+    const ndr = s > 0 ? ((s + ex - ch - co) / s) * 100 : 100;
+    const gChurn = s > 0 ? ((ch + co) / s) * 100 : 0;
+    const lChurn = (chCust / cust) * 100;
+    const arpu = s / cust;
+    const ltv = lChurn > 0 ? arpu / (lChurn / 100) : arpu * 36;
+    const mom = s > 0 ? netNew / s : 0;
+    const projArr = endMrr * Math.pow(Math.max(0, 1 + mom), 12) * 12;
+    document.getElementById('out-mrr').textContent = fmt(endMrr);
+    document.getElementById('out-arr').textContent = fmt(arr);
+    document.getElementById('out-ndr').textContent = ndr.toFixed(1) + '%';
+    document.getElementById('out-net').textContent = (netNew >= 0 ? '+' : '-') + fmt(Math.abs(netNew));
+    document.getElementById('out-gchurn').textContent = gChurn.toFixed(2) + '%';
+    document.getElementById('out-lchurn').textContent = lChurn.toFixed(2) + '%';
+    document.getElementById('out-arpu').textContent = fmt(arpu);
+    document.getElementById('out-ltv').textContent = fmt(ltv);
+    document.getElementById('out-proj').textContent = fmt(projArr);
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
