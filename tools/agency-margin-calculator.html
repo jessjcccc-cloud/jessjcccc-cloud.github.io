@@ -31,6 +31,66 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much contingency buffer should agencies add to fixed-price quotes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Add 15% for repeatable, well-scoped builds and 20% to 25% when integrating third-party APIs, legacy databases, or ambiguous client designs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How badly does 15 hours of unbilled scope creep hurt a 40-hour project?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Adding 15 unbilled hours to a 40-hour fixed quote drops your effective hourly rate by 27.3%, wiping out most net agency profit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What SOW clauses prevent fixed-price margin erosion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Include an explicit Exclusions section, a 2-round revision cap, a 5-business-day client delay shift clause, and a written Change-Order trigger."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Agency Scope-Creep & Fixed-Fee Margin Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +161,31 @@
       </div>
     </div>
 
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Recommended Fixed Quote</strong></td><td><code>Base Hours x Target Rate x (1 + Contingency %)</code></td><td>Standard contingency: 15% scoped, 25% legacy/API work</td></tr>
+              <tr><td><strong>Effective Hourly Rate</strong></td><td><code>(Fixed Quote - Direct Costs) / (Base + Creep Hours)</code></td><td>Shows true hourly yield after unbilled tweaks</td></tr>
+              <tr><td><strong>Revision Cap Standard</strong></td><td><code>2 consolidated rounds per milestone</code></td><td>Prevents silent +20% to +40% scope expansion</td></tr>
+              <tr><td><strong>Change-Order Trigger</strong></td><td><code>Any net-new feature or unscheduled integration</code></td><td>Pause sprint until signed change-order addendum</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">How much contingency buffer should agencies add to fixed-price quotes?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Add 15% for repeatable, well-scoped builds and 20% to 25% when integrating third-party APIs, legacy databases, or ambiguous client designs.</p>
+            <h3 style="margin-top:16px;">How badly does 15 hours of unbilled scope creep hurt a 40-hour project?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Adding 15 unbilled hours to a 40-hour fixed quote drops your effective hourly rate by 27.3%, wiping out most net agency profit.</p>
+            <h3 style="margin-top:16px;">What SOW clauses prevent fixed-price margin erosion?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Include an explicit Exclusions section, a 2-round revision cap, a 5-business-day client delay shift clause, and a written Change-Order trigger.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// generate client-ready html quotes &amp; sow docs locally</p>
       <h2>Turn project assumptions into signed SOWs &amp; change orders</h2>
       <p class="section-sub">Our offline Agency Proposal, SOW &amp; Scope-Creep Kit includes 4 battle-tested SOW/Change-Order templates plus a pure-Python CLI that generates client-ready HTML quotes and margin audits.</p>

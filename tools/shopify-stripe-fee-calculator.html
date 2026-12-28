@@ -31,6 +31,74 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does Stripe refund processing fees when I issue a customer refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. On standard accounts, Stripe retains the original 2.9% + $0.30 processing fee even when you refund 100% of the order to the customer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much do international card and FX fees add on Stripe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cross-border international cards typically add 1.5%, and currency conversion adds another 1.0%, bringing total effective fees to 5.4% + $0.30 per order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator send my store revenue numbers to any server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All calculations run 100% locally in your browser using pure client-side JavaScript with zero tracking or cloud uploads."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I reconcile hundreds of Stripe and Shopify payout CSVs offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use our $9 Shopify & Stripe Fee Quick Auditor or $21 E-Commerce Payout & Net-Profit Suite to batch-reconcile full CSV exports in Python."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Shopify & Stripe Fee Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/shopify-stripe-fee-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -123,7 +191,33 @@
       </div>
     </div>
 
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Stripe Domestic Card (US)</strong></td><td><code>2.9% + $0.30</code></td><td>Standard online card rate; fees not returned on refunds</td></tr>
+              <tr><td><strong>Stripe International Card</strong></td><td><code>+1.5% surcharge</code></td><td>Added on top of domestic card rate for non-US cards</td></tr>
+              <tr><td><strong>Stripe Currency Conversion (FX)</strong></td><td><code>+1.0% surcharge</code></td><td>Applied when settlement currency differs from charge currency</td></tr>
+              <tr><td><strong>Shopify Basic Online Card</strong></td><td><code>2.9% + $0.30</code></td><td>0% extra transaction fee when using Shopify Payments</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">Does Stripe refund processing fees when I issue a customer refund?</h3>
+            <p style="color:var(--muted);margin-top:6px;">No. On standard accounts, Stripe retains the original 2.9% + $0.30 processing fee even when you refund 100% of the order to the customer.</p>
+            <h3 style="margin-top:16px;">How much do international card and FX fees add on Stripe?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Cross-border international cards typically add 1.5%, and currency conversion adds another 1.0%, bringing total effective fees to 5.4% + $0.30 per order.</p>
+            <h3 style="margin-top:16px;">Does this calculator send my store revenue numbers to any server?</h3>
+            <p style="color:var(--muted);margin-top:6px;">No. All calculations run 100% locally in your browser using pure client-side JavaScript with zero tracking or cloud uploads.</p>
+            <h3 style="margin-top:16px;">How can I reconcile hundreds of Stripe and Shopify payout CSVs offline?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Use our $9 Shopify &amp; Stripe Fee Quick Auditor or $21 E-Commerce Payout &amp; Net-Profit Suite to batch-reconcile full CSV exports in Python.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// audit real shopify &amp; stripe csv exports offline</p>
       <h2>Reconcile thousands of real payout rows in 3 seconds</h2>
       <p class="section-sub">Stop eyeballing estimates. Run our pure-Python offline CLIs on real Shopify, Stripe, and PayPal CSV exports to catch missing payouts, fee overcharges, and SKU-level net margin.</p>

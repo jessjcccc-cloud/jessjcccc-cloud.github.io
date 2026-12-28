@@ -31,6 +31,74 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a healthy Net Dollar Retention (NDR) for an indie SaaS in 2026/2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An NDR between 98% and 105% is healthy for bootstrapped B2B SaaS; exceeding 110% means expansion revenue outweighs churn (net negative churn)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Ending MRR calculated from Stripe or Paddle exports?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ending MRR equals Starting MRR plus New and Expansion MRR minus Contraction and Churned MRR, excluding one-time charges and failed payments."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does a 5% monthly logo churn hurt LTV so severely?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At 5% monthly churn, average customer lifetime is 20 months; cutting churn to 2.5% doubles implied LTV without spending a dollar on acquisition."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I automate Stripe and Paddle MRR/churn analytics without ChartMogul or Baremetrics?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our $24 SaaS Stripe/Paddle MRR & Churn Offline Suite computes exact MRR bridges, cohort retention, and HTML dashboards locally from raw CSVs."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SaaS MRR & Churn Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -103,7 +171,33 @@
       </div>
     </div>
 
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Ending MRR</strong></td><td><code>Start + New + Expansion - Contraction - Churned</code></td><td>Core monthly recurring revenue bridge</td></tr>
+              <tr><td><strong>Net Dollar Retention (NDR)</strong></td><td><code>(Start + Expansion - Contraction - Churned) / Start</code></td><td>Target &gt;= 100% (elite indie SaaS &gt;= 110%)</td></tr>
+              <tr><td><strong>Implied Customer LTV</strong></td><td><code>(ARPU x Gross Margin %) / Monthly Logo Churn %</code></td><td>Sensitive to small changes in monthly churn</td></tr>
+              <tr><td><strong>SaaS Quick Ratio</strong></td><td><code>(New MRR + Expansion MRR) / (Churned + Contraction)</code></td><td>Healthy growth &gt;= 4.0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">What is a healthy Net Dollar Retention (NDR) for an indie SaaS in 2026/2027?</h3>
+            <p style="color:var(--muted);margin-top:6px;">An NDR between 98% and 105% is healthy for bootstrapped B2B SaaS; exceeding 110% means expansion revenue outweighs churn (net negative churn).</p>
+            <h3 style="margin-top:16px;">How is Ending MRR calculated from Stripe or Paddle exports?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Ending MRR equals Starting MRR plus New and Expansion MRR minus Contraction and Churned MRR, excluding one-time charges and failed payments.</p>
+            <h3 style="margin-top:16px;">Why does a 5% monthly logo churn hurt LTV so severely?</h3>
+            <p style="color:var(--muted);margin-top:6px;">At 5% monthly churn, average customer lifetime is 20 months; cutting churn to 2.5% doubles implied LTV without spending a dollar on acquisition.</p>
+            <h3 style="margin-top:16px;">Can I automate Stripe and Paddle MRR/churn analytics without ChartMogul or Baremetrics?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Yes. Our $24 SaaS Stripe/Paddle MRR &amp; Churn Offline Suite computes exact MRR bridges, cohort retention, and HTML dashboards locally from raw CSVs.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// automate stripe, paddle &amp; lemonsqueezy csvs offline</p>
       <h2>Stop paying $50–$129/mo for SaaS analytics dashboards</h2>
       <p class="section-sub">Our offline Python suite parses raw Stripe, Paddle, and LemonSqueezy exports locally to compute cohort retention, dunning recovery lists, and dark-mode HTML dashboards.</p>

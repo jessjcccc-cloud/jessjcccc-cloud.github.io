@@ -31,6 +31,74 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What causes Docker or Kubernetes Exit Code 137?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Exit Code 137 (128 + SIGKILL 9) means the Linux kernel OOM killer terminated your container because it exceeded its memory limit or exhausted host RAM."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How should I size container RAM limits relative to P99 usage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Set memory requests around 1.15x P99 RSS and memory limits around 1.35x P99 RSS, and cap JVM or Node.js heap at or below 75% of the container limit."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can self-hosting on Hetzner VPS save versus AWS Fargate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In our bundled 5-workload benchmark, running on Hetzner Cloud VPS costs roughly $25.09/mo compared to $278.73/mo on AWS Fargate ($253.64/mo savings)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I audit my docker-compose.yml and K8s YAML manifests offline before deploy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our $24 Docker Compose & K8s OOM + Cloud Cost Auditor CLI runs 100% locally in pure Python 3 with zero cluster credentials."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Docker Compose & K8s OOM + Cloud Cost Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/docker-k8s-cost-oom-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +160,33 @@
         </dl>
       </div>
     </div>
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Safe Memory Request</strong></td><td><code>1.15 x P99 RSS Memory</code></td><td>Guarantees scheduler placement without node overcommit</td></tr>
+              <tr><td><strong>Safe Memory Limit</strong></td><td><code>1.35 x P99 RSS Memory</code></td><td>Absorbs GC spikes and prevents Linux Exit Code 137 OOM kills</td></tr>
+              <tr><td><strong>Hetzner Cloud VPS (Reference)</strong></td><td><code>~$25.09/mo (5-workload benchmark)</code></td><td>Lowest cost per vCPU/GB for bootstrapped SaaS &amp; Docker</td></tr>
+              <tr><td><strong>AWS Fargate (Reference)</strong></td><td><code>~$278.73/mo (5-workload benchmark)</code></td><td>Pay-per-vCPU-hour + per-GB-hour serverless container pricing</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">What causes Docker or Kubernetes Exit Code 137?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Exit Code 137 (128 + SIGKILL 9) means the Linux kernel OOM killer terminated your container because it exceeded its memory limit or exhausted host RAM.</p>
+            <h3 style="margin-top:16px;">How should I size container RAM limits relative to P99 usage?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Set memory requests around 1.15x P99 RSS and memory limits around 1.35x P99 RSS, and cap JVM or Node.js heap at or below 75% of the container limit.</p>
+            <h3 style="margin-top:16px;">How much can self-hosting on Hetzner VPS save versus AWS Fargate?</h3>
+            <p style="color:var(--muted);margin-top:6px;">In our bundled 5-workload benchmark, running on Hetzner Cloud VPS costs roughly $25.09/mo compared to $278.73/mo on AWS Fargate ($253.64/mo savings).</p>
+            <h3 style="margin-top:16px;">Can I audit my docker-compose.yml and K8s YAML manifests offline before deploy?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Yes. Our $24 Docker Compose &amp; K8s OOM + Cloud Cost Auditor CLI runs 100% locally in pure Python 3 with zero cluster credentials.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// audit real docker-compose.yml &amp; k8s yaml manifests offline</p>
       <h2>Catch missing OOM limits, :latest tags &amp; exposed DB ports before deploy</h2>
       <p class="section-sub">Our pure-Python offline CLI audits your real Docker Compose and Kubernetes YAML files with zero cluster credentials and generates a dark-mode HTML scorecard + cost breakdown.</p>

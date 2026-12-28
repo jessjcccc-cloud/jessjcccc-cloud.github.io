@@ -31,6 +31,66 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does CREATE INDEX without CONCURRENTLY cause production outages?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In PostgreSQL, a standard CREATE INDEX acquires a SHARE lock that blocks all writes (INSERT, UPDATE, DELETE) until the entire index build finishes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra disk space does a PostgreSQL B-Tree index consume?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each row adds the indexed key bytes plus roughly 16 bytes of tuple/pointer overhead, multiplied by ~1.25x for default 90% fill factor and page fragmentation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I lint .sql migration files for lock hazards without connecting to production?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Our $24 SQL Schema Diff & Migration Safety Auditor CLI statically analyzes local .sql files with zero database credentials."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "SQL B-Tree Index Storage & Lock Risk Estimator",
+      "item": "https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -90,7 +150,31 @@
         </dl>
       </div>
     </div>
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>B-Tree Index Size Formula</strong></td><td><code>Rows x (Key Bytes + 16B Overhead) x 1.25 FillFactor</code></td><td>Practical PostgreSQL/MySQL disk footprint estimate</td></tr>
+              <tr><td><strong>CREATE INDEX (Non-Concurrent)</strong></td><td><code>SHARE Lock (blocks all INSERT/UPDATE/DELETE)</code></td><td>High outage risk on tables &gt; 500k rows</td></tr>
+              <tr><td><strong>CREATE INDEX CONCURRENTLY</strong></td><td><code>No write lock; builds online in 2 scans</code></td><td>Safe zero-downtime PostgreSQL production pattern</td></tr>
+              <tr><td><strong>Recommended CI Guard</strong></td><td><code>SET lock_timeout = &#x27;3s&#x27;; SET statement_timeout = &#x27;15s&#x27;;</code></td><td>Prevents migration lock queues from cascading</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">Why does CREATE INDEX without CONCURRENTLY cause production outages?</h3>
+            <p style="color:var(--muted);margin-top:6px;">In PostgreSQL, a standard CREATE INDEX acquires a SHARE lock that blocks all writes (INSERT, UPDATE, DELETE) until the entire index build finishes.</p>
+            <h3 style="margin-top:16px;">How much extra disk space does a PostgreSQL B-Tree index consume?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Each row adds the indexed key bytes plus roughly 16 bytes of tuple/pointer overhead, multiplied by ~1.25x for default 90% fill factor and page fragmentation.</p>
+            <h3 style="margin-top:16px;">Can I lint .sql migration files for lock hazards without connecting to production?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Yes. Our $24 SQL Schema Diff &amp; Migration Safety Auditor CLI statically analyzes local .sql files with zero database credentials.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// audit real .sql migration files in ci before production</p>
       <h2>Block destructive DROP/ALTER locks &amp; missing CONCURRENTLY clauses offline</h2>
       <p class="section-sub">Our zero-dependency Python SQL Migration Auditor scans schema diffs, flags destructive DDL and non-concurrent index builds, and catches slow-query traps before merge—zero DB credentials.</p>

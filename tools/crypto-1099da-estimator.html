@@ -31,6 +31,74 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why does Form 1099-DA sometimes show $0 or missing cost basis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When you buy crypto on one exchange or self-custody wallet and transfer it to another broker before selling, the selling broker typically lacks your original purchase price."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does EU DAC8 affect crypto traders in 2026 and 2027?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EU DAC8 requires crypto-asset service providers to report user transaction data to tax authorities, making clean local cost-basis and self-transfer records essential."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this estimator tax, accounting, or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is strictly a browser-local estimation utility. Always review your 1099-DA, DAC8, and cost-basis schedules with a qualified CPA or tax advisor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I reconcile full exchange CSVs against broker 1099-DA rows offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our $14 Crypto 1099-DA & DAC8 Gap Checker and $39 Crypto Tax Season Pack run 100% locally in Python with zero exchange API keys."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Crypto 1099-DA Cost-Basis Gap Estimator",
+      "item": "https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -99,7 +167,33 @@
       </div>
     </div>
 
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>US Form 1099-DA (2025/2026 Tax Years)</strong></td><td><code>Gross proceeds reported first; basis often blank/$0</code></td><td>Transferred-in assets frequently lack broker cost basis</td></tr>
+              <tr><td><strong>EU DAC8 Crypto Reporting (From 2026)</strong></td><td><code>Cross-border EU CASP transaction reporting</code></td><td>Self-custody transfers require matching acquisition records</td></tr>
+              <tr><td><strong>Overstated Gain Gap Formula</strong></td><td><code>Broker Proceeds - Verified Local Cost Basis</code></td><td>Quantifies phantom gain if $0 basis is left uncorrected</td></tr>
+              <tr><td><strong>Disclaimer</strong></td><td><code>Not tax, accounting, or legal advice</code></td><td>Internal reconciliation estimate only; verify with a CPA</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">Why does Form 1099-DA sometimes show $0 or missing cost basis?</h3>
+            <p style="color:var(--muted);margin-top:6px;">When you buy crypto on one exchange or self-custody wallet and transfer it to another broker before selling, the selling broker typically lacks your original purchase price.</p>
+            <h3 style="margin-top:16px;">How does EU DAC8 affect crypto traders in 2026 and 2027?</h3>
+            <p style="color:var(--muted);margin-top:6px;">EU DAC8 requires crypto-asset service providers to report user transaction data to tax authorities, making clean local cost-basis and self-transfer records essential.</p>
+            <h3 style="margin-top:16px;">Is this estimator tax, accounting, or legal advice?</h3>
+            <p style="color:var(--muted);margin-top:6px;">No. It is strictly a browser-local estimation utility. Always review your 1099-DA, DAC8, and cost-basis schedules with a qualified CPA or tax advisor.</p>
+            <h3 style="margin-top:16px;">How can I reconcile full exchange CSVs against broker 1099-DA rows offline?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Our $14 Crypto 1099-DA &amp; DAC8 Gap Checker and $39 Crypto Tax Season Pack run 100% locally in Python with zero exchange API keys.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// reconcile real 1099-da &amp; dac8 csvs offline in python</p>
       <h2>Catch every blank or $0 basis row before handing files to your CPA</h2>
       <p class="section-sub">Our 100% offline Python tools match broker disposal CSVs against your local acquisition lots (FIFO/LIFO with exact Decimal math) and output a CPA-ready discrepancy packet—zero API keys.</p>

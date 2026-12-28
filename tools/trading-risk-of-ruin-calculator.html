@@ -31,6 +31,66 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why do prop-firm traders fail challenges even with a positive expectancy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Risking 2% per trade inside a 5% daily or 8% max trailing drawdown leaves room for only 3 to 4 consecutive losses, which happens frequently even at a 55% win rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I trade Full Kelly or Half/Quarter Kelly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most professional and prop traders use Quarter Kelly or a hard 0.5% to 1.0% per-trade cap because Full Kelly produces severe equity swings that breach drawdown limits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How can I audit my MT4/MT5 or IBKR CSV trade logs offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our $25 Pro Trading Journal & Prop-Firm Risk Analytics Suite analyzes CSV exports 100% locally with zero broker API keys."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Trading Expectancy & Risk-of-Ruin Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -94,7 +154,31 @@
         </dl>
       </div>
     </div>
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Strategy Expectancy (R)</strong></td><td><code>(Win Rate x Avg Win R) - ((1 - Win Rate) x 1R)</code></td><td>Must be &gt; 0R after commissions &amp; slippage to profit</td></tr>
+              <tr><td><strong>Full Kelly Fraction</strong></td><td><code>Win Rate - ((1 - Win Rate) / Reward:Risk)</code></td><td>Theoretical growth max; too volatile for prop accounts</td></tr>
+              <tr><td><strong>Prop-Firm Safe Risk Cap</strong></td><td><code>0.25% - 1.0% per trade (Quarter/Half Kelly)</code></td><td>Preserves 8-12+ consecutive loss buffer inside 5-10% DD</td></tr>
+              <tr><td><strong>Disclaimer</strong></td><td><code>Not financial, investment, or tax advice</code></td><td>Educational risk-math utility only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">Why do prop-firm traders fail challenges even with a positive expectancy?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Risking 2% per trade inside a 5% daily or 8% max trailing drawdown leaves room for only 3 to 4 consecutive losses, which happens frequently even at a 55% win rate.</p>
+            <h3 style="margin-top:16px;">Should I trade Full Kelly or Half/Quarter Kelly?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Most professional and prop traders use Quarter Kelly or a hard 0.5% to 1.0% per-trade cap because Full Kelly produces severe equity swings that breach drawdown limits.</p>
+            <h3 style="margin-top:16px;">How can I audit my MT4/MT5 or IBKR CSV trade logs offline?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Our $25 Pro Trading Journal &amp; Prop-Firm Risk Analytics Suite analyzes CSV exports 100% locally with zero broker API keys.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// analyze real broker csvs without cloud trade journals</p>
       <h2>Replace $29–$49/mo cloud trading journals with a local Python suite</h2>
       <p class="section-sub">Our Pro Trading Journal &amp; Prop-Firm Risk Analytics Suite analyzes MT4/MT5/IBKR/crypto CSVs offline—computing equity curves, drawdown streaks, session heatmaps, and strategy expectancy locally.</p>

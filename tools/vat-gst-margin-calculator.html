@@ -31,6 +31,66 @@
   }
 }
   </script>
+  <!-- GEO_TOOL_LD -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I extract VAT or GST from a tax-inclusive price?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the gross price by (1 + tax rate). For example, on a $120 price with 20% VAT, net revenue is $120 / 1.20 = $100.00 and output VAT is $20.00."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do spreadsheets cause rounding errors on multi-currency VAT ledgers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Floating-point binary arithmetic introduces silent penny drift across FX conversions; exact Python Decimal arithmetic guarantees reproducible cent-level totals."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this VAT/GST calculator tax, accounting, or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is strictly a browser-local estimation utility. Always confirm registration thresholds and tax filings with a qualified accountant."
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://jessjcccc-cloud.github.io/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Calculators",
+      "item": "https://jessjcccc-cloud.github.io/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Multi-Currency VAT, GST & Net Margin Calculator",
+      "item": "https://jessjcccc-cloud.github.io/tools/vat-gst-margin-calculator.html"
+    }
+  ]
+}
+  </script>
+  <!-- /GEO_TOOL_LD -->
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -93,7 +153,31 @@
         </dl>
       </div>
     </div>
-    <aside class="guide-cta-box">
+            <!-- GEO_TOOL_BLOCK -->
+        <article class="guide-article" style="margin-top:32px;max-width:none;">
+          <h2>2026/2027 Formula &amp; Rate Reference Table</h2>
+          <div class="table-scroll">
+            <table class="guide-table">
+              <thead><tr><th>Metric / Tier</th><th>2026/2027 Formula or Rate</th><th>Key Note</th></tr></thead>
+              <tbody>
+              <tr><td><strong>Tax-Inclusive Net Revenue</strong></td><td><code>Gross Price / (1 + Tax Rate)</code></td><td>Used for B2C digital pricing in EU, UK, AU, SG</td></tr>
+              <tr><td><strong>EU VAT (OSS Reference)</strong></td><td><code>17% - 27% (destination-based)</code></td><td>Example: DE 19%, FR 20%, NL 21%</td></tr>
+              <tr><td><strong>UK VAT / AU GST / SG GST / MY SST</strong></td><td><code>20% / 10% / 9% / 8%</code></td><td>Reference standard rates; verify local applicability</td></tr>
+              <tr><td><strong>Disclaimer</strong></td><td><code>Not tax, accounting, or legal advice</code></td><td>For internal estimation and bookkeeping prep only</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 style="margin-top:26px;">Frequently Asked Questions</h2>
+            <h3 style="margin-top:16px;">How do I extract VAT or GST from a tax-inclusive price?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Divide the gross price by (1 + tax rate). For example, on a $120 price with 20% VAT, net revenue is $120 / 1.20 = $100.00 and output VAT is $20.00.</p>
+            <h3 style="margin-top:16px;">Why do spreadsheets cause rounding errors on multi-currency VAT ledgers?</h3>
+            <p style="color:var(--muted);margin-top:6px;">Floating-point binary arithmetic introduces silent penny drift across FX conversions; exact Python Decimal arithmetic guarantees reproducible cent-level totals.</p>
+            <h3 style="margin-top:16px;">Is this VAT/GST calculator tax, accounting, or legal advice?</h3>
+            <p style="color:var(--muted);margin-top:6px;">No. It is strictly a browser-local estimation utility. Always confirm registration thresholds and tax filings with a qualified accountant.</p>
+        </article>
+        <!-- /GEO_TOOL_BLOCK -->
+
+        <aside class="guide-cta-box">
       <p class="kicker">// reconcile multi-currency vat/gst/sst csvs offline in python</p>
       <h2>Reconcile EU VAT, UK VAT, AU GST, SG GST &amp; MY SST ledgers locally</h2>
       <p class="section-sub">Our offline Python Decimal ledger parses multi-currency sales and expense CSVs, applies exact FX rates, and outputs accountant-ready jurisdiction summaries—zero cloud accounting fees.</p>
