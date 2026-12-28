@@ -502,3 +502,9 @@ h2 { margin: 0 0 12px; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.12; l
 @media (max-width: 900px) {
   .starter-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.pc-old-sm{font-size:.52em;color:var(--muted);text-decoration:line-through;font-weight:500;margin-left:6px;}
+
+.caps code,.pos code,.pkg-desc code{overflow-wrap:anywhere;word-break:break-word;}
+
+.card-top{flex-wrap:wrap;row-gap:6px;}
