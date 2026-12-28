@@ -13,6 +13,72 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/shopify-stripe-fee-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/docker-k8s-cost-oom-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/vat-gst-margin-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/indie-saas-pnl-runway-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/freelance-fixed-price-margin-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://jessjcccc-cloud.github.io/guides/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
@@ -91,33 +157,39 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jessjcccc-cloud.github.io/tools/</loc>
+    <loc>https://jessjcccc-cloud.github.io/guides/sql-schema-diff-migration-audit-offline.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jessjcccc-cloud.github.io/tools/shopify-stripe-fee-calculator.html</loc>
+    <loc>https://jessjcccc-cloud.github.io/guides/multi-currency-vat-gst-ledger-alternative.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jessjcccc-cloud.github.io/tools/saas-mrr-churn-calculator.html</loc>
+    <loc>https://jessjcccc-cloud.github.io/guides/git-velocity-release-notes-offline-cli.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jessjcccc-cloud.github.io/tools/crypto-1099da-estimator.html</loc>
+    <loc>https://jessjcccc-cloud.github.io/guides/docker-compose-k8s-oom-cloud-cost-audit.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jessjcccc-cloud.github.io/tools/agency-margin-calculator.html</loc>
+    <loc>https://jessjcccc-cloud.github.io/guides/indie-saas-annual-pnl-missing-receipts.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://jessjcccc-cloud.github.io/guides/prop-trading-journal-offline-excel-alternative.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>
