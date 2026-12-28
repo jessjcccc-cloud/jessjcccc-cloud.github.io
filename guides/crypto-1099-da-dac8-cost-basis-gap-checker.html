@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker (Python)</title>
+  <meta name="description" content="Catch blank or $0 broker cost basis on IRS Form 1099-DA and EU DAC8 crypto CSVs offline in pure Python with FIFO/LIFO reconstruction. Not tax advice.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/crypto-1099-da-dac8-cost-basis-gap-checker.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker (Python)">
+  <meta property="og:description" content="Catch blank or $0 broker cost basis on IRS Form 1099-DA and EU DAC8 crypto CSVs offline in pure Python with FIFO/LIFO reconstruction. Not tax advice.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/crypto-1099-da-dac8-cost-basis-gap-checker.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker (Python)">
+  <meta name="twitter:description" content="Catch blank or $0 broker cost basis on IRS Form 1099-DA and EU DAC8 crypto CSVs offline in pure Python with FIFO/LIFO reconstruction. Not tax advice.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is the Crypto 1099-DA & DAC8 Cost-Basis Gap Checker tax or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is strictly a local data-reconciliation utility that compares broker disposal CSVs against your local acquisition lots to highlight missing or mismatched cost basis. Always review all outputs and cost-basis adjustments with a qualified CPA or tax professional."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do IRS Form 1099-DA and EU DAC8 broker statements show blank or $0 cost basis?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "When crypto assets are transferred into an exchange from self-custody wallets or another platform (non-covered lots), the receiving broker often lacks original purchase records and reports proceeds with blank or $0 cost basis. Left unreconciled, naive calculations can treat 100% of proceeds as taxable gain."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to upload my wallet addresses or exchange API keys to use this tool?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both the free GitHub Lite scripts and the paid offline tools run 100% locally on your computer using CSV files and the pure Python 3 standard library. Zero wallet API keys, zero exchange OAuth logins, and zero cloud uploads are required."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which lot-matching methods does the Gap Checker support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Crypto 1099-DA & DAC8 Cost-Basis Gap Checker v1.0 supports both FIFO and LIFO lot reconstruction using exact Decimal math, plus configurable USD discrepancy tolerance and a CPA-ready action brief."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I buy the $14 Add-On alone or the $39 Crypto Tax Season Pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you already track your portfolio ledger elsewhere and only need to audit 1099-DA or DAC8 broker CSVs for missing cost basis, the $14 Gap Checker Add-On is self-contained. If you also want full multi-exchange portfolio PnL, FIFO/LIFO tax reports, and unrealized gain tracking, the $39 Crypto Tax Season Pack bundles both suites and saves $9."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker (100% Offline Python Guide)</h1>
+<blockquote class="guide-callout guide-callout-warn"><p><strong>Important Disclaimer</strong>: The tools and workflows described on this page are <strong>local data-reconciliation utilities only</strong> and do <strong>NOT</strong> constitute tax, accounting, or legal advice. Always verify cost-basis records and filings with a qualified CPA or tax professional.</p></blockquote>
+<p>With <strong>US IRS Form 1099-DA</strong> broker statements rolling out for crypto disposals and <strong>EU DAC8</strong> cross-border exchange reporting coming online, traders face a costly data-reconciliation trap: <strong>missing or $0 broker-reported cost basis</strong>.</p>
+<p>Whenever you sell coins on an exchange that originally came from a hardware wallet, DeFi protocol, or another exchange, the selling broker typically treats those units as <strong>non-covered lots</strong> and leaves the cost basis blank or <code>0.00</code>. If you feed that raw broker CSV straight into a spreadsheet or tax form without reconciling your original acquisition lots, 100% of your gross proceeds can appear as capital gain.</p>
+<p>Cloud crypto tax platforms can reconcile transfers, but they require connecting exchange APIs, exposing your full wallet history to a third-party database, and paying per-tax-year subscriptions that scale up with transaction count. Here is how to audit 1099-DA and DAC8 cost-basis gaps <strong>100% offline in pure Python</strong>.</p>
+<hr class="guide-hr">
+<h2>The Four Discrepancy States Every Trader Must Audit</h2>
+<p>Before handing records to a CPA, every disposal line on a broker statement should be classified into one of four deterministic states:</p>
+<ol class="guide-olist"><li><strong><code>MISSING_BASIS_GAP</code></strong>: The broker reported proceeds with a blank or <code>$0</code> cost basis (typical for non-covered self-custody transfers), while your local acquisition history proves a real purchase basis.</li><li><strong><code>BASIS_MISMATCH</code></strong>: Both the broker and your local ledger have a cost-basis figure, but the difference exceeds your configured USD tolerance (for example, due to fee treatment or lot ordering).</li><li><strong><code>MISSING_LOCAL_LOT</code></strong>: The broker reported a disposal for which your local acquisition CSV does not have enough historical units—flagging a missing exchange export or wallet CSV you need to pull before filing.</li><li><strong><code>MATCHED</code></strong>: Broker basis and local FIFO/LIFO reconstructed basis agree within tolerance.</li></ol>
+<hr class="guide-hr">
+<h2>Offline Python Reconciliation vs. Cloud Crypto Tax SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>Offline Python 1099-DA/DAC8 Checker</th><th>Cloud Crypto Tax SaaS</th></tr></thead><tbody><tr><td><strong>Wallet &amp; Trade Privacy</strong></td><td>100% local CSVs; zero wallet API keys or cloud uploads</td><td>Requires API keys, xpubs, or CSV uploads to cloud servers</td></tr><tr><td><strong>Pricing Model</strong></td><td>One-time purchase ($14 Add-On or $39 Season Pack; free MIT Lite)</td><td>Recurring annual per-tax-year plans, often tiered by tx count</td></tr><tr><td><strong>Transaction Cap</strong></td><td>Unlimited local rows (bounded only by your machine)</td><td>Tiered caps that trigger plan upgrades</td></tr><tr><td><strong>Jurisdiction Tagging</strong></td><td>Handles both <code>US_1099DA</code> and <code>EU_DAC8</code> disposal rows</td><td>Varies by plan and country module</td></tr><tr><td><strong>Audit Trail for CPAs</strong></td><td>Deterministic <code>discrepancy_report.csv</code>, <code>summary_report.json</code>, <code>cpa_action_brief.md</code></td><td>Platform-specific PDF/CSV exports</td></tr><tr><td><strong>Runtime Dependencies</strong></td><td>Pure Python 3 standard library (zero <code>pip install</code>)</td><td>Web browser + external account required</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Real CLI Usage and Verified Local Output</h2>
+<p>The <strong>Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker v1.0</strong> runs locally with zero external packages:</p>
+<pre class="guide-pre"><code class="language-bash">python3 checker_1099da_dac8.py \
+  --broker-csv samples/sample_1099da_dac8_broker.csv \
+  --acquisitions-csv samples/sample_local_acquisitions.csv \
+  --method fifo \
+  --out-dir output/sample_run</code></pre>
+<p>Running that exact command on the bundled 5-disposal sample dataset (3 <code>US_1099DA</code> rows and 2 <code>EU_DAC8</code> rows) produces this verified stdout summary:</p>
+<pre class="guide-pre"><code class="language-text">1099-DA &amp; DAC8 Cost-Basis Gap Check (FIFO) — 5 disposals
+  Proceeds             : $63,400.00
+  Broker Basis         : $11,300.00
+  Local Reconstructed  : $31,460.00
+  Overstated Gain Risk : $20,300.00
+  Status Breakdown     : {&#x27;MISSING_BASIS_GAP&#x27;: 2, &#x27;MATCHED&#x27;: 1, &#x27;BASIS_MISMATCH&#x27;: 1, &#x27;MISSING_LOCAL_LOT&#x27;: 1}
+  DISCLAIMER: Data-reconciliation utility only — NOT tax or legal advice. Review all cost-basis adjustments with a qualified tax professional.</code></pre>
+<p>Inspecting the generated <code>summary_report.json</code> shows exactly how each gap is quantified for your CPA:</p>
+<ul class="guide-list"><li><strong><code>DA-2026-001</code> (Coinbase_US, 0.25 BTC, non-covered)</strong>: Proceeds <code>$21,500.00</code>, broker basis blank, local FIFO recovered <code>$8,775.00</code> → <strong><code>$8,775.00</code> overstated gain risk</strong> (<code>MISSING_BASIS_GAP</code>).</li><li><strong><code>DA-2026-002</code> (Kraken_US, 4 ETH, non-covered)</strong>: Proceeds <code>$13,200.00</code>, broker basis <code>$0.00</code>, local FIFO recovered <code>$9,220.00</code> → <strong><code>$9,220.00</code> overstated gain risk</strong> (<code>MISSING_BASIS_GAP</code>).</li><li>Across all 5 sample disposals, total broker basis was <code>$11,300.00</code> versus <code>$31,460.00</code> reconstructed locally, isolating <strong><code>$20,300.00</code> in overstated gain risk</strong> plus 1 <code>MISSING_LOCAL_LOT</code> row that tells you which historical acquisition export is still missing.</li></ul>
+<hr class="guide-hr">
+<h2>Step-by-Step Reconciliation Workflow</h2>
+<ol class="guide-olist"><li><strong>Export your broker disposal CSV</strong> (1099-DA or DAC8 summary) and your <strong>historical acquisition CSVs</strong> from each exchange or self-custody log.</li><li><strong>Run the Gap Checker locally</strong> with <code>--method fifo</code> (or <code>lifo</code>) to compare every disposal against your local lots.</li><li><strong>Resolve <code>MISSING_LOCAL_LOT</code> rows first</strong> by locating any omitted historical purchase exports and re-running.</li><li><strong>Hand <code>discrepancy_report.csv</code> and <code>cpa_action_brief.md</code> to your CPA</strong> so they have a clean, line-by-line basis reconciliation packet without ever exposing your exchange credentials.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Tools vs. Full Paid Kits</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Tool</th><th>Price</th><th>Best For</th></tr></thead><tbody><tr><td><a href="https://github.com/jessjcccc-cloud/crypto-1099da-gap-checker-lite" target="_blank" rel="noopener">crypto-1099da-gap-checker-lite</a> &amp; <a href="https://github.com/jessjcccc-cloud/local-crypto-tax-lite" target="_blank" rel="noopener">local-crypto-tax-lite</a></td><td>Free (MIT)</td><td>Testing local FIFO cost-basis reconciliation on sample CSVs</td></tr><tr><td><strong>Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker v1.0</strong></td><td><strong>$14</strong> one-time</td><td>Auditing US 1099-DA &amp; EU DAC8 broker CSVs, FIFO/LIFO gap detection, JSON/CSV reports, and <code>cpa_action_brief.md</code></td></tr><tr><td><strong>Local Crypto Portfolio, PnL &amp; Tax Suite v1.0</strong></td><td><strong>$34</strong> one-time</td><td>Full multi-exchange portfolio PnL, FIFO/LIFO realized/unrealized reports, and local tax ledger</td></tr><tr><td><strong>Crypto Tax Season Pack v1.0 (2-in-1 Bundle)</strong></td><td><strong>$39</strong> (Value $48 · Save $9)</td><td>Both the Portfolio PnL &amp; Tax Suite AND the 1099-DA/DAC8 Gap Checker in one download</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Is the Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker tax or legal advice?</h3>
+<p>No. It is strictly a local data-reconciliation utility that compares broker disposal CSVs against your local acquisition lots to highlight missing or mismatched cost basis. Always review all outputs and cost-basis adjustments with a qualified CPA or tax professional.</p>
+<h3>Why do IRS Form 1099-DA and EU DAC8 broker statements show blank or $0 cost basis?</h3>
+<p>When crypto assets are transferred into an exchange from self-custody wallets or another platform (non-covered lots), the receiving broker often lacks original purchase records and reports proceeds with blank or $0 cost basis. Left unreconciled, naive calculations can treat 100% of proceeds as taxable gain.</p>
+<h3>Do I have to upload my wallet addresses or exchange API keys to use this tool?</h3>
+<p>No. Both the free GitHub Lite scripts and the paid offline tools run 100% locally on your computer using CSV files and the pure Python 3 standard library. Zero wallet API keys, zero exchange OAuth logins, and zero cloud uploads are required.</p>
+<h3>Which lot-matching methods does the Gap Checker support?</h3>
+<p>The Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker v1.0 supports both FIFO and LIFO lot reconstruction using exact Decimal math, plus configurable USD discrepancy tolerance and a CPA-ready action brief.</p>
+<h3>Should I buy the $14 Add-On alone or the $39 Crypto Tax Season Pack?</h3>
+<p>If you already track your portfolio ledger elsewhere and only need to audit 1099-DA or DAC8 broker CSVs for missing cost basis, the $14 Gap Checker Add-On is self-contained. If you also want full multi-exchange portfolio PnL, FIFO/LIFO tax reports, and unrealized gain tracking, the $39 Crypto Tax Season Pack bundles both suites and saves $9.</p>
+<hr class="guide-hr">
+<h2>Audit Your Broker CSVs Offline</h2>
+<ul class="guide-list"><li><strong>Free open-source starter</strong>: <a href="https://github.com/jessjcccc-cloud/crypto-1099da-gap-checker-lite" target="_blank" rel="noopener">crypto-1099da-gap-checker-lite on GitHub</a> | <a href="https://github.com/jessjcccc-cloud/local-crypto-tax-lite" target="_blank" rel="noopener">local-crypto-tax-lite on GitHub</a></li><li><strong>Standalone Gap Checker ($14 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/crypto-1099-da-dac8-cost-basis-gap-checker-v1-0-add-on-14-100-offline" target="_blank" rel="noopener">Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker v1.0 on Shoppex</a></li><li><strong>Best Value Bundle ($39 · Save $9)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/crypto-tax-season-pack-v1-0-portfolio-pnl-suite-1099-da-dac8-gap-checker-39-value-48-save-9" target="_blank" rel="noopener">Crypto Tax Season Pack v1.0 on Shoppex</a></li><li><strong>Full Portfolio Suite ($34 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/local-crypto-portfolio-pnl-tax-suite-v1-0" target="_blank" rel="noopener">Local Crypto Portfolio, PnL &amp; Tax Suite v1.0 on Shoppex</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/crypto-1099-da-dac8-cost-basis-gap-checker-v1-0-add-on-14-100-offline" target="_blank" rel="noopener">Get Crypto 1099-DA &amp; DAC8 Cost-Basis Gap Checker v1.0 (Add-On) ($14 (100% Offline)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/crypto-1099da-gap-checker-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

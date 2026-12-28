@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Hosted VPS &amp; Docker Security Audit + SHA-256 Backup</title>
+  <meta name="description" content="Audit Linux VPS SSH, UFW, Docker, file permissions, and TLS expiry offline plus run atomic SHA-256 verified backups in pure Python and Bash. Zero agents.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/self-hosted-vps-docker-security-audit-sha256-backup.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Self-Hosted VPS &amp; Docker Security Audit + SHA-256 Backup">
+  <meta property="og:description" content="Audit Linux VPS SSH, UFW, Docker, file permissions, and TLS expiry offline plus run atomic SHA-256 verified backups in pure Python and Bash. Zero agents.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/self-hosted-vps-docker-security-audit-sha256-backup.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Self-Hosted VPS &amp; Docker Security Audit + SHA-256 Backup">
+  <meta name="twitter:description" content="Audit Linux VPS SSH, UFW, Docker, file permissions, and TLS expiry offline plus run atomic SHA-256 verified backups in pure Python and Bash. Zero agents.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the VPS & Docker Security Audit Kit require installing a background SaaS agent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs on-demand or via cron using Bash and the pure Python 3 standard library—zero pip install, zero persistent telemetry daemon, and zero outbound network calls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What security misconfigurations does vps_security_audit.py check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It audits SSH hardening (PermitRootLogin, PasswordAuthentication, MaxAuthTries), UFW firewall rules exposing database ports like PostgreSQL 5432/tcp, Docker Compose privileged containers and 0.0.0.0 database bindings, sensitive .env file permissions (such as 0644 vs 0600), and upcoming TLS certificate expiration."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does atomic_backup.py prevent corrupted or partial backups?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It stages archives atomically, writes a paired .sha256.json verification manifest containing the exact SHA-256 digest and file count, and enforces retention pruning (for example --keep 5) only after the new archive is finalized."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test the security audit and backup kit safely before running it on a production VPS?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The kit includes a realistic samples/mock_server directory, a samples/backup_source folder, and a Python unittest suite so you can verify scorecard generation and SHA-256 backup/restore locally before touching production configs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What output formats does the audit scorecard produce?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "vps_security_audit.py outputs both machine-readable audit_report.json (with 0-100 score, letter grade, severity counts, and exact fix commands) and a standalone security_audit_report.html visual scorecard."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Self-Hosted VPS &amp; Docker Security Audit + Atomic SHA-256 Backup Kit (Zero SaaS Agents)</h1>
+<p>Self-hosting your own Linux VPS for Docker apps, PostgreSQL databases, or n8n workflows saves hundreds of dollars a year—until a single overlooked configuration ruins your week. An exposed PostgreSQL port (<code>0.0.0.0:5432</code>), a world-readable <code>.env</code> file (<code>0644</code>), a <code>privileged: true</code> container left over from debugging, an expiring TLS certificate, or a half-written <code>tar.gz</code> backup that fails when you actually need to restore are the five most common self-hosted production failures.</p>
+<p>Enterprise cloud security and backup platforms solve these checks by installing root-privileged monitoring agents that stream host telemetry to external dashboards for a recurring per-server monthly fee. For indie developers and small teams running 1–10 Linux servers, that is overkill.</p>
+<p>This guide shows how a <strong>100% offline Bash + pure Python 3 standard-library toolkit</strong> audits your VPS and Docker configurations into a <strong>0–100 security scorecard</strong> and creates <strong>atomic, SHA-256 verified backups</strong> with zero <code>pip install</code> and zero external agents.</p>
+<hr class="guide-hr">
+<h2>Offline Bash/Python Audit &amp; Backup Kit vs. Cloud Monitoring Agents</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>Offline VPS Security Audit &amp; Atomic Backup Kit</th><th>Cloud Security / Backup SaaS Agents</th></tr></thead><tbody><tr><td><strong>Runtime Footprint</strong></td><td>Runs on-demand or via cron; zero background RAM/CPU daemon</td><td>Persistent root agent running 24/7 on every host</td></tr><tr><td><strong>Pricing Model</strong></td><td>One-time purchase ($22 Early-Bird · Value $32)</td><td>Recurring per-host monthly subscription</td></tr><tr><td><strong>Dependencies</strong></td><td>Pure Python 3 stdlib + Bash (zero <code>pip install</code>)</td><td>Vendor binaries, API keys, outbound firewall rules</td></tr><tr><td><strong>Security Checks</strong></td><td>SSH, UFW firewall, Docker Compose, file modes, TLS expiry</td><td>Varies by tier; often splits posture &amp; backup into separate tools</td></tr><tr><td><strong>Backup Integrity</strong></td><td>Atomic archive + paired <code>.sha256.json</code> manifest + retention pruning</td><td>Vendor-proprietary snapshot formats</td></tr><tr><td><strong>Audit Artifacts</strong></td><td><code>audit_report.json</code> + standalone <code>security_audit_report.html</code></td><td>Hosted web UI</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Real CLI Usage and Verified Local Output</h2>
+<h3>1. Running the Offline VPS &amp; Docker Security Scorecard</h3>
+<pre class="guide-pre"><code class="language-bash">python3 vps_security_audit.py \
+  --config-dir samples/mock_server \
+  --out-dir output/sample_audit \
+  --json</code></pre>
+<p>Running that exact command against the bundled <code>samples/mock_server</code> configuration produces this verified JSON output:</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;target&quot;: &quot;samples/mock_server&quot;,
+  &quot;score&quot;: 0,
+  &quot;grade&quot;: &quot;F&quot;,
+  &quot;finding_count&quot;: 8,
+  &quot;severity_counts&quot;: {
+    &quot;CRITICAL&quot;: 3,
+    &quot;HIGH&quot;: 4,
+    &quot;MEDIUM&quot;: 1
+  },
+  &quot;findings&quot;: [
+    {
+      &quot;id&quot;: &quot;SSH-01&quot;,
+      &quot;category&quot;: &quot;SSH&quot;,
+      &quot;severity&quot;: &quot;CRITICAL&quot;,
+      &quot;deduction&quot;: 20,
+      &quot;title&quot;: &quot;Root SSH login is enabled (PermitRootLogin yes)&quot;,
+      &quot;fix&quot;: &quot;Set PermitRootLogin no and reload sshd&quot;
+    },
+    {
+      &quot;id&quot;: &quot;FW-5432&quot;,
+      &quot;category&quot;: &quot;Firewall&quot;,
+      &quot;severity&quot;: &quot;CRITICAL&quot;,
+      &quot;deduction&quot;: 15,
+      &quot;title&quot;: &quot;PostgreSQL port 5432/tcp exposed to Anywhere&quot;,
+      &quot;fix&quot;: &quot;Remove public UFW rule for 5432/tcp and bind to localhost/VPN&quot;
+    },
+    {
+      &quot;id&quot;: &quot;DKR-01&quot;,
+      &quot;category&quot;: &quot;Docker&quot;,
+      &quot;severity&quot;: &quot;CRITICAL&quot;,
+      &quot;deduction&quot;: 15,
+      &quot;title&quot;: &quot;Container runs with privileged: true&quot;,
+      &quot;fix&quot;: &quot;Remove privileged: true and grant minimal cap_add only&quot;
+    }
+  ]
+}</code></pre>
+<p>In addition to those 3 <code>CRITICAL</code> findings, the audit caught 4 <code>HIGH</code> issues (<code>SSH-02</code> password auth enabled, <code>DKR-02</code> database container bound to <code>0.0.0.0</code>, <code>PERM-01</code> <code>/srv/app/.env</code> mode <code>0644</code> instead of <code>0600</code>, <code>TLS-01</code> <code>api.example.com</code> cert expiring in 9 days) and 1 <code>MEDIUM</code> issue (<code>SSH-03</code> <code>MaxAuthTries</code> set to 6), rendering both JSON and a clean <code>security_audit_report.html</code> dashboard.</p>
+<h3>2. Running an Atomic SHA-256 Verified Backup</h3>
+<pre class="guide-pre"><code class="language-bash">python3 atomic_backup.py backup \
+  --source samples/backup_source \
+  --dest output/sample_backups \
+  --keep 5</code></pre>
+<p>Verified local stdout:</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;archive&quot;: &quot;output/sample_backups/backup_backup_source_20261228T031324Z.tar.gz&quot;,
+  &quot;manifest&quot;: &quot;output/sample_backups/backup_backup_source_20261228T031324Z.sha256.json&quot;,
+  &quot;sha256&quot;: &quot;c4816399e4c2fa5765c7d27b75e457b1d3492c261618c35bb5530994ef7ff15b&quot;,
+  &quot;file_count&quot;: 2,
+  &quot;pruned&quot;: 0
+}</code></pre>
+<p>Every backup archive is paired with a deterministic <code>.sha256.json</code> manifest so you can verify archive integrity before trusting a restore, and the kit also includes <code>atomic_backup_encrypt.sh</code> for encrypted off-site sync workflows.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Server Hardening &amp; Backup Routine</h2>
+<ol class="guide-olist"><li><strong>Dry-run locally first</strong>: Execute <code>./run_mac_linux.sh</code> and <code>python3 -m unittest discover -s tests -v</code> on your workstation to inspect the HTML scorecard and backup manifest format.</li><li><strong>Audit your VPS configs</strong>: Point <code>vps_security_audit.py</code> at your server config snapshot and remediate every <code>CRITICAL</code> and <code>HIGH</code> finding using the exact <code>fix</code> command printed in the report.</li><li><strong>Schedule atomic backups via cron</strong>: Run <code>atomic_backup.py backup --keep 5</code> (or <code>atomic_backup_encrypt.sh</code>) on your app volumes and database dumps, and verify the generated <code>.sha256.json</code> manifest on a regular restore drill.</li></ol>
+<hr class="guide-hr">
+<h2>What&#x27;s Included in the Kit ($22 Early-Bird · Value $32)</h2>
+<ul class="guide-list"><li><code>vps_security_audit.py</code>: Pure Python 3 stdlib auditor for SSH, UFW, Docker Compose, file permissions, and TLS expiry with <code>0–100</code> grade scorecard (<code>HTML</code> + <code>JSON</code>).</li><li><code>atomic_backup.py</code> + <code>atomic_backup_encrypt.sh</code>: Atomic tar.gz archiving, SHA-256 manifest generation, integrity verification, and <code>--keep N</code> rotation pruning.</li><li><code>samples/mock_server/</code> &amp; <code>samples/backup_source/</code>: Safe local test fixtures.</li><li><code>tests/</code>, <code>run_mac_linux.sh</code>, <code>run_windows.bat</code>: Cross-platform runner scripts and <code>unittest</code> suite.</li><li><em>Note on open-source starter</em>: There is no separate standalone GitHub Lite repository for this kit yet; you can inspect our other MIT-licensed offline tools at <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">github.com/jessjcccc-cloud</a> to review our code style and zero-dependency standards.</li></ul>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does the VPS &amp; Docker Security Audit Kit require installing a background SaaS agent?</h3>
+<p>No. It runs on-demand or via cron using Bash and the pure Python 3 standard library—zero pip install, zero persistent telemetry daemon, and zero outbound network calls.</p>
+<h3>What security misconfigurations does vps_security_audit.py check?</h3>
+<p>It audits SSH hardening (PermitRootLogin, PasswordAuthentication, MaxAuthTries), UFW firewall rules exposing database ports like PostgreSQL 5432/tcp, Docker Compose privileged containers and 0.0.0.0 database bindings, sensitive .env file permissions (such as 0644 vs 0600), and upcoming TLS certificate expiration.</p>
+<h3>How does atomic_backup.py prevent corrupted or partial backups?</h3>
+<p>It stages archives atomically, writes a paired .sha256.json verification manifest containing the exact SHA-256 digest and file count, and enforces retention pruning (for example --keep 5) only after the new archive is finalized.</p>
+<h3>Can I test the security audit and backup kit safely before running it on a production VPS?</h3>
+<p>Yes. The kit includes a realistic samples/mock_server directory, a samples/backup_source folder, and a Python unittest suite so you can verify scorecard generation and SHA-256 backup/restore locally before touching production configs.</p>
+<h3>What output formats does the audit scorecard produce?</h3>
+<p>vps_security_audit.py outputs both machine-readable audit_report.json (with 0-100 score, letter grade, severity counts, and exact fix commands) and a standalone security_audit_report.html visual scorecard.</p>
+<hr class="guide-hr">
+<h2>Harden &amp; Back Up Your Self-Hosted Stack</h2>
+<ul class="guide-list"><li><strong>Get the complete kit ($22 Early-Bird · Value $32, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/self-hosted-vps-docker-security-audit-atomic-backup-kit-v1-0-early-bird-22-value-32" target="_blank" rel="noopener">Self-Hosted VPS &amp; Docker Security Audit + Atomic Backup Kit v1.0 on Shoppex</a></li><li><strong>Browse our MIT open-source developer tools</strong>: <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">jessjcccc-cloud on GitHub</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/self-hosted-vps-docker-security-audit-atomic-backup-kit-v1-0-early-bird-22-value-32" target="_blank" rel="noopener">Get Self-Hosted VPS &amp; Docker Security Audit + Atomic Backup Kit v1.0 ($22 Early-Bird (Value $32)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/vps-ssh-audit-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

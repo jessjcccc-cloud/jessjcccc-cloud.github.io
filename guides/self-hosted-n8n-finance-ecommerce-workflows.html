@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-Hosted n8n Finance &amp; E-Com Workflows vs Zapier</title>
+  <meta name="description" content="Replace per-task Zapier bills with 5 self-hosted n8n v1.x finance &amp; e-commerce workflows. Built 100% with core nodes, zero paid APIs, tested locally.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/self-hosted-n8n-finance-ecommerce-workflows.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Self-Hosted n8n Finance &amp; E-Com Workflows vs Zapier">
+  <meta property="og:description" content="Replace per-task Zapier bills with 5 self-hosted n8n v1.x finance &amp; e-commerce workflows. Built 100% with core nodes, zero paid APIs, tested locally.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/self-hosted-n8n-finance-ecommerce-workflows.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Self-Hosted n8n Finance &amp; E-Com Workflows vs Zapier">
+  <meta name="twitter:description" content="Replace per-task Zapier bills with 5 self-hosted n8n v1.x finance &amp; e-commerce workflows. Built 100% with core nodes, zero paid APIs, tested locally.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do these n8n finance and e-commerce workflows require OpenAI or paid third-party APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All 5 production templates are built 100% with standard built-in n8n v1.x core nodes and deterministic JavaScript Code nodes—zero OpenAI token charges, zero paid OCR APIs, and zero fragile community nodes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why use self-hosted n8n instead of Zapier for invoice and payout workflows?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Finance and e-commerce automations process line-by-line items (invoices, payouts, refunds, disputes) that burn through per-task cloud SaaS quotas quickly. Self-hosted n8n runs on your own VPS or Docker host with no per-task fees and keeps raw financial data inside your own infrastructure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are the n8n workflow templates verified before import?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each pack ships with realistic sample datasets and a zero-dependency Node.js verification suite (node tests/test_workflows.mjs) that validates both n8n JSON schema structure and live Code-node execution math in exact integer cents."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which e-commerce platforms do the payout and order workflows support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Multi-Platform E-Commerce Payout & Fee Reconciler auto-detects Shopify, Amazon, Stripe, and PayPal CSV formats. The E-Commerce & Indie Ops pack covers Shopify and Stripe order anomaly/fraud alerts, refund and chargeback margin clawbacks, and daily executive KPI digests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use these templates for client operations or multiple self-hosted n8n instances?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. All packs include a commercial license permitting use across unlimited personal, company, or client-ops n8n instances."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Self-Hosted n8n Finance &amp; E-Commerce Workflows vs. Zapier (Zero Paid APIs)</h1>
+<p>Finance and e-commerce automation is the worst possible workload for per-task cloud automation tools. Processing 500 vendor invoices, reconciling multi-platform Shopify/Stripe/PayPal payouts, checking every order for fraud signals, and tracking chargeback clawbacks generates thousands of individual workflow steps every month.</p>
+<p>On metered platforms like Zapier, every loop iteration, filter, and formatter step consumes billed tasks—and routing raw PDF invoices or customer payout ledgers through third-party cloud relays and paid LLM APIs adds both privacy risk and unpredictable token costs.</p>
+<p>By moving those five operational pipelines to <strong>self-hosted n8n v1.x</strong> using <strong>100% built-in core nodes and deterministic integer-cent math</strong>, you eliminate per-task fees, avoid paid OCR/OpenAI APIs, and keep sensitive financial records on your own server.</p>
+<hr class="guide-hr">
+<h2>Self-Hosted n8n Core-Node Workflows vs. Cloud Per-Task Automation (Zapier)</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>Self-Hosted n8n v1.x Core-Node Packs</th><th>Metered Cloud Automation (e.g., Zapier)</th></tr></thead><tbody><tr><td><strong>Task / Execution Pricing</strong></td><td>$0 per task on your own VPS/Docker host; one-time template license</td><td>Recurring subscription scaled by monthly task volume</td></tr><tr><td><strong>Paid AI / OCR API Costs</strong></td><td>$0 — deterministic regex/parser Code nodes (no OpenAI required)</td><td>Often requires paid AI/OCR add-on steps for invoice parsing</td></tr><tr><td><strong>Financial Data Residency</strong></td><td>Stays inside your self-hosted n8n server and database</td><td>Transits external multi-tenant cloud infrastructure</td></tr><tr><td><strong>Math Accuracy</strong></td><td>Exact integer-cent accounting in JavaScript Code nodes</td><td>Dependent on ad-hoc formatter steps</td></tr><tr><td><strong>Community Node Risk</strong></td><td>Zero community nodes — 100% standard built-in n8n v1.x nodes</td><td>Relies on third-party app integrations that change quotas</td></tr><tr><td><strong>Local Pre-Import Testing</strong></td><td>Verified offline with <code>node tests/test_workflows.mjs</code> before import</td><td>Must test live inside cloud editor</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>What the 5 Production n8n v1.x Workflows Automate</h2>
+<h3>Pack 1: n8n Finance Ops Workflow Pack ($29 Early-Bird · Value $39)</h3>
+<ol class="guide-olist"><li><strong>PDF Invoice Batch Extractor &amp; Anomaly Router</strong> (12 core nodes, 2 Code nodes): Parses multi-currency invoices, standardizes filenames to <code>YYYY-MM-DD_Vendor_Amount.pdf</code>, checks math consistency, and routes records into <strong>Clean</strong> vs. <strong>Needs-Review</strong> CSV outputs.</li><li><strong>Multi-Platform E-Commerce Payout &amp; Fee Net-Profit Reconciler</strong> (13 core nodes, 2 Code nodes): Auto-detects <strong>Shopify, Amazon, Stripe, and PayPal</strong> CSV exports, calculates exact integer-cent P&amp;L rollups, and flags payout discrepancies automatically.</li></ol>
+<h3>Pack 2: n8n E-Commerce &amp; Indie Ops Workflow Pack ($29 Early-Bird · Value $39)</h3>
+<ol class="guide-olist"><li><strong>Shopify &amp; Stripe Order Anomaly &amp; Fraud Risk Alerter</strong> (13 core nodes, 2 Code nodes): Runs a 6-rule deterministic risk engine covering high-value orders, geo mismatch, 60-minute velocity spikes, discount abuse, payment retry storms, and negative-margin orders.</li><li><strong>Refund, Chargeback &amp; Dispute Margin Reconciler</strong> (13 core nodes, 2 Code nodes): Computes exact integer-cent clawbacks (refunds + chargebacks + $15 dispute fees + unrecovered COGS/shipping), builds an urgent 5-day evidence queue, and triggers SKU refund-rate alerts.</li><li><strong>Daily E-Commerce &amp; Indie Ops KPI Digest</strong> (12 core nodes, 2 Code nodes): Scheduled 08:00 executive brief summarizing Net Profit, Margin %, AOV, Repeat Customer %, Top/Lowest SKU, and automated warning flags.</li></ol>
+<hr class="guide-hr">
+<h2>Real Local Verification Output (Zero-Dependency Test Suites)</h2>
+<p>Every workflow JSON is tested both for valid n8n v1.x node schema and for live execution math using Node.js before you even import it into your n8n instance:</p>
+<pre class="guide-pre"><code class="language-bash"># Pack 1: Finance Ops verification
+node tests/test_workflows.mjs</code></pre>
+<p>Verified stdout from Pack 1 (<code>n8n-templates</code>):</p>
+<pre class="guide-pre"><code class="language-text">[PASS] Schema valid: pdf_invoice_batch_extractor.n8n.json (12 nodes, 2 Code nodes)
+[PASS] Live execution: Template 1 (6 invoices -&gt; 4 clean, 2 flagged, 4 currencies verified)
+[PASS] Schema valid: ecom_payout_fee_reconciler.n8n.json (13 nodes, 2 Code nodes)
+[PASS] Live execution: Template 2 (10 multi-platform rows -&gt; 6 clean, 4 alerts, exact integer-cent P&amp;L verified)
+
+ALL SCHEMA &amp; LIVE EXECUTION TESTS PASSED!</code></pre>
+<p>Verified stdout from Pack 2 (<code>n8n-ecom-ops</code>):</p>
+<pre class="guide-pre"><code class="language-text">[PASS] Schema: Workflow 1 (13 built-in nodes, 2 Code nodes)
+[PASS] Live execution: Workflow 1 (8 orders -&gt; 3 Critical, 2 Watchlist, 3 Clean; exact risk &amp; profit verified)
+[PASS] Schema: Workflow 2 (13 built-in nodes, 2 Code nodes)
+[PASS] Live execution: Workflow 2 (9 records -&gt; 2 active/lost disputes, exact $573.50 clawback &amp; SKU rollup verified)
+[PASS] Schema: Workflow 3 (12 built-in nodes, 2 Code nodes)
+[PASS] Live execution: Workflow 3 (10 daily orders -&gt; exact $298.01 net profit, 72.5% margin &amp; warning flags verified)
+
+ALL 3 E-COMMERCE &amp; INDIE OPS WORKFLOW TESTS PASSED!</code></pre>
+<hr class="guide-hr">
+<h2>Free GitHub Lite vs. Paid n8n Production Packs</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Package</th><th>Price</th><th>Included Workflows &amp; Extras</th></tr></thead><tbody><tr><td><a href="https://github.com/jessjcccc-cloud/n8n-finance-ops-lite" target="_blank" rel="noopener">n8n-finance-ops-lite</a></td><td>Free (MIT)</td><td>Starter webhook invoice anomaly router (<code>invoice_anomaly_router_lite</code>) to test self-hosted n8n validation</td></tr><tr><td><strong>n8n Finance Ops Workflow Pack v1.0</strong></td><td><strong>$29 Early-Bird</strong> (Value $39)</td><td>2 production templates (PDF Invoice Batch Extractor + Multi-Platform Payout Reconciler) + sample data + Node test suite</td></tr><tr><td><strong>n8n E-Commerce &amp; Indie Ops Workflow Pack v1.0</strong></td><td><strong>$29 Early-Bird</strong> (Value $39)</td><td>3 production templates (Fraud Alerter + Refund/Chargeback Reconciler + Daily KPI Digest) + sample data + Node test suite</td></tr><tr><td><strong>n8n 2-in-1 Complete Finance &amp; E-Commerce Ops Bundle v1.0</strong></td><td><strong>$49</strong> (Value $78 · Save 37%)</td><td>All <strong>5 production templates</strong> in one ZIP + commercial license + unified verification suite</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Do these n8n finance and e-commerce workflows require OpenAI or paid third-party APIs?</h3>
+<p>No. All 5 production templates are built 100% with standard built-in n8n v1.x core nodes and deterministic JavaScript Code nodes—zero OpenAI token charges, zero paid OCR APIs, and zero fragile community nodes.</p>
+<h3>Why use self-hosted n8n instead of Zapier for invoice and payout workflows?</h3>
+<p>Finance and e-commerce automations process line-by-line items (invoices, payouts, refunds, disputes) that burn through per-task cloud SaaS quotas quickly. Self-hosted n8n runs on your own VPS or Docker host with no per-task fees and keeps raw financial data inside your own infrastructure.</p>
+<h3>How are the n8n workflow templates verified before import?</h3>
+<p>Each pack ships with realistic sample datasets and a zero-dependency Node.js verification suite (node tests/test_workflows.mjs) that validates both n8n JSON schema structure and live Code-node execution math in exact integer cents.</p>
+<h3>Which e-commerce platforms do the payout and order workflows support?</h3>
+<p>The Multi-Platform E-Commerce Payout &amp; Fee Reconciler auto-detects Shopify, Amazon, Stripe, and PayPal CSV formats. The E-Commerce &amp; Indie Ops pack covers Shopify and Stripe order anomaly/fraud alerts, refund and chargeback margin clawbacks, and daily executive KPI digests.</p>
+<h3>Can I use these templates for client operations or multiple self-hosted n8n instances?</h3>
+<p>Yes. All packs include a commercial license permitting use across unlimited personal, company, or client-ops n8n instances.</p>
+<hr class="guide-hr">
+<h2>Deploy Your Self-Hosted n8n Ops Stack</h2>
+<ul class="guide-list"><li><strong>Try the free starter template</strong>: <a href="https://github.com/jessjcccc-cloud/n8n-finance-ops-lite" target="_blank" rel="noopener">n8n-finance-ops-lite on GitHub</a></li><li><strong>Get all 5 templates ($49 · Save 37%)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/n8n-2-in-1-complete-finance-e-commerce-ops-bundle-v1-0-5-production-templates-49-value-78-save-37" target="_blank" rel="noopener">n8n 2-in-1 Complete Finance &amp; E-Commerce Ops Bundle v1.0 on Shoppex</a></li><li><strong>Finance Ops Pack only ($29 Early-Bird)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/n8n-finance-ops-workflow-pack-v1-0-2-production-templates-early-bird-29-value-39" target="_blank" rel="noopener">n8n Finance Ops Workflow Pack v1.0 on Shoppex</a></li><li><strong>E-Commerce &amp; Indie Ops Pack only ($29 Early-Bird)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/n8n-e-commerce-indie-ops-workflow-pack-v1-0-3-production-templates-early-bird-29-value-39" target="_blank" rel="noopener">n8n E-Commerce &amp; Indie Ops Workflow Pack v1.0 on Shoppex</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/n8n-2-in-1-complete-finance-e-commerce-ops-bundle-v1-0-5-production-templates-49-value-78-save-37" target="_blank" rel="noopener">Get n8n 2-in-1 Complete Finance &amp; E-Commerce Ops Bundle v1.0 (5 Templates) ($49 (Value $78 · Save 37%)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/n8n-finance-ops-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

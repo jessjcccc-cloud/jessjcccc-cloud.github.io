@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline Stripe &amp; Paddle MRR Calculator (No SaaS Fees)</title>
+  <meta name="description" content="Calculate Stripe, Paddle, and LemonSqueezy MRR, ARR, churn, cohorts, and dunning lists offline in pure Python. No monthly SaaS subscription or API keys.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/offline-stripe-paddle-mrr-churn-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline Stripe &amp; Paddle MRR Calculator (No SaaS Fees)">
+  <meta property="og:description" content="Calculate Stripe, Paddle, and LemonSqueezy MRR, ARR, churn, cohorts, and dunning lists offline in pure Python. No monthly SaaS subscription or API keys.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/offline-stripe-paddle-mrr-churn-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Offline Stripe &amp; Paddle MRR Calculator (No SaaS Fees)">
+  <meta name="twitter:description" content="Calculate Stripe, Paddle, and LemonSqueezy MRR, ARR, churn, cohorts, and dunning lists offline in pure Python. No monthly SaaS subscription or API keys.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does the offline Stripe and Paddle MRR calculator require API keys or cloud uploads?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Both the free GitHub Lite script and the full SaaS & Indie Stripe/Paddle MRR & Churn Offline Analytics Suite process exported CSV files locally on your machine using the pure Python 3 standard library. No Stripe, Paddle, or LemonSqueezy API tokens leave your computer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How are annual and quarterly subscriptions normalized into MRR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The CLI normalizes recurring billing intervals into Monthly Recurring Revenue using exact Python Decimal arithmetic rather than binary floating-point numbers, preventing rounding drift across multi-plan exports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I combine Stripe, Paddle, and LemonSqueezy exports in a single run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The full suite unifies Stripe, Paddle, and LemonSqueezy subscription CSVs into one standardized ledger and breaks down Live MRR by payment provider and by pricing tier in both JSON and HTML outputs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the free GitHub Lite repo and the $24 Early-Bird Pro Suite?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The MIT-licensed saas-mrr-churn-lite repo gives you core local MRR and churn calculation from CSV. The $24 Early-Bird Pro Suite adds multi-provider normalization, cohort retention matrices, churn-reason attribution, prioritized past-due dunning CSV exports, a standalone HTML executive dashboard, and unit tests."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it require pip install or third-party dependencies?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It runs on standard Python 3 on Windows, macOS, and Linux with zero pip install commands, making it safe for air-gapped laptops and strict finance environments."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Offline Stripe &amp; Paddle MRR and Churn Calculator (Without Recurring SaaS Subscriptions)</h1>
+<p>Every bootstrapped SaaS founder eventually hits the same paradox: you want accurate <strong>MRR, ARR, ARPU, churn rate, cohort retention, and failed-payment dunning lists</strong>, yet connecting a cloud subscription-analytics platform means paying another recurring monthly bill and handing read access to your entire customer billing graph to a third-party vendor.</p>
+<p>Worse, if your business collects payments across <strong>Stripe, Paddle, and LemonSqueezy</strong>—common for indie founders selling both direct SaaS seats and Merchant-of-Record digital plans—native provider dashboards split your revenue into silos. Rebuilding MRR by hand in Excel or Google Sheets breaks the moment you mix annual plans, quarterly renewals, past-due invoices, and mid-month cancellations.</p>
+<p>This guide shows how an <strong>offline, pure Python standard-library CLI</strong> calculates exact <code>Decimal</code> SaaS metrics directly from CSV exports—zero API keys, zero cloud uploads, and zero monthly analytics fees.</p>
+<hr class="guide-hr">
+<h2>Why Spreadsheet Formulas and Cloud Analytics Both Create Friction</h2>
+<p>When founders track subscription revenue manually, three subtle accounting bugs show up almost immediately:</p>
+<ol class="guide-olist"><li><strong>Annual-to-MRR distortion</strong>: Summing raw cash collected makes December look like a 300% spike and January look like a cliff. Annual and quarterly contracts must be normalized to monthly recurring run-rate cleanly.</li><li><strong>Floating-point rounding drift</strong>: Standard IEEE-754 floats accumulate penny discrepancies across hundreds of subscriptions. Finance scripts should use exact <code>Decimal</code> arithmetic.</li><li><strong>Hidden dunning recovery pools</strong>: <code>past_due</code> customers are neither fully active nor permanently churned. Without a prioritized recovery list sorted by failed payment value, involuntary churn silently erodes revenue.</li></ol>
+<p>Cloud SaaS analytics dashboards solve those calculations, but they introduce ongoing subscription overhead, third-party OAuth/API key exposure, and vendor lock-in when you only need a clean monthly or weekly audit.</p>
+<hr class="guide-hr">
+<h2>Offline Python CLI vs. Cloud SaaS Subscription Analytics</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>Offline Python MRR &amp; Churn CLI (Local)</th><th>Cloud Subscription Analytics SaaS</th></tr></thead><tbody><tr><td><strong>Pricing Model</strong></td><td>One-time purchase ($24 Early-Bird; free MIT Lite starter)</td><td>Recurring monthly or annual subscription</td></tr><tr><td><strong>Customer Data Privacy</strong></td><td>100% local CSV processing; zero customer emails sent off-box</td><td>Requires API/OAuth sync to external cloud servers</td></tr><tr><td><strong>Multi-Provider Support</strong></td><td>Unifies Stripe, Paddle, and LemonSqueezy CSVs in one run</td><td>Often requires separate connectors or higher tiers</td></tr><tr><td><strong>Arithmetic Precision</strong></td><td>Exact Python <code>Decimal</code> math (auditable local source code)</td><td>Black-box vendor calculation logic</td></tr><tr><td><strong>Dependencies &amp; Setup</strong></td><td>Pure Python 3 stdlib; zero <code>pip install</code>; Windows/macOS/Linux</td><td>Account creation, webhook/API key setup, billing tier limits</td></tr><tr><td><strong>Deliverable Outputs</strong></td><td><code>summary_metrics.json</code>, <code>mrr_dashboard.html</code>, <code>failed_payments_dunning.csv</code></td><td>Hosted web dashboard (export limits vary by plan)</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Real CLI Usage and Verified Local Output</h2>
+<p>The full <strong>SaaS &amp; Indie Stripe/Paddle MRR &amp; Churn Offline Analytics Suite v1.0</strong> runs with a single command using only Python 3&#x27;s standard library:</p>
+<pre class="guide-pre"><code class="language-bash">python3 mrr_analytics.py \
+  --input samples/sample_subscriptions.csv \
+  --out-dir output/sample_run \
+  --json</code></pre>
+<p>Running that exact command on the bundled 10-subscription multi-provider sample dataset produces the following verified JSON output:</p>
+<pre class="guide-pre"><code class="language-json">{
+  &quot;total_subscriptions&quot;: 10,
+  &quot;active_customers&quot;: 6,
+  &quot;past_due_customers&quot;: 2,
+  &quot;churned_customers&quot;: 2,
+  &quot;live_mrr_usd&quot;: 612.0,
+  &quot;arr_usd&quot;: 7344.0,
+  &quot;arpu_usd&quot;: 76.5,
+  &quot;churned_mrr_usd&quot;: 128.0,
+  &quot;dunning_recovery_pool_usd&quot;: 128.0,
+  &quot;revenue_churn_pct&quot;: 17.3,
+  &quot;logo_churn_pct&quot;: 20.0,
+  &quot;mrr_by_provider&quot;: {
+    &quot;LemonSqueezy&quot;: 29.0,
+    &quot;Paddle&quot;: 157.0,
+    &quot;Stripe&quot;: 426.0
+  },
+  &quot;mrr_by_plan&quot;: {
+    &quot;Scale&quot;: 297.0,
+    &quot;Enterprise&quot;: 199.0,
+    &quot;Pro&quot;: 116.0
+  },
+  &quot;churn_attribution&quot;: {
+    &quot;missing_feature&quot;: { &quot;count&quot;: 1, &quot;mrr_usd&quot;: 99.0 },
+    &quot;too_expensive&quot;: { &quot;count&quot;: 1, &quot;mrr_usd&quot;: 29.0 }
+  }
+}</code></pre>
+<p>In the same run, the CLI builds a <strong>monthly cohort retention matrix</strong> and a <strong>prioritized dunning recovery queue</strong>:</p>
+<ul class="guide-list"><li><strong>Cohort retention</strong>: <code>2026-09</code> retained 2/2 (100.0%), <code>2026-10</code> retained 2/3 (66.67%), <code>2026-11</code> retained 2/3 (66.67%), and <code>2026-12</code> retained 2/2 (100.0%).</li><li><strong>Dunning recovery pool ($128.00 total)</strong>: flags <code>cus_103</code> (Paddle Scale plan, $99.00 failed payment) as <code>HIGH</code> priority and <code>cus_106</code> (Paddle Pro plan, $29.00 failed payment) as <code>STANDARD</code> priority, exporting both directly to <code>failed_payments_dunning.csv</code>.</li><li><strong>Self-contained HTML dashboard</strong>: writes <code>mrr_dashboard.html</code> with provider splits, plan breakdowns, churn attribution, and cohort tables that open cleanly in any local browser without internet access.</li></ul>
+<hr class="guide-hr">
+<h2>Step-by-Step Monthly Workflow</h2>
+<ol class="guide-olist"><li><strong>Export CSVs from your billing providers</strong>: Download active, past-due, and canceled subscriptions from Stripe, Paddle, or LemonSqueezy.</li><li><strong>Run the offline CLI locally</strong>: Execute <code>./run_mac_linux.sh</code> (or <code>run_windows.bat</code> on Windows) against your CSV folder.</li><li><strong>Act on the dunning CSV first</strong>: Open <code>failed_payments_dunning.csv</code> and follow up on <code>HIGH</code> priority past-due accounts before involuntary churn locks in.</li><li><strong>Archive the JSON &amp; HTML snapshots</strong>: Commit <code>summary_metrics.json</code> to a private finance repo or share <code>mrr_dashboard.html</code> with co-founders and investors without granting dashboard logins.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starter vs. Full Pro Suite</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Feature</th><th><code>saas-mrr-churn-lite</code> (Free, MIT)</th><th>SaaS MRR &amp; Churn Offline Analytics Suite v1.0 ($24 Early-Bird)</th></tr></thead><tbody><tr><td>Pure Python 3 stdlib (zero <code>pip install</code>)</td><td>Included</td><td>Included</td></tr><tr><td>Core local CSV MRR &amp; Churn calculation</td><td>Included</td><td>Included</td></tr><tr><td>Stripe + Paddle + LemonSqueezy multi-provider breakdown</td><td>Basic</td><td>Full unified ledger + provider &amp; plan splits</td></tr><tr><td>Monthly Cohort Retention Matrix</td><td>—</td><td>Included (JSON + HTML)</td></tr><tr><td>Churn-Reason Attribution Rollup</td><td>—</td><td>Included</td></tr><tr><td>Prioritized <code>failed_payments_dunning.csv</code> export</td><td>—</td><td>Included (<code>HIGH</code> / <code>STANDARD</code> triage)</td></tr><tr><td>Standalone Executive <code>mrr_dashboard.html</code></td><td>—</td><td>Included</td></tr><tr><td>Unit Test Suite + Sample Data + Launch Scripts</td><td>Basic tests</td><td>Full <code>unittest</code> suite + macOS/Linux/Windows scripts</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Does the offline Stripe and Paddle MRR calculator require API keys or cloud uploads?</h3>
+<p>No. Both the free GitHub Lite script and the full SaaS &amp; Indie Stripe/Paddle MRR &amp; Churn Offline Analytics Suite process exported CSV files locally on your machine using the pure Python 3 standard library. No Stripe, Paddle, or LemonSqueezy API tokens leave your computer.</p>
+<h3>How are annual and quarterly subscriptions normalized into MRR?</h3>
+<p>The CLI normalizes recurring billing intervals into Monthly Recurring Revenue using exact Python Decimal arithmetic rather than binary floating-point numbers, preventing rounding drift across multi-plan exports.</p>
+<h3>Can I combine Stripe, Paddle, and LemonSqueezy exports in a single run?</h3>
+<p>Yes. The full suite unifies Stripe, Paddle, and LemonSqueezy subscription CSVs into one standardized ledger and breaks down Live MRR by payment provider and by pricing tier in both JSON and HTML outputs.</p>
+<h3>What is the difference between the free GitHub Lite repo and the $24 Early-Bird Pro Suite?</h3>
+<p>The MIT-licensed saas-mrr-churn-lite repo gives you core local MRR and churn calculation from CSV. The $24 Early-Bird Pro Suite adds multi-provider normalization, cohort retention matrices, churn-reason attribution, prioritized past-due dunning CSV exports, a standalone HTML executive dashboard, and unit tests.</p>
+<h3>Does it require pip install or third-party dependencies?</h3>
+<p>No. It runs on standard Python 3 on Windows, macOS, and Linux with zero pip install commands, making it safe for air-gapped laptops and strict finance environments.</p>
+<hr class="guide-hr">
+<h2>Get Started Offline Today</h2>
+<ul class="guide-list"><li><strong>Try the free open-source starter</strong>: <a href="https://github.com/jessjcccc-cloud/saas-mrr-churn-lite" target="_blank" rel="noopener">saas-mrr-churn-lite on GitHub</a></li><li><strong>Get the complete offline suite ($24 Early-Bird · Value $34, one-time purchase)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/saas-indie-stripe-paddle-mrr-churn-offline-analytics-suite-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">SaaS &amp; Indie Stripe/Paddle MRR &amp; Churn Offline Analytics Suite v1.0 on Shoppex</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/saas-indie-stripe-paddle-mrr-churn-offline-analytics-suite-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">Get SaaS &amp; Indie Stripe/Paddle MRR &amp; Churn Offline Analytics Suite v1.0 ($24 Early-Bird (Value $34)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/saas-mrr-churn-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

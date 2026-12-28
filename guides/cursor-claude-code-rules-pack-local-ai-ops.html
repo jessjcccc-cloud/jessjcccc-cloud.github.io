@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cursor &amp; Claude Code Rules Pack + Local AI Ops CLIs</title>
+  <meta name="description" content="Ship safer AI-assisted code with 4 Cursor .mdc rules, CLAUDE.md, and 3 offline Python CLIs for API cost tracking, secret-leak log scanning, and releases.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/cursor-claude-code-rules-pack-local-ai-ops.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Cursor &amp; Claude Code Rules Pack + Local AI Ops CLIs">
+  <meta property="og:description" content="Ship safer AI-assisted code with 4 Cursor .mdc rules, CLAUDE.md, and 3 offline Python CLIs for API cost tracking, secret-leak log scanning, and releases.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/cursor-claude-code-rules-pack-local-ai-ops.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cursor &amp; Claude Code Rules Pack + Local AI Ops CLIs">
+  <meta name="twitter:description" content="Ship safer AI-assisted code with 4 Cursor .mdc rules, CLAUDE.md, and 3 offline Python CLIs for API cost tracking, secret-leak log scanning, and releases.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which AI coding editors work with the rules templates in this pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The pack includes 4 modular .cursor/rules/*.mdc files plus a structured CLAUDE.md template and a non-destructive install_rules.py bootstrapper, making it directly usable in Cursor, Claude Code, Windsurf, and Cline repositories."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI model providers does ai_cost_tracker.py support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It calculates exact Decimal USD spend, prompt-cache savings, and budget alerts across OpenAI (gpt-4o, gpt-4o-mini), Anthropic (claude-3.5-sonnet, claude-3.5-haiku), DeepSeek (deepseek-chat), and Gemini (gemini-2.5-pro) from local token-usage CSVs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the log anomaly analyzer expose leaked API keys in its output reports?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. log_anomaly_analyzer.py detects leaked credentials and secrets inside application logs, counts secret-leak anomalies alongside 5xx error bursts and P50/P95/P99 latency spikes, and automatically redacts matched secrets in exported CSV and JSON reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do any of the 3 local ops CLIs require pip install or external SaaS observability accounts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. All three CLIs (ai_cost_tracker.py, log_anomaly_analyzer.py, and git_release_checker.py) and install_rules.py run on the pure Python 3 standard library with zero pip install and 100% offline execution."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the free GitHub Lite repo vs. the $24 Early-Bird Pro Pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The free MIT-licensed ai-coding-local-ops-lite repo includes 2 .cursor/rules/*.mdc templates, a CLAUDE.md starter, and ai_cost_tracker_lite.py. The $24 Early-Bird Pro Pack adds all 4 .mdc rules, install_rules.py with --dry-run, log_anomaly_analyzer.py (5xx/latency/secret-leak scanner), and git_release_checker.py (SemVer & Conventional Changelog gate)."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Cursor &amp; Claude Code Rules Pack + Local AI Ops CLIs (100% Offline, Zero Dependencies)</h1>
+<p>AI coding agents like <strong>Cursor</strong>, <strong>Claude Code</strong>, <strong>Windsurf</strong>, and <strong>Cline</strong> dramatically accelerate shipping—until an unguarded agent silently introduces floating-point bugs into billing code, hardcodes a secret into a log line, pushes a messy commit history without Conventional Commits, or quietly burns through your monthly API budget without prompt-cache visibility.</p>
+<p>Copy-pasting scattered rule snippets from random forums rarely holds up across Python CLIs, TypeScript APIs, and security-sensitive repos. And bolting on three separate cloud observability/FinOps dashboards just to track local AI API spend, scan logs for 5xx spikes and leaked keys, and gate Git releases adds unnecessary monthly subscriptions.</p>
+<p>This guide covers a <strong>single, 100% offline engineering pack</strong> combining production-ready <strong><code>.cursor/rules/</code> + <code>CLAUDE.md</code> guardrails</strong> with <strong>3 zero-dependency Python 3 stdlib local ops CLIs</strong>.</p>
+<hr class="guide-hr">
+<h2>Local AI Coding Guardrails &amp; Offline CLIs vs. Ad-Hoc Prompts + Cloud Ops SaaS</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>AI Coding &amp; Local Ops Pack v1.0 (Local)</th><th>Ad-Hoc Prompts + Cloud Observability SaaS</th></tr></thead><tbody><tr><td><strong>Agent Guardrails</strong></td><td>4 structured <code>.cursor/rules/*.mdc</code> + <code>CLAUDE.md</code> + <code>install_rules.py --dry-run</code></td><td>Manually pasted prompts that drift between repos</td></tr><tr><td><strong>AI Spend &amp; Cache Visibility</strong></td><td>Exact <code>Decimal</code> CSV tracker across OpenAI, Anthropic, DeepSeek, Gemini</td><td>Fragmented billing consoles with no unified budget gate</td></tr><tr><td><strong>Log &amp; Secret-Leak Scanning</strong></td><td>Local 5xx burst, P50/P95/P99 latency, and auto-redacting secret scanner</td><td>Requires shipping raw logs (and accidental secrets) to cloud ingest</td></tr><tr><td><strong>Release Readiness Gate</strong></td><td>Local Conventional Changelog + SemVer bump checker (<code>git_release_checker.py</code>)</td><td>Manual release notes or heavyweight CI SaaS plugins</td></tr><tr><td><strong>Dependencies &amp; Pricing</strong></td><td>Pure Python 3 stdlib; free MIT Lite + $24 Early-Bird Pro Pack</td><td>Recurring monthly per-seat / per-GB observability bills</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Real CLI Usage and Verified Local Outputs</h2>
+<h3>1. Exact <code>Decimal</code> AI API Token, Cache-Savings &amp; Budget Tracker</h3>
+<pre class="guide-pre"><code class="language-bash">python3 tools/ai_cost_tracker.py samples/sample_ai_usage.csv --budget 15.00</code></pre>
+<p>Verified local output on the 6-model sample CSV:</p>
+<pre class="guide-pre"><code class="language-text">AI API Cost Audit [OVER BUDGET] — 6 calls
+  Total Spend : $15.0265 / $15.00 (100.18%)
+  Cache Saved : $3.4835
+  - claude-3.5-sonnet  | calls= 1 | cost=$5.1900 | saved=$2.1600
+  - gpt-4o             | calls= 1 | cost=$3.2500 | saved=$0.2500
+  - gemini-2.5-pro     | calls= 1 | cost=$2.8740 | saved=$0.3760
+  - claude-3.5-haiku   | calls= 1 | cost=$2.0400 | saved=$0.3600
+  - deepseek-chat      | calls= 1 | cost=$1.1700 | saved=$0.3000
+  - gpt-4o-mini        | calls= 1 | cost=$0.5025 | saved=$0.0375</code></pre>
+<p>Instead of guessing why a sprint went over budget, you immediately see the exact 4-decimal USD breakdown per model, total prompt-cache savings (<code>$3.4835</code>), and an explicit <code>[OVER BUDGET]</code> flag (<code>100.18%</code>) ready for CI or pre-release checks.</p>
+<h3>2. Offline Log Anomaly, Latency &amp; Auto-Redacting Secret-Leak Scanner</h3>
+<pre class="guide-pre"><code class="language-bash">python3 tools/log_anomaly_analyzer.py samples/sample_app.log</code></pre>
+<p>Verified local output:</p>
+<pre class="guide-pre"><code class="language-text">Log Anomaly Report: samples/sample_app.log
+  Lines: 8 | Errors: 3 (37.5%) | 5xx: 2 | Secret Leaks: 1
+  Latency ms: P50=240.0 | P95=3111.0 | P99=3118.2
+  Flagged Anomalies: 4</code></pre>
+<p>In one pass, the CLI catches the <code>37.5%</code> error rate, <code>2</code> HTTP 5xx responses, P95/P99 latency tail spikes (<code>3111.0 ms</code> / <code>3118.2 ms</code>), and <code>1</code> leaked secret—automatically redacting the credential value before writing any CSV or JSON report.</p>
+<h3>3. Local Git Release Readiness Gate &amp; Conventional Changelog Generator</h3>
+<pre class="guide-pre"><code class="language-bash">python3 tools/git_release_checker.py \
+  --repo /path/to/your/repo \
+  --out-changelog CHANGELOG_NEXT.md \
+  --json</code></pre>
+<p>Reads either a live local Git repository (<code>--repo</code>) or a JSON commit snapshot (<code>--commits-json</code>), flags dirty working trees, computes the exact SemVer major/minor/patch bump from Conventional Commits, and generates a clean Markdown changelog snippet offline.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Developer Setup Workflow</h2>
+<ol class="guide-olist"><li><strong>Bootstrap AI coding rules safely</strong>: Run <code>python3 install_rules.py --target /path/to/repo --dry-run</code> to preview how the 4 <code>.cursor/rules/*.mdc</code> files (core engineering, Python CLI, TypeScript/API, Security/Secrets) and <code>CLAUDE.md</code> install without overwriting existing custom rules.</li><li><strong>Track sprint AI spend</strong>: Export or log token usage to CSV and run <code>ai_cost_tracker.py --budget &lt;usd&gt;</code> weekly to spot expensive model calls and verify prompt-cache savings.</li><li><strong>Gate releases locally</strong>: Before tagging a release, run <code>log_anomaly_analyzer.py</code> against staging logs (to guarantee zero secret leaks or 5xx regressions) and <code>git_release_checker.py</code> to generate your Conventional Changelog.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starter vs. Full Pro Pack</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Component</th><th><code>ai-coding-local-ops-lite</code> (Free, MIT)</th><th>AI Coding &amp; Local Ops Automation Pack v1.0 ($24 Early-Bird)</th></tr></thead><tbody><tr><td><code>.cursor/rules/*.mdc</code> Templates</td><td>2 core templates</td><td>All <strong>4</strong> modular templates (Engineering, Python CLI, TS/API, Security/Secrets)</td></tr><tr><td><code>CLAUDE.md</code> Template</td><td>Starter template</td><td>Full production template</td></tr><tr><td><code>install_rules.py</code> Non-Destructive Bootstrapper (<code>--dry-run</code>)</td><td>—</td><td>Included</td></tr><tr><td><code>ai_cost_tracker</code> (Exact <code>Decimal</code> + Cache Savings)</td><td>Lite CLI included</td><td>Full CLI + CSV/JSON exports</td></tr><tr><td><code>log_anomaly_analyzer.py</code> (5xx, P95/P99, Secret-Leak Redaction)</td><td>—</td><td>Included</td></tr><tr><td><code>git_release_checker.py</code> (Release Gate + SemVer Changelog)</td><td>—</td><td>Included</td></tr><tr><td>Unit Tests + Sample Data + Launch Scripts</td><td>Basic tests</td><td>Full <code>unittest</code> suite + macOS/Linux/Windows scripts</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Which AI coding editors work with the rules templates in this pack?</h3>
+<p>The pack includes 4 modular .cursor/rules/*.mdc files plus a structured CLAUDE.md template and a non-destructive install_rules.py bootstrapper, making it directly usable in Cursor, Claude Code, Windsurf, and Cline repositories.</p>
+<h3>Which AI model providers does ai_cost_tracker.py support?</h3>
+<p>It calculates exact Decimal USD spend, prompt-cache savings, and budget alerts across OpenAI (gpt-4o, gpt-4o-mini), Anthropic (claude-3.5-sonnet, claude-3.5-haiku), DeepSeek (deepseek-chat), and Gemini (gemini-2.5-pro) from local token-usage CSVs.</p>
+<h3>Does the log anomaly analyzer expose leaked API keys in its output reports?</h3>
+<p>No. log_anomaly_analyzer.py detects leaked credentials and secrets inside application logs, counts secret-leak anomalies alongside 5xx error bursts and P50/P95/P99 latency spikes, and automatically redacts matched secrets in exported CSV and JSON reports.</p>
+<h3>Do any of the 3 local ops CLIs require pip install or external SaaS observability accounts?</h3>
+<p>No. All three CLIs (ai_cost_tracker.py, log_anomaly_analyzer.py, and git_release_checker.py) and install_rules.py run on the pure Python 3 standard library with zero pip install and 100% offline execution.</p>
+<h3>What is included in the free GitHub Lite repo vs. the $24 Early-Bird Pro Pack?</h3>
+<p>The free MIT-licensed ai-coding-local-ops-lite repo includes 2 .cursor/rules/*.mdc templates, a CLAUDE.md starter, and ai_cost_tracker_lite.py. The $24 Early-Bird Pro Pack adds all 4 .mdc rules, install_rules.py with --dry-run, log_anomaly_analyzer.py (5xx/latency/secret-leak scanner), and git_release_checker.py (SemVer &amp; Conventional Changelog gate).</p>
+<hr class="guide-hr">
+<h2>Upgrade Your Local AI Coding Workflow</h2>
+<ul class="guide-list"><li><strong>Try the free MIT starter repo</strong>: <a href="https://github.com/jessjcccc-cloud/ai-coding-local-ops-lite" target="_blank" rel="noopener">ai-coding-local-ops-lite on GitHub</a></li><li><strong>Get the full rules pack + 3 offline CLIs ($24 Early-Bird · Value $34)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/ai-coding-local-ops-automation-pack-v1-0-cursor-claude-code-rules-3-offline-clis-early-bird-24-value-34" target="_blank" rel="noopener">AI Coding &amp; Local Ops Automation Pack v1.0 on Shoppex</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/ai-coding-local-ops-automation-pack-v1-0-cursor-claude-code-rules-3-offline-clis-early-bird-24-value-34" target="_blank" rel="noopener">Get AI Coding &amp; Local Ops Automation Pack v1.0 (Cursor/Claude Code Rules + 3 Offline CLIs) ($24 Early-Bird (Value $34)) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/ai-coding-local-ops-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>

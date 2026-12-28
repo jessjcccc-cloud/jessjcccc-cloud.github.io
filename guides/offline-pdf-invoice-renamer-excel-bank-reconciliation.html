@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline PDF Invoice Renamer &amp; Excel Reconciliation CLI</title>
+  <meta name="description" content="Batch rename PDF invoices, extract fields to CSV, and reconcile Excel or bank statements offline in Python without cloud uploads or VLOOKUP errors.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/guides/offline-pdf-invoice-renamer-excel-bank-reconciliation.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Offline PDF Invoice Renamer &amp; Excel Reconciliation CLI">
+  <meta property="og:description" content="Batch rename PDF invoices, extract fields to CSV, and reconcile Excel or bank statements offline in Python without cloud uploads or VLOOKUP errors.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/guides/offline-pdf-invoice-renamer-excel-bank-reconciliation.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Offline PDF Invoice Renamer &amp; Excel Reconciliation CLI">
+  <meta name="twitter:description" content="Batch rename PDF invoices, extract fields to CSV, and reconcile Excel or bank statements offline in Python without cloud uploads or VLOOKUP errors.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Why should I extract PDF invoices and reconcile spreadsheets offline instead of using web converters?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vendor invoices, bank statements, and order ledgers contain sensitive pricing, supplier details, tax IDs, and account numbers. Running local Python CLIs keeps every PDF and CSV on your own disk with zero cloud uploads and zero per-page SaaS quotas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the offline Excel reconciliation CLI avoid VLOOKUP and floating-point rounding errors?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Instead of fragile VLOOKUP formulas that silently miss duplicate keys or trailing whitespace, the CLI normalizes keys, uses exact Decimal math with configurable tolerance, and explicitly classifies every discrepancy as AMOUNT_MISMATCH, LEFT_ONLY, RIGHT_ONLY, or DUPLICATE."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can the PDF invoice extractor handle multiple currencies in the same folder?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both pdf-invoice-batch-lite and the paid PDF Invoice toolkits detect multi-currency invoices (such as USD, GBP, and MYR) and group extracted totals by currency without mixing exchange rates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between the $7 PDF Invoice Renamer Mini and the $24 PDF & Invoice Batch Automation Toolkit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The $7 Mini Extractor focuses on fast offline batch renaming (YYYY-MM-DD_Vendor_Amount.pdf) and CSV field extraction for solo operators. The $24 Batch Automation Toolkit expands this into full multi-format batch processing, deeper validation rules, and accountant-ready summary exports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are there free open-source versions I can test on my own files first?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. You can test pdf-invoice-batch-lite, excel-reconcile-lite, and bank-statement-cashflow-lite for free under the MIT license on GitHub before purchasing any paid toolkit."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#packs">New Packs</a>
+        <a href="../index.html#n8n">n8n Packs</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Guides</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section class="section guide-section">
+      <div class="wrap guide-wrap">
+        <nav class="guide-crumb mono" aria-label="Breadcrumb">
+          <a href="../index.html">← Back to Jess Dev Tools</a>
+          <span aria-hidden="true">/</span>
+          <a href="./index.html">Guides</a>
+        </nav>
+        <article class="guide-article">
+          <h1>Offline PDF Invoice Renamer &amp; Excel Bank Reconciliation CLI (No Cloud Uploads)</h1>
+<p>Month-end bookkeeping usually stalls on two repetitive, error-prone chores: <strong>renaming dozens of inconsistently named PDF invoices</strong> (<code>inv_final_2.pdf</code>, <code>receipt-88213.pdf</code>) while typing their dates, vendors, and totals into a spreadsheet, and <strong>reconciling two CSV or Excel ledgers</strong> (bank statements vs. accounting exports, or payment processor payouts vs. internal order logs) using brittle <code>VLOOKUP</code> formulas.</p>
+<p>Uploading confidential vendor invoices and bank statements to free online PDF-to-Excel converters exposes sensitive financial data to unknown servers, while paid cloud document-processing apps charge recurring monthly subscriptions for what is fundamentally a deterministic local file-processing task.</p>
+<p>This guide walks through a <strong>100% offline Python CLI workflow</strong> that extracts PDF invoice fields, renames files cleanly, and reconciles two ledgers with exact <code>Decimal</code> arithmetic—no cloud uploads and no <code>VLOOKUP</code> failures.</p>
+<hr class="guide-hr">
+<h2>Offline Local Python CLIs vs. Web Converters &amp; Manual Excel Formulas</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Evaluation Criteria</th><th>Offline Python Invoice &amp; Recon CLIs</th><th>Web PDF Converters / Manual <code>VLOOKUP</code></th></tr></thead><tbody><tr><td><strong>Document Confidentiality</strong></td><td>100% local disk execution; zero files leave your laptop</td><td>Requires uploading PDFs/CSVs to third-party servers</td></tr><tr><td><strong>Duplicate Key Detection</strong></td><td>Explicitly flags <code>DUPLICATE</code> keys with left/right row counts</td><td><code>VLOOKUP</code> silently matches only the first occurrence</td></tr><tr><td><strong>Multi-Currency Handling</strong></td><td>Extracts currency codes (<code>USD</code>, <code>GBP</code>, <code>MYR</code>, etc.) and sums per currency</td><td>Easy to sum mixed currencies into a wrong grand total</td></tr><tr><td><strong>Rounding &amp; Cleaning</strong></td><td>Exact <code>Decimal</code> arithmetic + <code>--clean</code> whitespace/case normalization</td><td>Binary float drift and invisible trailing spaces break matches</td></tr><tr><td><strong>Cost Structure</strong></td><td>Free MIT Lite repos; one-time $7–$24 Pro toolkits</td><td>Recurring monthly SaaS fees or page-count paywalls</td></tr><tr><td><strong>Repeatability</strong></td><td>Single reproducible command with CSV audit logs</td><td>Manual copy-paste every month</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Real CLI Usage and Verified Local Outputs</h2>
+<h3>1. Extracting Multi-Currency PDF Invoices to CSV Offline</h3>
+<p>Running <code>pdf-invoice-batch-lite</code> on a folder of 3 real sample PDFs:</p>
+<pre class="guide-pre"><code class="language-bash">python3 pdf_invoice_lite.py --input samples --out output/invoices.csv</code></pre>
+<p>Verified local output:</p>
+<pre class="guide-pre"><code class="language-text">================================================================================================================
+  PDF INVOICE BATCH LITE v1.0.0  -  Invoice fields -&gt; CSV (offline)
+================================================================================================================
+  Input: samples   |   PDFs found: 3   |   Processed: 3
+
+  File                            Date        Vendor                        Invoice #       Cur  Total        Status
+  --------------------------------------------------------------------------------------------------------------
+  acme_cloud_invoice_nov.pdf      2026-11-15  ACME Cloud Services LLC       INV-2026-1042   USD      1244.99  OK
+  brightpath_design_invoice.pdf   2026-11-03  BrightPath Design Studio Ltd  BP-2026-078     GBP      3150.00  OK
+  pacific_supplies_receipt.pdf    2026-11-21  PACIFIC SUPPLIES SDN BHD      PS-88213        MYR       553.30  OK
+
+  OK: 3   CHECK: 0
+  Sum of extracted totals: GBP 3,150.00, MYR 553.30, USD 1,244.99
+
+CSV written: output/invoices.csv (3 rows)</code></pre>
+<p>Notice how all three currencies (<code>GBP 3,150.00</code>, <code>MYR 553.30</code>, <code>USD 1,244.99</code>) are tallied separately rather than erroneously summed together, and every row is written to a clean UTF-8 CSV ready for accounting import or batch renaming.</p>
+<h3>2. Reconciling Two Ledgers Without <code>VLOOKUP</code></h3>
+<p>Running <code>excel-reconcile-lite</code> against two sample ledgers (<code>sample_left.csv</code> with 10 rows vs. <code>sample_right.csv</code> with 9 rows):</p>
+<pre class="guide-pre"><code class="language-bash">python3 reconcile_lite.py \
+  --left sample_left.csv \
+  --right sample_right.csv \
+  --key order_id \
+  --amount amount \
+  --clean \
+  --out output/recon.csv</code></pre>
+<p>Verified local output:</p>
+<pre class="guide-pre"><code class="language-text">==============================================================================
+  EXCEL RECONCILE LITE v1.0.0  -  Two-CSV Reconciliation (offline)
+==============================================================================
+  Left  : sample_left.csv  (10 rows, key &#x27;order_id&#x27;, amount &#x27;amount&#x27;)
+  Right : sample_right.csv  (9 rows, key &#x27;order_id&#x27;, amount &#x27;amount&#x27;)
+  Clean : on   |   Tolerance: 0
+
+SUMMARY
+  Exact matches                         6
+  Amount mismatches                     1
+  Left only (missing in right)          1
+  Right only (missing in left)          1
+  Duplicate keys                        1
+  Left total                            1636.60
+  Right total                           1641.50
+  Net difference (left - right)           -4.90
+
+DISCREPANCIES (4)
+  Status           Key                  Left        Right         Diff  Rows L/R
+  ------------------------------------------------------------------------------
+  AMOUNT_MISMATCH  ORD-1004           210.00       199.00        11.00  1/1
+  LEFT_ONLY        ORD-1006            33.10                            1/0
+  DUPLICATE        ORD-1008            30.00        15.00        15.00  2/1
+  RIGHT_ONLY       ORD-1007                         64.00               0/1
+
+Discrepancy CSV written: output/recon.csv (4 rows)</code></pre>
+<p>In under a second, the CLI isolated all 4 root causes explaining the exact <code>-4.90</code> net variance—including a duplicate <code>ORD-1008</code> row (<code>2/1</code>) that a standard spreadsheet <code>VLOOKUP</code> would have silently masked.</p>
+<hr class="guide-hr">
+<h2>Step-by-Step Month-End Offline Pipeline</h2>
+<ol class="guide-olist"><li><strong>Drop raw PDF invoices into an input folder</strong> and run the offline PDF extractor/renamer to generate standardized filenames and an extracted CSV ledger.</li><li><strong>Export your bank statement or payment processor CSV</strong> and optionally run the <strong>Local Bank Statement Analyzer</strong> to surface recurring subscription leaks and cashflow categories.</li><li><strong>Run the Reconciliation CLI</strong> comparing your internal ledger against bank deposits or vendor bills with <code>--clean</code> and your chosen rounding tolerance.</li><li><strong>Resolve only the exception CSV</strong> (<code>AMOUNT_MISMATCH</code>, <code>LEFT_ONLY</code>, <code>RIGHT_ONLY</code>, <code>DUPLICATE</code>) instead of eyeballing hundreds of matched rows.</li></ol>
+<hr class="guide-hr">
+<h2>Free GitHub Lite Starters vs. Full Shoppex Toolkits</h2>
+<div class="table-scroll"><table class="guide-table"><thead><tr><th>Tool</th><th>Price</th><th>What It Solves</th></tr></thead><tbody><tr><td><a href="https://github.com/jessjcccc-cloud/pdf-invoice-batch-lite" target="_blank" rel="noopener">pdf-invoice-batch-lite</a></td><td>Free (MIT)</td><td>Extract date, vendor, invoice #, currency, and total from text-based PDFs to CSV</td></tr><tr><td><a href="https://github.com/jessjcccc-cloud/excel-reconcile-lite" target="_blank" rel="noopener">excel-reconcile-lite</a></td><td>Free (MIT)</td><td>Two-CSV exact <code>Decimal</code> reconciliation with duplicate &amp; missing-row detection</td></tr><tr><td><a href="https://github.com/jessjcccc-cloud/bank-statement-cashflow-lite" target="_blank" rel="noopener">bank-statement-cashflow-lite</a></td><td>Free (MIT)</td><td>Local bank CSV categorization and recurring charge inspection</td></tr><tr><td><strong>PDF Invoice Renamer &amp; CSV Mini Extractor v1.0</strong></td><td><strong>$7</strong> one-time</td><td>Fast offline batch PDF renaming (<code>YYYY-MM-DD_Vendor_Amount.pdf</code>) + CSV export</td></tr><tr><td><strong>PDF &amp; Invoice Batch Automation Toolkit v1.0</strong></td><td><strong>$24</strong> one-time</td><td>Full batch PDF invoice automation, validation rules, and accountant-ready reports</td></tr><tr><td><strong>Excel Reconciliation &amp; Cleaning Automation Toolkit</strong></td><td><strong>$19</strong> one-time</td><td>Full Excel (<code>.xlsx</code>) &amp; CSV multi-sheet cleaning, reconciliation, and formatted exception workbooks</td></tr><tr><td><strong>Local Bank Statement Analyzer &amp; Subscription Leak Detector v1.0</strong></td><td><strong>$19</strong> one-time</td><td>Full local bank statement cashflow analytics and recurring subscription leak detection</td></tr></tbody></table></div>
+<hr class="guide-hr">
+<h2>Frequently Asked Questions</h2>
+<h3>Why should I extract PDF invoices and reconcile spreadsheets offline instead of using web converters?</h3>
+<p>Vendor invoices, bank statements, and order ledgers contain sensitive pricing, supplier details, tax IDs, and account numbers. Running local Python CLIs keeps every PDF and CSV on your own disk with zero cloud uploads and zero per-page SaaS quotas.</p>
+<h3>How does the offline Excel reconciliation CLI avoid VLOOKUP and floating-point rounding errors?</h3>
+<p>Instead of fragile VLOOKUP formulas that silently miss duplicate keys or trailing whitespace, the CLI normalizes keys, uses exact Decimal math with configurable tolerance, and explicitly classifies every discrepancy as AMOUNT_MISMATCH, LEFT_ONLY, RIGHT_ONLY, or DUPLICATE.</p>
+<h3>Can the PDF invoice extractor handle multiple currencies in the same folder?</h3>
+<p>Yes. Both pdf-invoice-batch-lite and the paid PDF Invoice toolkits detect multi-currency invoices (such as USD, GBP, and MYR) and group extracted totals by currency without mixing exchange rates.</p>
+<h3>What is the difference between the $7 PDF Invoice Renamer Mini and the $24 PDF &amp; Invoice Batch Automation Toolkit?</h3>
+<p>The $7 Mini Extractor focuses on fast offline batch renaming (YYYY-MM-DD_Vendor_Amount.pdf) and CSV field extraction for solo operators. The $24 Batch Automation Toolkit expands this into full multi-format batch processing, deeper validation rules, and accountant-ready summary exports.</p>
+<h3>Are there free open-source versions I can test on my own files first?</h3>
+<p>Yes. You can test pdf-invoice-batch-lite, excel-reconcile-lite, and bank-statement-cashflow-lite for free under the MIT license on GitHub before purchasing any paid toolkit.</p>
+<hr class="guide-hr">
+<h2>Automate Your Bookkeeping Locally</h2>
+<ul class="guide-list"><li><strong>Free open-source starters</strong>: <a href="https://github.com/jessjcccc-cloud/pdf-invoice-batch-lite" target="_blank" rel="noopener">pdf-invoice-batch-lite</a> | <a href="https://github.com/jessjcccc-cloud/excel-reconcile-lite" target="_blank" rel="noopener">excel-reconcile-lite</a> | <a href="https://github.com/jessjcccc-cloud/bank-statement-cashflow-lite" target="_blank" rel="noopener">bank-statement-cashflow-lite</a></li><li><strong>Quick Entry Tool ($7 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/pdf-invoice-renamer-csv-mini-extractor-v1-0-offline-python" target="_blank" rel="noopener">PDF Invoice Renamer &amp; CSV Mini Extractor v1.0 on Shoppex</a></li><li><strong>Full PDF Suite ($24 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/pdf-invoice-batch-automation-toolkit-v1-0" target="_blank" rel="noopener">PDF &amp; Invoice Batch Automation Toolkit v1.0 on Shoppex</a></li><li><strong>Full Excel Recon Suite ($19 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/excel-reconciliation-cleaning-automation-toolkit" target="_blank" rel="noopener">Excel Reconciliation &amp; Cleaning Automation Toolkit on Shoppex</a></li><li><strong>Bank Statement &amp; Leak Detector ($19 one-time)</strong>: <a href="https://jess-dev-tools.myshoppex.io/product/local-bank-statement-analyzer-subscription-leak-detector-cashflow-suite-v1-0" target="_blank" rel="noopener">Local Bank Statement Analyzer &amp; Subscription Leak Detector Suite v1.0 on Shoppex</a></li></ul>
+        </article>
+        <aside class="guide-cta-box">
+          <p class="kicker">// 100% local offline · one-time crypto checkout</p>
+          <h2>Ready to run this locally with zero monthly SaaS fees?</h2>
+          <p class="section-sub">Instant ZIP download on Shoppex with sample datasets, unit tests, and a 7-day fix-or-refund guarantee.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/pdf-invoice-renamer-csv-mini-extractor-v1-0-offline-python" target="_blank" rel="noopener">Get PDF Invoice Renamer &amp; CSV Mini Extractor v1.0 ($7) ↗</a><a class="btn btn-outline btn-lg" href="https://github.com/jessjcccc-cloud/pdf-invoice-batch-lite" target="_blank" rel="noopener">Try Free GitHub Lite ↗</a><a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+          </div>
+          <p class="guide-back-links mono"><a href="./index.html">Browse all 6 offline guides</a> · <a href="../index.html">Return to homepage</a></p>
+        </aside>
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">Privacy-first, 100% local offline Python suites &amp; self-hosted n8n packs for finance, DevOps, and independent operators.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All Products</a>
+        <a href="./index.html">Offline Guides</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="../index.html#hire">Hire Me</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">runs locally · zero cloud upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+</body>
+</html>
