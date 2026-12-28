@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free SQL B-Tree Index Storage &amp; Migration Lock Estimator</title>
+  <meta name="description" content="Estimate PostgreSQL/MySQL B-Tree index disk footprint, leaf pages, and lock duration before running production migrations. 100% browser-local.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free SQL B-Tree Index Storage &amp; Migration Lock Estimator">
+  <meta property="og:description" content="Estimate PostgreSQL/MySQL B-Tree index disk footprint, leaf pages, and lock duration before running production migrations. 100% browser-local.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SQL Index Storage & Migration Lock Estimator",
+  "url": "https://jessjcccc-cloud.github.io/tools/sql-index-storage-estimator.html",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb"><a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a></nav>
+    <p class="kicker">// 100% client-side · postgres &amp; mysql migration planner</p>
+    <h1>SQL B-Tree Index Storage &amp; Migration Lock Estimator</h1>
+    <p class="section-sub">Estimate PostgreSQL/MySQL B-Tree index disk footprint, write-amplification overhead, and why non-concurrent index builds risk production table locks.</p>
+    <div class="calc-grid">
+      <form class="calc-panel" onsubmit="return false">
+        <h2>Table &amp; Index Parameters</h2>
+        <div class="field-row"><label for="rows">Table Row Count</label><input id="rows" type="number" min="1000" step="100000" value="5000000"></div>
+        <div class="field-row"><label for="key_bytes">Indexed Key Width (Bytes, e.g. BIGINT=8, UUID=16, VARCHAR=32)</label><input id="key_bytes" type="number" min="4" max="512" step="4" value="24"></div>
+        <div class="field-row"><label for="fill">B-Tree Fill Factor (%)</label><input id="fill" type="number" min="50" max="100" step="5" value="90"></div>
+        <div class="field-row"><label for="io_mb">Disk Throughput for Index Build (MB/s)</label><input id="io_mb" type="number" min="10" max="2000" step="10" value="120"></div>
+      </form>
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Estimated Footprint &amp; Risk</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Estimated Index Size</span><strong class="kpi-v cyan" id="out-size">0 MB</strong></div>
+          <div class="kpi"><span class="kpi-l">Blocking Build Est.</span><strong class="kpi-v amber" id="out-time">0 s</strong></div>
+          <div class="kpi"><span class="kpi-l">Recommended Strategy</span><strong class="kpi-v emerald" id="out-strat">CONCURRENTLY</strong></div>
+          <div class="kpi"><span class="kpi-l">RAM Cache Budget (20%)</span><strong class="kpi-v" id="out-ram">0 MB</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Estimated Leaf Pages (8 KB)</dt><dd id="out-pages">0</dd></div>
+          <div><dt>Safe Migration Syntax</dt><dd id="out-sql">CREATE INDEX CONCURRENTLY ...</dd></div>
+        </dl>
+      </div>
+    </div>
+    <aside class="guide-cta-box">
+      <p class="kicker">// audit real .sql migration files in ci before production</p>
+      <h2>Block destructive DROP/ALTER locks &amp; missing CONCURRENTLY clauses offline</h2>
+      <p class="section-sub">Our zero-dependency Python SQL Migration Auditor scans schema diffs, flags destructive DDL and non-concurrent index builds, and catches slow-query traps before merge—zero DB credentials.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/sql-schema-diff-migration-safety-slow-query-offline-auditor-cli-v1-0-early-bird-24-value-34" target="_blank" rel="noopener">SQL Schema &amp; Migration Auditor ($24) ↗</a>
+        <a class="btn btn-outline btn-lg" href="../guides/offline-sql-schema-diff-migration-safety-auditor.html">Read SQL Audit Guide →</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">10 Free Calculators</a>
+        <a href="../guides/index.html">18 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const ids = ['rows','key_bytes','fill','io_mb'];
+  function run(){
+    const rows = Math.max(1, parseFloat(document.getElementById('rows').value)||1);
+    const kb = Math.max(4, parseFloat(document.getElementById('key_bytes').value)||8);
+    const fill = Math.max(50, Math.min(100, parseFloat(document.getElementById('fill').value)||90))/100;
+    const io = Math.max(10, parseFloat(document.getElementById('io_mb').value)||100);
+    // Postgres tuple header (~16 bytes) + key + alignment, divided by fill factor
+    const bytesPerEntry = Math.ceil((kb + 16) / 8) * 8;
+    const totalBytes = (rows * bytesPerEntry) / fill * 1.05;
+    const mb = totalBytes / (1024 * 1024);
+    const pages = Math.ceil(totalBytes / 8192);
+    const secs = (mb * 2.2) / io; // read + sort + write overhead
+    document.getElementById('out-size').textContent = mb >= 1024 ? (mb/1024).toFixed(2) + ' GB' : mb.toFixed(1) + ' MB';
+    document.getElementById('out-time').textContent = secs.toFixed(1) + ' s';
+    document.getElementById('out-strat').textContent = rows >= 100000 ? 'CONCURRENTLY' : 'Standard OK';
+    document.getElementById('out-ram').textContent = (mb * 0.20).toFixed(1) + ' MB';
+    document.getElementById('out-pages').textContent = pages.toLocaleString('en-US');
+    document.getElementById('out-sql').textContent = rows >= 100000 ? 'CREATE INDEX CONCURRENTLY idx_...' : 'CREATE INDEX idx_...';
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

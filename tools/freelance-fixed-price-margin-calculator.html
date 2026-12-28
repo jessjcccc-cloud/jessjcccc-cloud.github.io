@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Freelance Fixed-Price Margin &amp; Billing Fee Calculator</title>
+  <meta name="description" content="Calculate effective hourly rate, platform fee drag, and net margin on fixed-price freelance contracts 100% locally in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/freelance-fixed-price-margin-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free Freelance Fixed-Price Margin &amp; Billing Fee Calculator">
+  <meta property="og:description" content="Calculate effective hourly rate, platform fee drag, and net margin on fixed-price freelance contracts 100% locally in your browser.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/freelance-fixed-price-margin-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Freelance Fixed-Price Margin Calculator",
+  "url": "https://jessjcccc-cloud.github.io/tools/freelance-fixed-price-margin-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb"><a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a></nav>
+    <p class="kicker">// 100% client-side · solo developer &amp; consultant pricing</p>
+    <h1>Freelance Fixed-Price Margin &amp; Billing Fee Calculator</h1>
+    <p class="section-sub">Compare net take-home pay on fixed-price client contracts across platform/wire fees (Upwork/PayPal/Stripe vs direct Crypto/USDC) and calculate your true effective hourly rate.</p>
+    <div class="calc-grid">
+      <form class="calc-panel" onsubmit="return false">
+        <h2>Contract Parameters</h2>
+        <div class="field-row"><label for="fee">Fixed Project Fee ($)</label><input id="fee" type="number" min="50" step="50" value="1800"></div>
+        <div class="field-row"><label for="hrs">Total Hours Spent (Build + Comms + QA)</label><input id="hrs" type="number" min="1" step="1" value="16"></div>
+        <div class="field-row"><label for="plat">Platform / Payment Processing Fee (%)</label><input id="plat" type="number" min="0" max="30" step="0.5" value="10"></div>
+        <div class="field-row"><label for="sub">Subcontractor / Software Direct Costs ($)</label><input id="sub" type="number" min="0" step="25" value="120"></div>
+        <div class="field-row"><label for="target">Target Minimum Hourly Rate ($/hr)</label><input id="target" type="number" min="1" step="5" value="85"></div>
+      </form>
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Net Take-Home &amp; Effective Rate</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Net Take-Home Profit</span><strong class="kpi-v emerald" id="out-net">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Effective Hourly Rate</span><strong class="kpi-v cyan" id="out-hr">$0.00/hr</strong></div>
+          <div class="kpi"><span class="kpi-l">Platform / Payment Fees</span><strong class="kpi-v amber" id="out-fees">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Pricing Verdict</span><strong class="kpi-v" id="out-verdict">ON TARGET</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Net Margin (%)</dt><dd id="out-margin">0.0%</dd></div>
+          <div><dt>Savings via 0% Direct Crypto / Wire</dt><dd id="out-crypto">$0.00</dd></div>
+        </dl>
+      </div>
+    </div>
+    <aside class="guide-cta-box">
+      <p class="kicker">// professional client quotes, sows &amp; crypto invoicing offline</p>
+      <h2>Send clean SOWs &amp; zero-fee crypto/fiat invoices from your terminal</h2>
+      <p class="section-sub">Pair our Agency Proposal &amp; SOW Kit ($19) with our Indie Freelancer &amp; Crypto-Billing Studio ($22) to generate HTML/PDF invoices, payment QR codes, and margin audits locally.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/indie-dev-agency-proposal-sow-scope-creep-kit-local-cli-v1-0-early-bird-19-value-29" target="_blank" rel="noopener">Agency Proposal &amp; SOW Kit ($19) ↗</a>
+        <a class="btn btn-outline btn-lg" href="https://jess-dev-tools.myshoppex.io/product/indie-freelancer-crypto-billing-studio-v1-0" target="_blank" rel="noopener">Freelancer &amp; Crypto Billing ($22) ↗</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">10 Free Calculators</a>
+        <a href="../guides/index.html">18 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const ids = ['fee','hrs','plat','sub','target'];
+  function run(){
+    const fee = Math.max(0, parseFloat(document.getElementById('fee').value)||0);
+    const hrs = Math.max(1, parseFloat(document.getElementById('hrs').value)||1);
+    const plat = Math.max(0, parseFloat(document.getElementById('plat').value)||0)/100;
+    const sub = Math.max(0, parseFloat(document.getElementById('sub').value)||0);
+    const target = Math.max(1, parseFloat(document.getElementById('target').value)||1);
+    const fees = fee * plat;
+    const net = fee - fees - sub;
+    const hr = net / hrs;
+    const margin = fee > 0 ? (net / fee) * 100 : 0;
+    document.getElementById('out-net').textContent = fmt(net);
+    document.getElementById('out-hr').textContent = fmt(hr) + '/hr';
+    document.getElementById('out-fees').textContent = fmt(fees);
+    document.getElementById('out-verdict').textContent = hr >= target ? 'ABOVE TARGET' : 'UNDERPRICED';
+    document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
+    document.getElementById('out-crypto').textContent = fmt(fees);
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>

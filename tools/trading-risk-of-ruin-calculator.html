@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Trading Expectancy, Drawdown &amp; Risk-of-Ruin Calculator</title>
+  <meta name="description" content="Calculate trading strategy expectancy (R), prop-firm drawdown runway, Kelly Criterion cap, and 100-trade expected value 100% locally in your browser.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#07090c">
+  <link rel="canonical" href="https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1116'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%2334d399' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2334d399' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M17 21h6' stroke='%2322d3ee' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jess Dev Tools">
+  <meta property="og:title" content="Free Trading Expectancy, Drawdown &amp; Risk-of-Ruin Calculator">
+  <meta property="og:description" content="Calculate trading strategy expectancy (R), prop-firm drawdown runway, Kelly Criterion cap, and 100-trade expected value 100% locally in your browser.">
+  <meta property="og:url" content="https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Trading Expectancy & Risk-of-Ruin Calculator",
+  "url": "https://jessjcccc-cloud.github.io/tools/trading-risk-of-ruin-calculator.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any (runs 100% locally in browser)",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Jess Dev Tools home">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="brand-text">Jess <span>Dev Tools</span></span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Primary">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#tools">10 Suites</a>
+        <a href="../index.html#bundle">Bundles</a>
+        <a href="./index.html" aria-current="page">Free Tools</a>
+        <a href="../guides/index.html">Guides</a>
+        <a href="../services.html">Services</a>
+        <div class="nav-mobile-actions">
+          <a class="btn btn-ghost" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-primary" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+      </nav>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-primary btn-sm" href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Visit Store</a>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+  <main id="main">
+<section class="section guide-section">
+  <div class="wrap calc-wrap">
+    <nav class="guide-crumb mono" aria-label="Breadcrumb"><a href="../index.html">← Back to Jess Dev Tools</a><span aria-hidden="true">/</span><a href="./index.html">Free Tools</a></nav>
+    <p class="kicker">// 100% client-side · prop-firm drawdown &amp; expectancy math</p>
+    <h1>Trading Expectancy, Position Size &amp; Risk-of-Ruin Calculator</h1>
+    <blockquote class="guide-callout guide-callout-warn">
+      <p><strong>Disclaimer:</strong> Educational risk-math calculator only — not financial or investment advice. Past win rates do not guarantee future trading results.</p>
+    </blockquote>
+    <div class="calc-grid">
+      <form class="calc-panel" onsubmit="return false">
+        <h2>Strategy &amp; Account Rules</h2>
+        <div class="field-row"><label for="acct">Account / Funded Size ($)</label><input id="acct" type="number" min="100" step="1000" value="50000"></div>
+        <div class="field-row"><label for="risk_pct">Risk per Trade (% of Account)</label><input id="risk_pct" type="number" min="0.1" max="20" step="0.1" value="1.0"></div>
+        <div class="field-row"><label for="win_rate">Historical Win Rate (%)</label><input id="win_rate" type="number" min="1" max="99" step="1" value="48"></div>
+        <div class="field-row"><label for="rr">Average Reward-to-Risk Ratio (R)</label><input id="rr" type="number" min="0.2" max="15" step="0.1" value="1.8"></div>
+        <div class="field-row"><label for="max_dd">Prop-Firm Max Drawdown Limit (%)</label><input id="max_dd" type="number" min="1" max="50" step="0.5" value="8"></div>
+      </form>
+      <div class="calc-panel calc-out" aria-live="polite">
+        <h2>Risk &amp; Expectancy Metrics</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="kpi-l">Expectancy per Trade (R)</span><strong class="kpi-v emerald" id="out-exp">+0.00 R</strong></div>
+          <div class="kpi"><span class="kpi-l">Dollar Risk / Trade</span><strong class="kpi-v cyan" id="out-drisk">$0.00</strong></div>
+          <div class="kpi"><span class="kpi-l">Losses to Hit Max DD</span><strong class="kpi-v amber" id="out-losses">0 trades</strong></div>
+          <div class="kpi"><span class="kpi-l">Kelly Criterion Cap</span><strong class="kpi-v" id="out-kelly">0.0%</strong></div>
+        </div>
+        <dl class="calc-dl">
+          <div><dt>Expected Value per Trade ($)</dt><dd id="out-ev">$0.00</dd></div>
+          <div><dt>100-Trade Expected Return</dt><dd id="out-100">$0.00</dd></div>
+          <div><dt>Half-Kelly Suggested Risk / Trade</dt><dd id="out-hkelly">0.0%</dd></div>
+        </dl>
+      </div>
+    </div>
+    <aside class="guide-cta-box">
+      <p class="kicker">// analyze real broker csvs without cloud trade journals</p>
+      <h2>Replace $29–$49/mo cloud trading journals with a local Python suite</h2>
+      <p class="section-sub">Our Pro Trading Journal &amp; Prop-Firm Risk Analytics Suite analyzes MT4/MT5/IBKR/crypto CSVs offline—computing equity curves, drawdown streaks, session heatmaps, and strategy expectancy locally.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary btn-lg" href="https://jess-dev-tools.myshoppex.io/product/pro-trading-journal-prop-firm-risk-analytics-suite-v1-0" target="_blank" rel="noopener">Pro Trading Journal Suite ($25) ↗</a>
+        <a class="btn btn-outline btn-lg" href="../guides/prop-trading-journal-offline-excel-alternative.html">Read Offline Journal Guide →</a>
+        <a class="btn btn-ghost btn-lg" href="https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68" target="_blank" rel="noopener">$129 Mega Bundle (Save 68%) ↗</a>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path d="M9 11l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 21h6" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+          <span class="brand-text">Jess <span>Dev Tools</span></span>
+        </a>
+        <p class="footer-sum">100% browser-local calculators &amp; offline Python automation suites. Zero data leaves your browser.</p>
+      </div>
+      <nav aria-label="Footer">
+        <p class="footer-h mono">Links</p>
+        <a href="../index.html">All 30 Products</a>
+        <a href="./index.html">10 Free Calculators</a>
+        <a href="../guides/index.html">18 Offline Guides</a>
+        <a href="../services.html">Custom Services ($149–$249)</a>
+      </nav>
+      <div>
+        <p class="footer-h mono">Elsewhere</p>
+        <a href="https://jess-dev-tools.myshoppex.io" target="_blank" rel="noopener">Shoppex Store</a>
+        <a href="https://github.com/jessjcccc-cloud" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:jessjcccc-dzkmgc@mail.grokbot.com">jessjcccc-dzkmgc@mail.grokbot.com</a>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <p>© 2026 Jess Dev Tools</p>
+      <p class="mono">100% client-side · zero tracking · zero upload</p>
+    </div>
+  </footer>
+  <script src="../app.js"></script>
+  <script>
+(function(){
+  const fmt = v => (v < 0 ? '-' : '') + '$' + Math.abs(Number(v)).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const ids = ['acct','risk_pct','win_rate','rr','max_dd'];
+  function run(){
+    const acct = Math.max(1, parseFloat(document.getElementById('acct').value)||1);
+    const rp = Math.max(0.05, parseFloat(document.getElementById('risk_pct').value)||0.5)/100;
+    const wr = Math.max(0.01, Math.min(0.99, (parseFloat(document.getElementById('win_rate').value)||50)/100));
+    const rr = Math.max(0.1, parseFloat(document.getElementById('rr').value)||1);
+    const dd = Math.max(0.5, parseFloat(document.getElementById('max_dd').value)||8)/100;
+    const expR = wr * rr - (1 - wr);
+    const dRisk = acct * rp;
+    const ev = expR * dRisk;
+    const losses = Math.floor(dd / rp);
+    const kelly = Math.max(0, (wr - (1 - wr) / rr) * 100);
+    document.getElementById('out-exp').textContent = (expR >= 0 ? '+' : '') + expR.toFixed(2) + ' R';
+    document.getElementById('out-drisk').textContent = fmt(dRisk);
+    document.getElementById('out-losses').textContent = losses + ' consecutive';
+    document.getElementById('out-kelly').textContent = kelly.toFixed(1) + '%';
+    document.getElementById('out-ev').textContent = fmt(ev);
+    document.getElementById('out-100').textContent = fmt(ev * 100);
+    document.getElementById('out-hkelly').textContent = (kelly / 2).toFixed(1) + '%';
+  }
+  ids.forEach(id => document.getElementById(id).addEventListener('input', run));
+  run();
+})();
+</script>
+</body>
+</html>
