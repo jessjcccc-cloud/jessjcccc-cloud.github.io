@@ -227,23 +227,24 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['rev','exp','reserve','cash','burn'];
   function run(){
-    const rev = Math.max(0, parseFloat(document.getElementById('rev').value)||0);
-    const exp = Math.max(0, parseFloat(document.getElementById('exp').value)||0);
-    const resPct = Math.max(0, parseFloat(document.getElementById('reserve').value)||0)/100;
-    const cash = Math.max(0, parseFloat(document.getElementById('cash').value)||0);
-    const burn = Math.max(1, parseFloat(document.getElementById('burn').value)||1);
+    const rev = Math.max(0, num('rev', 0));
+    const exp = Math.max(0, num('exp', 0));
+    const resPct = Math.max(0, Math.min(100, num('reserve', 0)))/100;
+    const cash = Math.max(0, num('cash', 0));
+    const burn = Math.max(0, num('burn', 0));
     const net = rev - exp;
     const margin = rev > 0 ? (net / rev) * 100 : 0;
     const taxRes = Math.max(0, net * resPct);
     const retained = net - taxRes;
-    const runway = cash / burn;
+    const runwayText = burn > 0 ? (cash / burn).toFixed(1) + ' mo' : (cash > 0 ? '∞' : '0.0 mo');
     document.getElementById('out-net').textContent = fmt(net);
     document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
     document.getElementById('out-res').textContent = fmt(taxRes);
-    document.getElementById('out-runway').textContent = runway.toFixed(1) + ' mo';
+    document.getElementById('out-runway').textContent = runwayText;
     document.getElementById('out-ret').textContent = fmt(retained);
     document.getElementById('out-mo').textContent = fmt(net / 12) + ' / mo';
   }

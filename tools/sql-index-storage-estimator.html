@@ -226,15 +226,16 @@
 (function(){
   const ids = ['rows','key_bytes','fill','io_mb'];
   function run(){
-    const rows = Math.max(1, parseFloat(document.getElementById('rows').value)||1);
-    const kb = Math.max(4, parseFloat(document.getElementById('key_bytes').value)||8);
-    const fill = Math.max(50, Math.min(100, parseFloat(document.getElementById('fill').value)||90))/100;
-    const io = Math.max(10, parseFloat(document.getElementById('io_mb').value)||100);
+    const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
+    const rows = Math.max(0, num('rows', 0));
+    const kb = Math.max(4, num('key_bytes', 8));
+    const fill = Math.max(50, Math.min(100, num('fill', 90)))/100;
+    const io = Math.max(10, num('io_mb', 100));
     // Postgres tuple header (~16 bytes) + key + alignment, divided by fill factor
     const bytesPerEntry = Math.ceil((kb + 16) / 8) * 8;
-    const totalBytes = (rows * bytesPerEntry) / fill * 1.05;
+    const totalBytes = rows > 0 ? (rows * bytesPerEntry) / fill * 1.05 : 0;
     const mb = totalBytes / (1024 * 1024);
-    const pages = Math.ceil(totalBytes / 8192);
+    const pages = rows > 0 ? Math.ceil(totalBytes / 8192) : 0;
     const secs = (mb * 2.2) / io; // read + sort + write overhead
     document.getElementById('out-size').textContent = mb >= 1024 ? (mb/1024).toFixed(2) + ' GB' : mb.toFixed(1) + ' MB';
     document.getElementById('out-time').textContent = secs.toFixed(1) + ' s';

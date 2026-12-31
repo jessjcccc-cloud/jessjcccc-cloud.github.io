@@ -249,35 +249,36 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['start_mrr','new_mrr','exp_mrr','churn_mrr','con_mrr','cust','churn_cust'];
   function run(){
-    const s = Math.max(0, parseFloat(document.getElementById('start_mrr').value)||0);
-    const nw = Math.max(0, parseFloat(document.getElementById('new_mrr').value)||0);
-    const ex = Math.max(0, parseFloat(document.getElementById('exp_mrr').value)||0);
-    const ch = Math.max(0, parseFloat(document.getElementById('churn_mrr').value)||0);
-    const co = Math.max(0, parseFloat(document.getElementById('con_mrr').value)||0);
-    const cust = Math.max(1, parseFloat(document.getElementById('cust').value)||1);
-    const chCust = Math.max(0, parseFloat(document.getElementById('churn_cust').value)||0);
+    const s = Math.max(0, num('start_mrr', 0));
+    const nw = Math.max(0, num('new_mrr', 0));
+    const ex = Math.max(0, num('exp_mrr', 0));
+    const ch = Math.max(0, num('churn_mrr', 0));
+    const co = Math.max(0, num('con_mrr', 0));
+    const cust = Math.max(0, num('cust', 0));
+    const chCust = Math.max(0, num('churn_cust', 0));
     const netNew = nw + ex - ch - co;
     const endMrr = Math.max(0, s + netNew);
     const arr = endMrr * 12;
-    const ndr = s > 0 ? ((s + ex - ch - co) / s) * 100 : 100;
-    const gChurn = s > 0 ? ((ch + co) / s) * 100 : 0;
-    const lChurn = (chCust / cust) * 100;
-    const arpu = s / cust;
+    const ndr = s > 0 ? Math.max(0, ((s + ex - ch - co) / s) * 100) : 100;
+    const gChurn = s > 0 ? Math.min(100, ((ch + co) / s) * 100) : 0;
+    const lChurn = cust > 0 ? Math.min(100, (chCust / cust) * 100) : 0;
+    const arpu = cust > 0 ? s / cust : 0;
     const ltv = lChurn > 0 ? arpu / (lChurn / 100) : arpu * 36;
     const mom = s > 0 ? netNew / s : 0;
     const projArr = endMrr * Math.pow(Math.max(0, 1 + mom), 12) * 12;
     document.getElementById('out-mrr').textContent = fmt(endMrr);
     document.getElementById('out-arr').textContent = fmt(arr);
     document.getElementById('out-ndr').textContent = ndr.toFixed(1) + '%';
-    document.getElementById('out-net').textContent = (netNew >= 0 ? '+' : '-') + fmt(Math.abs(netNew));
+    document.getElementById('out-net').textContent = (netNew >= 0 ? '+' : '') + fmt(netNew);
     document.getElementById('out-gchurn').textContent = gChurn.toFixed(2) + '%';
     document.getElementById('out-lchurn').textContent = lChurn.toFixed(2) + '%';
     document.getElementById('out-arpu').textContent = fmt(arpu);
     document.getElementById('out-ltv').textContent = fmt(ltv);
-    document.getElementById('out-proj').textContent = fmt(projArr);
+    document.getElementById('out-proj').textContent = (!isFinite(projArr) || projArr > 1e15) ? '—' : fmt(projArr);
   }
   ids.forEach(id => document.getElementById(id).addEventListener('input', run));
   run();

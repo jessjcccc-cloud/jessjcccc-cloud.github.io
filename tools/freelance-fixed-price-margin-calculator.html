@@ -225,17 +225,18 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['fee','hrs','plat','sub','target'];
   function run(){
-    const fee = Math.max(0, parseFloat(document.getElementById('fee').value)||0);
-    const hrs = Math.max(1, parseFloat(document.getElementById('hrs').value)||1);
-    const plat = Math.max(0, parseFloat(document.getElementById('plat').value)||0)/100;
-    const sub = Math.max(0, parseFloat(document.getElementById('sub').value)||0);
-    const target = Math.max(1, parseFloat(document.getElementById('target').value)||1);
+    const fee = Math.max(0, num('fee', 0));
+    const hrs = Math.max(0, num('hrs', 0));
+    const plat = Math.max(0, Math.min(100, num('plat', 0)))/100;
+    const sub = Math.max(0, num('sub', 0));
+    const target = Math.max(0, num('target', 0));
     const fees = fee * plat;
     const net = fee - fees - sub;
-    const hr = net / hrs;
+    const hr = hrs > 0 ? net / hrs : 0;
     const margin = fee > 0 ? (net / fee) * 100 : 0;
     document.getElementById('out-net').textContent = fmt(net);
     document.getElementById('out-hr').textContent = fmt(hr) + '/hr';

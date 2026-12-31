@@ -237,15 +237,16 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['hours','bill','cost','expenses','cont','creep'];
   function run(){
-    const hrs = Math.max(1, parseFloat(document.getElementById('hours').value)||1);
-    const bill = Math.max(0, parseFloat(document.getElementById('bill').value)||0);
-    const cost = Math.max(0, parseFloat(document.getElementById('cost').value)||0);
-    const exp = Math.max(0, parseFloat(document.getElementById('expenses').value)||0);
-    const cont = Math.max(0, parseFloat(document.getElementById('cont').value)||0)/100;
-    const creep = Math.max(0, parseFloat(document.getElementById('creep').value)||0);
+    const hrs = Math.max(0, num('hours', 0));
+    const bill = Math.max(0, num('bill', 0));
+    const cost = Math.max(0, num('cost', 0));
+    const exp = Math.max(0, num('expenses', 0));
+    const cont = Math.max(0, num('cont', 0))/100;
+    const creep = Math.max(0, num('creep', 0));
     const baseQuote = hrs * bill + exp;
     const quote = baseQuote * (1 + cont);
     const plannedCost = hrs * cost + exp;
@@ -254,7 +255,7 @@
     const creepCost = (hrs + creep) * cost + exp;
     const creepProfit = quote - creepCost;
     const creepMargin = quote > 0 ? (creepProfit / quote) * 100 : 0;
-    const effRate = (quote - exp) / (hrs + creep);
+    const effRate = (hrs + creep) > 0 ? (quote - exp) / (hrs + creep) : 0;
     const changeOrder = creep * bill;
     document.getElementById('out-quote').textContent = fmt(quote);
     document.getElementById('out-profit').textContent = fmt(plannedProfit);

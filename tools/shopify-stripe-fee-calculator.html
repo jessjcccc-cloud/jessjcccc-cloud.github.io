@@ -269,16 +269,17 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['gross','orders','pct','fixed','fx','refund','cogs'];
   function run(){
-    const gross = Math.max(0, parseFloat(document.getElementById('gross').value)||0);
-    const orders = Math.max(1, parseFloat(document.getElementById('orders').value)||1);
-    const pct = Math.max(0, parseFloat(document.getElementById('pct').value)||0)/100;
-    const fixed = Math.max(0, parseFloat(document.getElementById('fixed').value)||0);
-    const fx = Math.max(0, parseFloat(document.getElementById('fx').value)||0)/100;
-    const refundPct = Math.max(0, parseFloat(document.getElementById('refund').value)||0)/100;
-    const cogs = Math.max(0, parseFloat(document.getElementById('cogs').value)||0);
+    const gross = Math.max(0, num('gross', 0));
+    const orders = Math.max(0, num('orders', 0));
+    const pct = Math.max(0, Math.min(100, num('pct', 0)))/100;
+    const fixed = Math.max(0, num('fixed', 0));
+    const fx = Math.max(0, Math.min(100, num('fx', 0)))/100;
+    const refundPct = Math.max(0, Math.min(100, num('refund', 0)))/100;
+    const cogs = Math.max(0, num('cogs', 0));
     const procFees = gross * (pct + fx) + orders * fixed;
     const refunds = gross * refundPct;
     const netPayout = gross - procFees - refunds;
@@ -289,7 +290,7 @@
     document.getElementById('out-fees').textContent = fmt(procFees);
     document.getElementById('out-rate').textContent = effRate.toFixed(2) + '%';
     document.getElementById('out-profit').textContent = fmt(profit);
-    document.getElementById('out-aov').textContent = fmt(gross / orders);
+    document.getElementById('out-aov').textContent = fmt(orders > 0 ? gross / orders : 0);
     document.getElementById('out-refunds').textContent = fmt(refunds);
     document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
     document.getElementById('out-annual').textContent = fmt(procFees * 12);

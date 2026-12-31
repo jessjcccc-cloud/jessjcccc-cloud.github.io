@@ -228,22 +228,24 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => (v < 0 ? '-' : '') + '$' + Math.abs(Number(v)).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['acct','risk_pct','win_rate','rr','max_dd'];
   function run(){
-    const acct = Math.max(1, parseFloat(document.getElementById('acct').value)||1);
-    const rp = Math.max(0.05, parseFloat(document.getElementById('risk_pct').value)||0.5)/100;
-    const wr = Math.max(0.01, Math.min(0.99, (parseFloat(document.getElementById('win_rate').value)||50)/100));
-    const rr = Math.max(0.1, parseFloat(document.getElementById('rr').value)||1);
-    const dd = Math.max(0.5, parseFloat(document.getElementById('max_dd').value)||8)/100;
+    const acct = Math.max(0, num('acct', 0));
+    const rp = Math.max(0, Math.min(100, num('risk_pct', 0)))/100;
+    const wr = Math.max(0, Math.min(100, num('win_rate', 0)))/100;
+    const rr = Math.max(0, num('rr', 0));
+    const dd = Math.max(0, Math.min(100, num('max_dd', 0)))/100;
     const expR = wr * rr - (1 - wr);
     const dRisk = acct * rp;
     const ev = expR * dRisk;
-    const losses = Math.floor(dd / rp);
-    const kelly = Math.max(0, (wr - (1 - wr) / rr) * 100);
-    document.getElementById('out-exp').textContent = (expR >= 0 ? '+' : '') + expR.toFixed(2) + ' R';
+    const losses = rp > 0 ? Math.floor(dd / rp + 1e-9) : null;
+    const kelly = rr > 0 ? Math.max(0, (wr - (1 - wr) / rr) * 100) : 0;
+    const expDisp = Math.abs(expR) < 0.005 ? 0 : expR;
+    document.getElementById('out-exp').textContent = (expDisp >= 0 ? '+' : '') + expDisp.toFixed(2) + ' R';
     document.getElementById('out-drisk').textContent = fmt(dRisk);
-    document.getElementById('out-losses').textContent = losses + ' consecutive';
+    document.getElementById('out-losses').textContent = losses === null ? '—' : (losses + ' consecutive');
     document.getElementById('out-kelly').textContent = kelly.toFixed(1) + '%';
     document.getElementById('out-ev').textContent = fmt(ev);
     document.getElementById('out-100').textContent = fmt(ev * 100);

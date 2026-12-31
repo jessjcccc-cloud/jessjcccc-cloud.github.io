@@ -245,13 +245,14 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['proceeds','broker_basis','local_basis','tax_rate'];
   function run(){
-    const pr = Math.max(0, parseFloat(document.getElementById('proceeds').value)||0);
-    const bb = Math.max(0, parseFloat(document.getElementById('broker_basis').value)||0);
-    const lb = Math.max(0, parseFloat(document.getElementById('local_basis').value)||0);
-    const tr = Math.max(0, parseFloat(document.getElementById('tax_rate').value)||0)/100;
+    const pr = Math.max(0, num('proceeds', 0));
+    const bb = Math.max(0, num('broker_basis', 0));
+    const lb = Math.max(0, num('local_basis', 0));
+    const tr = Math.max(0, Math.min(100, num('tax_rate', 0)))/100;
     const brokerGain = pr - bb;
     const localGain = pr - lb;
     const gap = Math.max(0, lb - bb);

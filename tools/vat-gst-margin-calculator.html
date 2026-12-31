@@ -227,14 +227,15 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['gross_inv','vat_rate','fx_rate','input_tax','opex'];
   function run(){
-    const g = Math.max(0, parseFloat(document.getElementById('gross_inv').value)||0);
-    const r = Math.max(0, parseFloat(document.getElementById('vat_rate').value)||0)/100;
-    const fx = Math.max(0.0001, parseFloat(document.getElementById('fx_rate').value)||1);
-    const inp = Math.max(0, parseFloat(document.getElementById('input_tax').value)||0);
-    const opex = Math.max(0, parseFloat(document.getElementById('opex').value)||0);
+    const g = Math.max(0, num('gross_inv', 0));
+    const r = Math.max(0, num('vat_rate', 0))/100;
+    const fx = Math.max(0, num('fx_rate', 0));
+    const inp = Math.max(0, num('input_tax', 0));
+    const opex = Math.max(0, num('opex', 0));
     const convGross = g * fx;
     const netRev = convGross / (1 + r);
     const outTax = convGross - netRev;
@@ -244,7 +245,7 @@
     document.getElementById('out-gross').textContent = fmt(convGross);
     document.getElementById('out-net-rev').textContent = fmt(netRev);
     document.getElementById('out-tax').textContent = fmt(outTax);
-    document.getElementById('out-payable').textContent = (payable < 0 ? '-' : '') + fmt(Math.abs(payable));
+    document.getElementById('out-payable').textContent = fmt(payable);
     document.getElementById('out-profit').textContent = fmt(profit);
     document.getElementById('out-margin').textContent = margin.toFixed(1) + '%';
   }

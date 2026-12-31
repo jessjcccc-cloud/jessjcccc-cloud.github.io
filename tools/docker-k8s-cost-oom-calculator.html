@@ -236,21 +236,23 @@
   <script src="../app.js"></script>
   <script>
 (function(){
-  const fmt = v => '$' + Number(v).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmt = v => { const n = !isFinite(v) ? 0 : (Math.abs(v) < 0.005 ? 0 : v); return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2}); };
+  const num = (id, def = 0) => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) ? v : def; };
   const ids = ['containers','vcpu','ram','headroom','storage'];
   function run(){
-    const n = Math.max(1, parseFloat(document.getElementById('containers').value)||1);
-    const v = Math.max(0.1, parseFloat(document.getElementById('vcpu').value)||0.1);
-    const r = Math.max(0.1, parseFloat(document.getElementById('ram').value)||0.1);
-    const h = Math.max(0, parseFloat(document.getElementById('headroom').value)||0)/100;
-    const st = Math.max(0, parseFloat(document.getElementById('storage').value)||0);
+    const n = Math.max(0, num('containers', 0));
+    const v = Math.max(0, num('vcpu', 0));
+    const r = Math.max(0, num('ram', 0));
+    const h = Math.max(0, num('headroom', 0))/100;
+    const st = Math.max(0, num('storage', 0));
     const safeRam = r * (1 + h);
     const totRam = safeRam * n;
     const totVcpu = v * n;
-    // Reference public list rates: AWS Fargate (~$0.04048/vCPU-hr + $0.004445/GB-hr, 730h/mo + $0.10/GB EBS), DO (~$6/GB RAM + $0.10/GB), Hetzner (~$1.35/GB RAM + $0.05/GB)
-    const aws = totVcpu * 0.04048 * 730 + totRam * 0.004445 * 730 + st * 0.10;
-    const doCost = Math.max(12, totRam * 6.0 + st * 0.10);
-    const hetz = Math.max(6.5, totRam * 1.45 + totVcpu * 1.2 + st * 0.05);
+    const active = n > 0 || st > 0;
+    // Reference public list rates: AWS Fargate (~$0.04048/vCPU-hr + $0.004445/GB-hr, 730h/mo + $0.10/GB EBS), DO (~$6/GB RAM + $0.10/GB), Hetzner (~$1.45/GB RAM + $1.20/vCPU + $0.05/GB)
+    const aws = active ? (totVcpu * 0.04048 * 730 + totRam * 0.004445 * 730 + st * 0.10) : 0;
+    const doCost = active ? Math.max(12, totRam * 6.0 + st * 0.10) : 0;
+    const hetz = active ? Math.max(6.5, totRam * 1.45 + totVcpu * 1.2 + st * 0.05) : 0;
     document.getElementById('out-ram-lim').textContent = safeRam.toFixed(2) + ' GB';
     document.getElementById('out-tot-ram').textContent = totRam.toFixed(1) + ' GB';
     document.getElementById('out-vcpu').textContent = totVcpu.toFixed(2) + ' vCPU';
