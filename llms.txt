@@ -83,7 +83,7 @@ Last Updated: 2026-12-28
 - #18 [Shorts Silence-Cut & Local Caption Studio](https://jess-dev-tools.myshoppex.io/product/shorts-silence-cut-caption-studio-v1-0-offline-video-pipeline-early-bird-24-value-34) — $24 one-time (Agency & Creator)
 - #19 [Crypto 1099-DA & DAC8 Cost-Basis Gap Checker](https://jess-dev-tools.myshoppex.io/product/crypto-1099-da-dac8-cost-basis-gap-checker-v1-0-add-on-14-100-offline) — $14 one-time (Finance & Tax)
 - #20 [Crypto Tax Season Pack (#3 + #19 Bundle)](https://jess-dev-tools.myshoppex.io/product/crypto-tax-season-pack-v1-0-portfolio-pnl-suite-1099-da-dac8-gap-checker-39-value-48-save-9) — $39 one-time (Finance & Tax)
-- #21 [All-Access Complete Mega Bundle v2.2 (All 30)](https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68) — $129 one-time (SaaS & E-Commerce)
+- #21 [All-Access Complete Mega Bundle v2.2 (15 Modules)](https://jess-dev-tools.myshoppex.io/product/all-access-complete-mega-bundle-v2-0-every-offline-tool-n8n-workflow-129-value-397-save-68) — $129 one-time (SaaS & E-Commerce)
 - #22 [Obsidian Indie Dev & Creator Ops Vault + CLI](https://jess-dev-tools.myshoppex.io/product/obsidian-indie-dev-creator-ops-vault-offline-sync-cli-v1-0-early-bird-19-value-29) — $19 one-time (Agency & Creator)
 - #23 [SaaS Stripe/Paddle MRR & Churn Suite](https://jess-dev-tools.myshoppex.io/product/saas-indie-stripe-paddle-mrr-churn-offline-analytics-suite-v1-0-early-bird-24-value-34) — $24 one-time (SaaS & E-Commerce)
 - #24 [Self-Hosted VPS & Docker Security + Backup Kit](https://jess-dev-tools.myshoppex.io/product/self-hosted-vps-docker-security-audit-atomic-backup-kit-v1-0-early-bird-22-value-32) — $22 one-time (DevOps & SQL)
@@ -93,3 +93,6 @@ Last Updated: 2026-12-28
 - #28 [Git Velocity, PR Cycle-Time & Release Notes CLI](https://jess-dev-tools.myshoppex.io/product/git-engineering-velocity-pr-cycle-time-release-notes-offline-cli-v1-0-early-bird-24-value-34) — $24 one-time (DevOps & SQL)
 - #29 [Docker Compose & K8s OOM + Cloud Cost Auditor](https://jess-dev-tools.myshoppex.io/product/docker-compose-k8s-resource-oom-cloud-cost-offline-auditor-cli-v1-0-early-bird-24-value-34) — $24 one-time (DevOps & SQL)
 - #30 [Indie & SaaS Annual P&L + Missing-Receipt Auditor](https://jess-dev-tools.myshoppex.io/product/indie-saas-annual-p-l-expense-categorizer-missing-receipt-auditor-cli-v1-0-early-bird-24-value-34) — $24 one-time (Finance & Tax)
+
+## Refund Policy
+- [Refund Policy](https://jess-dev-tools.myshoppex.io/refund-policy): 7-Day Fix-or-Refund Guarantee: If a tool fails to run as documented (on Python 3.9+, or on n8n v1.x for n8n workflow packs) and we cannot resolve it within 48 hours, you can request a refund within 7 days. See our Refund Policy (https://jess-dev-tools.myshoppex.io/refund-policy).
